@@ -1,6 +1,13 @@
+package grid_and_cell;
+
 import java.util.List;
+import elements.AbstractCityElement;
 
 public class Grid {
+
+    private class InvalidPositionException extends Throwable { }
+    private class CellAlreadyOccupiedException extends Throwable { }
+    private class CellIsEmptyException extends Throwable { }
 
     // DATA MEMBERS
     private final int width;
@@ -8,8 +15,12 @@ public class Grid {
     private final Cell[][] cells;
 
     //COSTRUTTORE (CREA UNA GRIGLIA width x height)
-    public Grid(int width, int height) {
+    public Grid(int _width, int _height) {
 
+        // SISTEMARE
+        width = _width;
+        height = _height;
+        cells = new Cell[0][0];
     }
 
     //===========================
@@ -17,10 +28,12 @@ public class Grid {
     //===========================
 
     public int getWidth() {
-
+        // SISTEMARE
+        return 0;
     }
     public int getHeight() {
-
+        // SISTEMARE
+        return 0;
     }
 
     //==============================================
@@ -29,19 +42,23 @@ public class Grid {
 
     //RESTITUISCE LA CELLA ALLE COORDINATE (x,y) E LANCIA ECCEZIONE SE LE COORDINATE NON SONO VALIDE
     public Cell getCellAt(int x, int y) throws InvalidPositionException {
-
+        // SISTEMARE
+        return null;
     }
     // RESTITUISCE TUTTI GLI ELEMENTI DELLA GRIGLIA
-    public List<CityElement> getAllElements() {
-
+    public List<AbstractCityElement> getAllElements() {
+        // SISTEMARE
+        return null;
     }
     // RESTITUISCE TUTTE LE CELLE DELLA GRIGLIA
     public List<Cell> getAllCells() {
-
+        // SISTEMARE
+        return null;
     }
     // RESTITUISCE LE CELLE ADIACENTI (DA DEFINIRE: N,S,W,E OPPURE ANCHE LE DIAGONALI?)
     public List<Cell> getAdjacentCells(int x, int y) throws InvalidPositionException {
-
+        // SISTEMARE
+        return null;
     }
 
     //======================
@@ -50,11 +67,13 @@ public class Grid {
 
     // RESTITUISCE true SE LE COORDINATE SONO VALIDE, ALTRIMENTI false
     public boolean isValidPosition(int x, int y) {
-
+        // SISTEMARE
+        return false;
     }
     // RESTITUISCE true SE LA CELLA È DISPONIBILE, ALTRIMENTI false (LANCIA ECCEZIONE SE LE COORDINATE NON SONO VALIDE)
     public boolean isCellAvailable(int x, int y) throws InvalidPositionException {
-
+        // SISTEMARE
+        return false;
     }
 
     // ==============================
@@ -65,7 +84,7 @@ public class Grid {
     // LANCIA ECCEZIONE SE:
     // - LE COORDINATE SONO INVALIDE
     // - LA CELLA ALLE COORDINATE (x,y) È GIÀ OCCUPATA
-    public void placeElement(int x, int y, CityElement element)
+    public void placeElement(int x, int y, AbstractCityElement element)
             throws InvalidPositionException, CellAlreadyOccupiedException {
 
     }
@@ -74,9 +93,10 @@ public class Grid {
     // LANCIA ECCEZIONE SE:
     // - LE COORDINATE SONO INVALIDE
     // - LA CELLA ALLE COORDINATE (x,y) È GIÀ VUOTA
-    public CityElement removeElement(int x, int y)
+    public AbstractCityElement removeElement(int x, int y)
             throws InvalidPositionException, CellIsEmptyException {
-
+        // SISTEMARE
+        return null;
     }
 
     //============================
