@@ -4,6 +4,9 @@ import elements.AbstractCityElement;
 
 public class Cell {
 
+    private class CellAlreadyOccupiedException extends Throwable {}
+    private class CellIsEmptyException extends Throwable {}
+
     //DATA MEMBERS
     private final int x;
     private final int y;

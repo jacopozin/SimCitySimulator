@@ -1,6 +1,6 @@
 package elements.infrastructure;
 
-import org.example.elements.AbstractCityElement;
+import elements.AbstractCityElement;
 
 public class Road extends AbstractCityElement.Infrastructure {
 

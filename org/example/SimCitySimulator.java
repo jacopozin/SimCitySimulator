@@ -1,12 +1,9 @@
-import city_elements.GameState;
+import javafx.application.Application;
 
-class SimCitySimulator
+public class SimCitySimulator
 {
     public static void main(String[] args)
     {
-        //CityClass a = new CityClass(enumHolder.CityInstantationType.NEW_GAME);
-        //System.out.println(a.toString());
-
-        GameState game = new GameState();
+        Application.launch(JavaFXAdapter.class);
     }
 }

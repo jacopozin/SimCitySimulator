@@ -1,7 +1,7 @@
 package elements;
 
 import enum_holder.IndicatorType;
-import org.example.effects.Effect;
+import effects.Effect;
 
 import java.util.ArrayList;
 import java.util.Collections;

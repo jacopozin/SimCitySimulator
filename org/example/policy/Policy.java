@@ -8,7 +8,7 @@ public abstract class Policy {
     // DATA MEMBERS
     private final String name;
     private boolean isActive;
-    private final List<Effect> effects;
+    //private final List<Effect> effects;
 
     // COSTRUTTORE
     public Policy(String _name) {
@@ -25,6 +25,7 @@ public abstract class Policy {
     }
 
     public boolean isActive() {
+        return false;
     }
 
     public List<Effect> getEffects() {
@@ -61,7 +62,7 @@ public abstract class Policy {
     // APPLICA GLI EFFETTI DELLA POLICY ALLO STATO DELLA CITTÀ PER UN TICK DI SIMULAZIONE
     // RICEVE UN CityContext (INTERFACCIA MINIMALE) INVECE DI CityState
     // PER MANTENERE IL MINIMO ACCOPPIAMENTO CON IL RESTO DEL DOMINIO
-    public abstract void apply(CityContext ctx);
+    //public abstract void apply(CityContext ctx);
 
     // ==============================
     // METODO DI UTILITY
@@ -69,6 +70,5 @@ public abstract class Policy {
 
     // APPLICA TUTTI GLI EFFECT REGISTRATI AL CONTESTO
     // CHIAMATO DALLE SOTTOCLASSI DENTRO apply()
-    protected void applyAllEffects(CityContext ctx) {
-    }
+    //protected void applyAllEffects(CityContext ctx) {}
 }

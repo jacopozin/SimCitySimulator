@@ -1,6 +1,6 @@
 package elements.infrastructure;
 
-import org.example.elements.AbstractCityElement;
+import elements.AbstractCityElement;
 
 import java.util.List;
 

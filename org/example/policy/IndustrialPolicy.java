@@ -2,6 +2,7 @@ package policy;
 
 public class IndustrialPolicy extends Policy {
 
+    private class CityContext extends Throwable {}
     // DELTA APPLICATI OGNI TICK
     // (private static final: i valori sono specifici di questa policy,
     //  non ha senso che la classe base li conosca)
@@ -29,7 +30,7 @@ public class IndustrialPolicy extends Policy {
     // - AUMENTA L'INQUINAMENTO
     // - RIDUCE LA FELICITÀ
     // - SE IL BUDGET È ANCORA CRITICO (< SOGLIA), APPLICA SUSSIDIO DI EMERGENZA
-    @Override
+    //@Override
     public void apply(CityContext ctx) {
     }
 

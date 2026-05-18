@@ -1,8 +1,8 @@
 package elements.building;
 
-import org.example.IndicatorType;
-import org.example.elements.AbstractCityElement;
-import org.example.effects.Effect;
+import enum_holder.IndicatorType;
+import elements.AbstractCityElement;
+import effects.Effect;
 
 import java.util.List;
 

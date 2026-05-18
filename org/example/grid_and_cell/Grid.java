@@ -5,6 +5,10 @@ import elements.AbstractCityElement;
 
 public class Grid {
 
+    private class InvalidPositionException extends Throwable { }
+    private class CellAlreadyOccupiedException extends Throwable { }
+    private class CellIsEmptyException extends Throwable { }
+
     // DATA MEMBERS
     private final int width;
     private final int height;

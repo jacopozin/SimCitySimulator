@@ -1,6 +1,6 @@
 package effects;
 
-import org.example.IndicatorType;
+import enum_holder.IndicatorType;
 
 /**
  * Classe (istanziabile) record: sottintende un semplice costruttore con metodi getter
