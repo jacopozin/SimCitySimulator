@@ -1,8 +1,6 @@
-package org.example.elements.infrastructure;
+package org.example.grid_and_cell.elements.infrastructure;
 
-import org.example.elements.AbstractCityElement;
-
-public class Road extends AbstractCityElement.Infrastructure {
+public class Road extends Infrastructure {
 
     public Road(float cost) {
         super("Road", cost);

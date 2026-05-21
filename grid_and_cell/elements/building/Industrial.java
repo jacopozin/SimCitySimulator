@@ -1,12 +1,6 @@
-package org.example.elements.building;
+package org.example.grid_and_cell.elements.building;
 
-import org.example.IndicatorType;
-import org.example.elements.AbstractCityElement;
-import org.example.effects.Effect;
-
-import java.util.List;
-
-public class Industrial extends AbstractCityElement.Building {
+public class Industrial extends Building {
 
     // Sapere il numero di lavoratori non penso serva, potrebbe essere utile per un indicatore DISOCCUPAZIONE
     /**
@@ -16,10 +10,7 @@ public class Industrial extends AbstractCityElement.Building {
      * @param workers numero di lavoratori
      */
     public Industrial(String name, float cost, int workers) {
-        super(name, cost, List.of(
-                //new Effect(IndicatorType.BUDGET, 200),
-                //new Effect(IndicatorType.POLLUTION, 50)
-        ), workers);
+        super(name, cost, workers);
     }
 
     @Override

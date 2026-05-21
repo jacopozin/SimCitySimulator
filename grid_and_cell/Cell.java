@@ -1,13 +1,21 @@
+package org.example.grid_and_cell;
+
+import org.example.grid_and_cell.elements.ICityElement;
+
 public class Cell {
+
+    private class CellAlreadyOccupiedException extends Throwable {}
+    private class CellIsEmptyException extends Throwable {}
 
     //DATA MEMBERS
     private final int x ;
     private final int y ;
-    private CityElement element ;
+    private ICityElement element ;
 
     //COSTRUTTORE (CREA UNA CELLA VUOTA DI COORDINATE x,y)
-    public Cell(int x, int y) {
-
+    public Cell(int x, int y, int x1, int y1) {
+        this.x = x1;
+        this.y = y1;
     }
 
     //=======================================
@@ -15,14 +23,16 @@ public class Cell {
     //=======================================
 
     public int getX() {
-
+        return 0;
     }
+
     public int getY(){
-
+        return 0;
     }
-    //NOTA: SE LA CELLA È VUOTA RESTITUISCE NULL
-    public CityElement getElement() {
 
+    //NOTA: SE LA CELLA È VUOTA RESTITUISCE NULL
+    public ICityElement getElement() {
+        return null;
     }
 
     //=====================
@@ -39,11 +49,12 @@ public class Cell {
     //==============================================
 
     //ASSEGNA UN CityElement ALLA CELLA (SE LA CELLA CONTIENE GIÀ UN ELEMENTO, LANCIA UN'ECCEZIONE)
-    public void setElement(CityElement element) throws CellAlreadyOccupiedException {
+    public void setElement(ICityElement element) throws CellAlreadyOccupiedException {
 
     }
     //RIMUOVE IL CityElement ASSOCIATO ALLA CELLA (SE LA CELLA È VUOTA, LANCIA UN'ECCEZIONE)
-    public CityElement removeElement() throws CellIsEmptyException {
-
+    public ICityElement removeElement() throws CellIsEmptyException {
+        // SISTEMARE
+        return null;
     }
 }
