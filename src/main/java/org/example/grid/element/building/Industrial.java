@@ -1,4 +1,4 @@
-package org.example.grid.elements.building;
+package org.example.grid.element.building;
 
 public class Industrial extends Building {
 

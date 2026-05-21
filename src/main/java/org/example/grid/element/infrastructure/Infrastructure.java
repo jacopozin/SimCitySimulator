@@ -1,6 +1,6 @@
-package org.example.grid.elements.infrastructure;
+package org.example.grid.element.infrastructure;
 
-import org.example.grid.elements.ICityElement;
+import org.example.grid.element.ICityElement;
 
 /**
  * Classe abstract da estendere per creare Element che non necessitano di tener traccia delle persone al loro interno </br>

@@ -1,6 +1,6 @@
-package org.example.grid.elements.building;
+package org.example.grid.element.building;
 
-import org.example.grid.elements.ICityElement;
+import org.example.grid.element.ICityElement;
 
 /**
  * Classe abstract da estendere per creare Element che prevedono la presenza di persone al loro interno </br>

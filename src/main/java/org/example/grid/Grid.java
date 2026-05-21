@@ -1,6 +1,6 @@
 package org.example.grid;
 
-import org.example.grid.elements.ICityElement;
+import org.example.grid.element.ICityElement;
 
 import java.util.List;
 

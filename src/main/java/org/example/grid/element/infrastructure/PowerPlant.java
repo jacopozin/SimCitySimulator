@@ -1,4 +1,4 @@
-package org.example.grid.elements.infrastructure;
+package org.example.grid.element.infrastructure;
 
 public class PowerPlant extends Infrastructure{
 

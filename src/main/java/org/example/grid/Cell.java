@@ -1,6 +1,6 @@
 package org.example.grid;
 
-import org.example.grid.elements.ICityElement;
+import org.example.grid.element.ICityElement;
 
 public class Cell {
 
@@ -41,7 +41,7 @@ public class Cell {
 
     //RESTITUISCE true SE LA CELLA È VUOTA, false ALTRIMENTI
     public boolean isEmpty() {
-
+        return true;
     }
 
     //==============================================
