@@ -1,7 +1,7 @@
 package grid_and_cell;
 
 import java.util.List;
-import elements.AbstractCityElement;
+import grid_and_cell.elements.AbstractCityElement;
 
 public class Grid {
 
@@ -15,7 +15,9 @@ public class Grid {
     private final Cell[][] cells;
 
     //COSTRUTTORE (CREA UNA GRIGLIA width x height)
-    public Grid(int _width, int _height) {
+    public Grid(int _width, int _height)
+    {
+        System.out.println("Grid initialized");
 
         // SISTEMARE
         width = _width;

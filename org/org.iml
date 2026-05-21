@@ -6,8 +6,6 @@
       <sourceFolder url="file://$MODULE_DIR$/example" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/example/effects" />
       <excludeFolder url="file://$MODULE_DIR$/example/elements" />
-      <excludeFolder url="file://$MODULE_DIR$/example/enum_holder" />
-      <excludeFolder url="file://$MODULE_DIR$/example/grid_and_cell" />
       <excludeFolder url="file://$MODULE_DIR$/example/policy" />
     </content>
     <orderEntry type="inheritedJdk" />

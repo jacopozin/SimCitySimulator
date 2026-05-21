@@ -1,8 +1,7 @@
-package elements.building;
+package grid_and_cell.elements.building;
 
-import org.example.IndicatorType;
-import org.example.elements.AbstractCityElement;
-import org.example.effects.Effect;
+import enum_holder.IndicatorType;
+import grid_and_cell.elements.AbstractCityElement;
 
 import java.util.List;
 
@@ -16,10 +15,7 @@ public class Residential extends AbstractCityElement.Building {
      * @param residents numero di abitanti
      */
     public Residential(float cost, int residents) {
-        super("Residential", cost, List.of(
-                //new Effect(IndicatorType.BUDGET, 50),
-                //new Effect(IndicatorType.HAPPINESS, 100)
-        ), residents);
+        super("Residential", cost, residents);
     }
 
     @Override

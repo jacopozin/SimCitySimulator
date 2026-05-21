@@ -1,29 +1,35 @@
+
+import city_elements.CityState;
+
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class JavaFXAdapter extends Application
 {
+    private InputController input_controller;
+    private JavaFXView javaFX_view;
+    private CityState city_state;
+
     @Override
     public void start(Stage stage)
     {
         System.out.println("JavaFXAdapter initialized");
 
-        Button button1 = new Button("New Game");
-        Button button2 = new Button("Load Game");
+        // MODEL
+        city_state = new CityState();
 
-        VBox layout = new VBox(10);
-        layout.getChildren().addAll(button1, button2);
+        // VIEW
+        javaFX_view = new JavaFXView(stage);
 
-        Scene scene = new Scene(layout, 800, 600);
-
-        stage.setTitle("Sim City Simulator");
-        stage.setScene(scene);
-        stage.show();
-
-        InputController controller = new InputController();
-        button1.setOnAction(e -> controller.onNewGameClicked());
+        // CONTROLLER
+        input_controller = new InputController(javaFX_view, city_state);
     }
 }
+
+/*
+private InputController controller;
+
+controller = new InputController();
+button1.setOnAction(e -> controller.onNewGameClicked());
+button2.setOnAction(e -> controller.onLoadGameClicked());
+ */

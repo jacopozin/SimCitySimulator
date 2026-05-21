@@ -1,23 +1,34 @@
-import city_elements.CityClass;
+
+import enum_holder.CityInstantationType;
+import city_elements.CityState;
 
 public class InputController
 {
-    private CityClass city;
+    //private CityClass city;
+    public static GameState game_state;
 
-    public InputController()
+    public InputController(JavaFXView _javaFX_view, CityState _city_state)
     {
         System.out.println("InputController initialized");
-
-        city = new CityClass();
     }
 
     public void onNewGameClicked()
     {
-        System.out.println("New Game Started");
+        if(game_state == null)
+        {
+            System.out.println("New Game Started");
+
+            game_state = new GameState(CityInstantationType.NEW_GAME);
+        }
     }
 
     public void onLoadGameClicked()
     {
-        System.out.println("Loading Game");
+        if(game_state == null)
+        {
+            System.out.println("Loading Game");
+
+            game_state = new GameState(CityInstantationType.LOAD_GAME);
+        }
     }
 }

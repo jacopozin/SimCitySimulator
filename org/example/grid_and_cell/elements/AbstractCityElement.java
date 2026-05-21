@@ -1,32 +1,31 @@
-package elements;
+package grid_and_cell.elements;
 
 import enum_holder.IndicatorType;
-import effects.Effect;
+//import effects.Effect;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+//import java.util.ArrayList;
+//import java.util.Collections;
+//import java.util.List;
 
-import elements.building.*;
-import elements.infrastructure.*;
+import grid_and_cell.elements.building.*;
+import grid_and_cell.elements.infrastructure.*;
 
 public abstract class AbstractCityElement {
 
     protected String name;
     private float cost;
-    private List<Effect> effectList = new ArrayList<>();
+    //private List<Effect> effectList = new ArrayList<>();
 
     // Private perche' deve essere solo usata internamente per creare gli Element base (Building, Infrastructure)
-    private AbstractCityElement(String name, float cost){
+    /*private AbstractCityElement(String name, float cost){
         this.name = name;
         this.cost = cost;
-    }
+    }*/
 
     // Private perche' deve essere solo usata internamente per creare gli Element base (Building, Infrastructure)
-    private AbstractCityElement(String name, float cost, List<Effect> effectList){
-        this(name, cost);
-        // Si potrebbe lanciare un'exception se il parametro passato e' null
-        if(effectList != null) this.effectList = effectList;
+    private AbstractCityElement(String _name, float _cost){
+        name = _name;
+        cost = _cost;
     }
 
     /**
@@ -48,20 +47,20 @@ public abstract class AbstractCityElement {
      * vuota, dato che viene inizializzata a priori. La "copia" non e' modificabile; se si intende fare modifiche alla
      * lista {@code effectList}, vanno usati metodi specifici
      */
-    public final List<Effect> getEffects(){
+    /*public final List<Effect> getEffects(){
         return Collections.unmodifiableList(this.effectList);
-    }
+    }*/
 
     /**
      * Ritorna una LISTA di effetti per questo Element in base all'IndicatorType specificato. E' una lista per poter
      * permettere all'Element di avere Effect con IndicatorType duplici, es.: 2 Effect entrambi aventi
      * IndicatorType.POLLUTION
      */
-    protected List<Effect> findEffects(IndicatorType indicator) {
+    /*protected List<Effect> findEffects(IndicatorType indicator) {
         return effectList.stream()
                 .filter(e -> e.indicator() == indicator)
                 .toList();
-    }
+    }*/
 
     /**
      * Ritorna una descrizione dell'Element. Va implementato per ciascuna classe figlia, in quanto abstract
@@ -70,20 +69,20 @@ public abstract class AbstractCityElement {
 
     /**
      * Classe statica da estendere per creare Element che prevedono la presenza di persone al loro interno </br>
-     * es.: {@link Commercial}, {@link Industrial}, {@link Residential}
+     * es.: {link Commercial}, {link Industrial}, {link Residential}
      */
     public abstract static class Building extends AbstractCityElement{
 
         protected int capacity;
 
-        public Building(String name, float cost, List<Effect> effectList, int capacity) {
-            super(name, cost, effectList);
+        public Building(String name, float cost, int capacity) {
+            super(name, cost);
             this.capacity = capacity;
         }
 
-        public Building(String name, float cost, int people){
+        /*public Building(String name, float cost, int people){
             this(name, cost, List.of(), people);
-        }
+        }*/
 
         /**
          * Ritorna gli "abitanti" del building
@@ -95,20 +94,20 @@ public abstract class AbstractCityElement {
 
     /**
      * Classe statica da estendere per creare Element che non necessitano di tener traccia delle persone al loro interno </br>
-     * es.: {@link Park}, {@link Road}
+     * es.: {link Park}, {link Road}
      */
     public abstract static class Infrastructure extends AbstractCityElement{
 
-        public Infrastructure(String name, float cost, List<Effect> effectList){
-            super(name, cost, effectList);
+        public Infrastructure(String name, float cost){
+            super(name, cost);
         }
 
         /**
          * Costruttore per infrastructure che non creano Effect
          * es.: {@link Road}
          */
-        public Infrastructure(String name, float cost) {
+        /*public Infrastructure(String name, float cost) {
             super(name, cost);
-        }
+        }*/
     }
 }

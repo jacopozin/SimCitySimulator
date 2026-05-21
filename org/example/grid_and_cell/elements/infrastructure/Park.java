@@ -1,15 +1,11 @@
-package elements.infrastructure;
+package grid_and_cell.elements.infrastructure;
 
-import elements.AbstractCityElement;
-
-import java.util.List;
+import grid_and_cell.elements.AbstractCityElement;
 
 public class Park extends AbstractCityElement.Infrastructure {
 
     public Park(float cost) {
-        super("Park", cost, List.of(
-                //new Effect(IndicatorType.HAPPINESS, 200)
-        ));
+        super("Park", cost);
     }
 
     @Override

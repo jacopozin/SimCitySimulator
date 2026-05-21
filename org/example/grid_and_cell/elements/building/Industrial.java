@@ -1,8 +1,7 @@
-package elements.building;
+package grid_and_cell.elements.building;
 
 import enum_holder.IndicatorType;
-import elements.AbstractCityElement;
-import effects.Effect;
+import grid_and_cell.elements.AbstractCityElement;
 
 import java.util.List;
 
@@ -16,10 +15,7 @@ public class Industrial extends AbstractCityElement.Building {
      * @param workers numero di lavoratori
      */
     public Industrial(String name, float cost, int workers) {
-        super(name, cost, List.of(
-                //new Effect(IndicatorType.BUDGET, 200),
-                //new Effect(IndicatorType.POLLUTION, 50)
-        ), workers);
+        super(name, cost, workers);
     }
 
     @Override

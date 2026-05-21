@@ -1,6 +1,6 @@
 package grid_and_cell;
 
-import elements.AbstractCityElement;
+import grid_and_cell.elements.AbstractCityElement;
 
 public class Cell {
 

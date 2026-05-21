@@ -1,6 +1,9 @@
 package city_elements;
 
 import java.util.Random;
+import java.lang.Math;
+
+import grid_and_cell.Grid;
 
 public class CityState
 {
@@ -8,6 +11,8 @@ public class CityState
     private long population = 0;
     private float happiness = 0;
     private float pollution = 0;
+
+    private Grid grid;
 
     public CityState()
     {
@@ -19,8 +24,21 @@ public class CityState
         float temp_happiness = rand.nextFloat(50, 100);
         float temp_pollution = rand.nextFloat(5, 40);
 
-        happiness = ((int)(temp_happiness * 10)) / 10.0f;
-        pollution = ((int)(temp_pollution * 10)) / 10.0f;
+        happiness = roundValue(temp_happiness);
+        pollution = roundValue(temp_pollution);
+
+        grid = new Grid(20, 20);
+    }
+
+    public CityState(int _capital, int _population, float _happiness, float _pollution)
+    {
+        System.out.println("CityState initialized");
+
+        capital = _capital;
+        population = _population;
+
+        happiness = roundValue(_happiness);
+        pollution = roundValue(_pollution);
     }
 
     public void ModifyCapital(long amount)
@@ -35,31 +53,39 @@ public class CityState
 
     public void ModifyHappiness(float amount)
     {
-        happiness += ((int)(amount * 100)) / 100.0f;
-
-        if(happiness < 0)
-        {
-            happiness = 0;
-        }
-        if(happiness > 100)
-        {
-            happiness = 100;
-        }
+        happiness += roundValue(amount);
+        happiness = correctValue(happiness);
     }
 
     public void ModifyPollution(float amount)
     {
-        pollution += ((int)(amount * 100)) / 100.0f;
-
-        if(pollution < 0)
-        {
-            pollution = 0;
-        }
-        if(pollution > 100)
-        {
-            pollution = 100;
-        }
+        pollution += roundValue(amount);
+        pollution = correctValue(pollution);
     }
+
+    private float roundValue(float ammount_to_check)
+    {
+        ammount_to_check = (Math.round(ammount_to_check * 100)) / 100.0f;
+
+        return ammount_to_check;
+    }
+
+    private float correctValue(float ammount_to_check)
+    {
+        if(ammount_to_check < 0)
+        {
+            ammount_to_check = 0.0f;
+        }
+
+        if(ammount_to_check > 100)
+        {
+            ammount_to_check = 100.0f;
+        }
+
+        return ammount_to_check;
+    }
+
+    //BLABLABLA
 
     public String toString()
     {

@@ -1,6 +1,6 @@
-package elements.infrastructure;
+package grid_and_cell.elements.infrastructure;
 
-import elements.AbstractCityElement;
+import grid_and_cell.elements.AbstractCityElement;
 
 public class Road extends AbstractCityElement.Infrastructure {
 
