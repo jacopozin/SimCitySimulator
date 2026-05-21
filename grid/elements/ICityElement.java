@@ -1,7 +1,7 @@
-package org.example.grid_and_cell.elements;
+package org.example.grid.elements;
 
-import org.example.grid_and_cell.elements.building.*;
-import org.example.grid_and_cell.elements.infrastructure.*;
+import org.example.grid.elements.building.*;
+import org.example.grid.elements.infrastructure.*;
 
 public interface ICityElement {
 

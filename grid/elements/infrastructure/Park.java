@@ -1,4 +1,4 @@
-package org.example.grid_and_cell.elements.infrastructure;
+package org.example.grid.elements.infrastructure;
 
 public class Park extends Infrastructure {
 

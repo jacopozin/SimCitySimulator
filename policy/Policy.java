@@ -1,6 +1,4 @@
-package org.example.Policy;
-
-import java.util.List;
+package org.example.policy;
 
 public abstract class Policy {
 

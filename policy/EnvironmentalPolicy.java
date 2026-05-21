@@ -1,4 +1,4 @@
-package org.example.Policy;
+package org.example.policy;
 
 public class EnvironmentalPolicy extends Policy {
 

@@ -1,4 +1,4 @@
-package org.example.grid_and_cell.elements.building;
+package org.example.grid.elements.building;
 
 public class Commercial extends Building {
 
