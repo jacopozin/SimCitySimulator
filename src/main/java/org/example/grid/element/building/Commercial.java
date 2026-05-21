@@ -1,6 +1,17 @@
+<<<<<<< HEAD:src/main/java/org/example/grid/element/building/Commercial.java
 package org.example.grid.element.building;
 
 public class Commercial extends Building {
+=======
+package grid_and_cell.elements.building;
+
+import enum_holder.IndicatorType;
+import grid_and_cell.elements.AbstractCityElement;
+
+import java.util.List;
+
+public class Commercial extends AbstractCityElement.Building {
+>>>>>>> main:org/example/grid_and_cell/elements/building/Commercial.java
 
     // Sapere il numero di dipendenti non penso serva, potrebbe essere utile per un indicatore DISOCCUPAZIONE
     /**

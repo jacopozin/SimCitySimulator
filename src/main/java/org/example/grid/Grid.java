@@ -3,6 +3,10 @@ package org.example.grid;
 import org.example.grid.element.ICityElement;
 
 import java.util.List;
+<<<<<<< HEAD:src/main/java/org/example/grid/Grid.java
+=======
+import grid_and_cell.elements.AbstractCityElement;
+>>>>>>> main:org/example/grid_and_cell/Grid.java
 
 public class Grid {
 
@@ -16,11 +20,22 @@ public class Grid {
     private final Cell[][] cells;
 
     //COSTRUTTORE (CREA UNA GRIGLIA width x height)
+<<<<<<< HEAD:src/main/java/org/example/grid/Grid.java
     public Grid(int width, int height) {
         //SISTEMARE
         this.width = width;
         this.height = height;
         this.cells = new Cell[0][0];
+=======
+    public Grid(int _width, int _height)
+    {
+        System.out.println("Grid initialized");
+
+        // SISTEMARE
+        width = _width;
+        height = _height;
+        cells = new Cell[0][0];
+>>>>>>> main:org/example/grid_and_cell/Grid.java
     }
 
     //===========================

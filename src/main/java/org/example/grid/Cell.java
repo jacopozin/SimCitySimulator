@@ -1,6 +1,10 @@
 package org.example.grid;
 
+<<<<<<< HEAD:src/main/java/org/example/grid/Cell.java
 import org.example.grid.element.ICityElement;
+=======
+import grid_and_cell.elements.AbstractCityElement;
+>>>>>>> main:org/example/grid_and_cell/Cell.java
 
 public class Cell {
 
