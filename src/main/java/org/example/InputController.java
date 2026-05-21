@@ -1,20 +1,16 @@
-<<<<<<< HEAD:src/main/java/org/example/InputController.java
+
 package org.example;
 
-
 import org.example.city.CityClass;
-=======
-
-import enum_holder.CityInstantationType;
-import city_elements.CityState;
->>>>>>> main:org/example/InputController.java
+import org.example.city.CityState;
+import org.example.enums.CityInstantationType;
 
 public class InputController
 {
     //private CityClass city;
     public static GameState game_state;
 
-    public InputController(JavaFXView _javaFX_view, CityState _city_state)
+    public InputController(JavaFXView javaView, CityState cityState)
     {
         System.out.println("InputController initialized");
     }

@@ -1,10 +1,11 @@
+package org.example;
 
-import city_elements.CityState;
-import enum_holder.CityInstantationType;
+import org.example.city.CityState;
+import org.example.enums.CityInstantationType;
 
-public class GameState
-{
-    private static CityState city_state;
+public class GameState {
+
+    private static org.example.city.CityState city_state;
 
     public GameState(CityInstantationType instantiation_type)
     {

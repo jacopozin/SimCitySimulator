@@ -1,9 +1,9 @@
 package org.example.city;
 
+import org.example.grid.Grid;
+
 import java.util.Random;
 import java.lang.Math;
-
-import grid_and_cell.Grid;
 
 public class CityState
 {

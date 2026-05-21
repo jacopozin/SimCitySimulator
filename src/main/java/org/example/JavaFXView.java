@@ -1,12 +1,14 @@
+package org.example;
+
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-public class JavaFXView
-{
+public class JavaFXView {
+
     private InputController input_controller;
-    private JavaFXAdapter javaFX_adapter;
+    private Bootstrap bootstrap;
     private GameState game_state;
 
     public JavaFXView(Stage stage)

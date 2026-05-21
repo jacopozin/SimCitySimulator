@@ -1,36 +1,33 @@
-<<<<<<< HEAD:src/main/java/org/example/Bootstrap.java
 package org.example;
-=======
-
-import city_elements.CityState;
->>>>>>> main:org/example/JavaFXAdapter.java
 
 import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-<<<<<<< HEAD:src/main/java/org/example/Bootstrap.java
 public class Bootstrap extends Application {
-=======
-public class JavaFXAdapter extends Application
-{
-    private InputController input_controller;
-    private JavaFXView javaFX_view;
-    private CityState city_state;
->>>>>>> main:org/example/JavaFXAdapter.java
 
     @Override
     public void start(Stage stage)
     {
         System.out.println("JavaFXAdapter initialized");
 
-        // MODEL
-        city_state = new CityState();
+        Button button1 = new Button("New Game");
+        Button button2 = new Button("Load Game");
 
-        // VIEW
-        javaFX_view = new JavaFXView(stage);
+        VBox layout = new VBox(10);
+        layout.getChildren().addAll(button1, button2);
 
-        // CONTROLLER
-        input_controller = new InputController(javaFX_view, city_state);
+        Scene scene = new Scene(layout, 800, 600);
+
+        stage.setTitle("Sim City Simulator");
+        stage.setScene(scene);
+        stage.show();
+
+        //SISTEMARE
+        //InputController controller = new InputController();
+        //button1.setOnAction(e -> controller.onNewGameClicked());
     }
 }
 
