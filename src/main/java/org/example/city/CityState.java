@@ -41,6 +41,31 @@ public class CityState
         pollution = roundValue(_pollution);
     }
 
+    // ==============================
+    // METODI GETTER
+    // (necessari per le regole di emergenza delle Policy e per i test)
+    // ==============================
+
+    public long getCapital()
+    {
+        return capital;
+    }
+
+    public long getPopulation()
+    {
+        return population;
+    }
+
+    public float getHappiness()
+    {
+        return happiness;
+    }
+
+    public float getPollution()
+    {
+        return pollution;
+    }
+
     public void modifyCapital(long amount)
     {
         capital += amount;

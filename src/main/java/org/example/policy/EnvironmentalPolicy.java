@@ -9,7 +9,7 @@ public class EnvironmentalPolicy extends Policy {
     //  non ha senso che la classe base li conosca)
     private static final float POLLUTION_DELTA = -10.0f;
     private static final float HAPPINESS_DELTA = +5.0f;
-    private static final float BUDGET_DELTA    = -8.0f;
+    private static final long  CAPITAL_DELTA   = -8L;
 
     // SOGLIA E DELTA DI EMERGENZA:
     // SE L'INQUINAMENTO SUPERA QUESTA SOGLIA DOPO IL DELTA BASE,
@@ -29,22 +29,19 @@ public class EnvironmentalPolicy extends Policy {
     // APPLICA GLI EFFETTI AMBIENTALI PER UN TICK:
     // - RIDUCE L'INQUINAMENTO
     // - AUMENTA LA FELICITÀ
-    // - RIDUCE IL BUDGET (COSTO DEI SUSSIDI VERDI)
+    // - RIDUCE IL CAPITALE (COSTO DEI SUSSIDI VERDI)
     // - SE L'INQUINAMENTO È ANCORA CRITICO (> SOGLIA), APPLICA RIDUZIONE AGGIUNTIVA
     @Override
     public void apply(CityState state) {
+        state.ModifyPollution(POLLUTION_DELTA);
+        state.modifyHappiness(HAPPINESS_DELTA);
+        state.modifyCapital(CAPITAL_DELTA);
 
-    }
-
-    // ==============================
-    // HOOK DI CICLO DI VITA
-    // ==============================
-
-    @Override
-    protected void onActivate() {
-    }
-
-    @Override
-    protected void onDeactivate() {
+        // REGOLA DI EMERGENZA: se l'inquinamento è ancora sopra la soglia critica
+        // dopo il delta base, viene applicata una riduzione aggiuntiva.
+        // Modella un intervento straordinario in situazioni critiche (SCRUM-21)
+        if (state.getPollution() > POLLUTION_THRESHOLD) {
+            state.ModifyPollution(EMERGENCY_DELTA);
+        }
     }
 }

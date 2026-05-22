@@ -5,9 +5,12 @@ import org.example.city.CityState;
 public abstract class Policy {
 
     // DATA MEMBERS
+    // (corrispondono esattamente al domain model: solo name)
+    // isActive NON è un campo di Policy: chi gestisce quale policy è attiva
+    // è City, che mantiene un riferimento all'unica Policy corrente (relazione "uses 1").
+    // Questo è coerente con il SSD "Activate/Switch Policy", dove è il sistema
+    // a fare setInitialPolicy() e switchActivePolicy(), non la policy stessa.
     private final String name;
-    private boolean isActive;
-    //private final List<Effect> effects;
 
     // COSTRUTTORE
     public Policy(String name) {
@@ -19,34 +22,7 @@ public abstract class Policy {
     // ==============================
 
     public String getName() {
-        // SISTEMARE
-        return null;
-    }
-
-    public boolean isActive() {
-        return false;
-    }
-
-    // ==============================
-    // METODI DI ATTIVAZIONE
-    // ==============================
-
-    // ATTIVA LA POLICY (SE GIÀ ATTIVA, NON FA NULLA)
-    public final void activate() {
-    }
-
-    // DISATTIVA LA POLICY (SE GIÀ INATTIVA, NON FA NULLA)
-    public final void deactivate() {
-    }
-
-    // HOOK CHIAMATO UNA VOLTA QUANDO LA POLICY VIENE ATTIVATA
-    // LE SOTTOCLASSI POSSONO SOVRASCRIVERLO PER LOGICA ONE-TIME
-    protected void onActivate() {
-    }
-
-    // HOOK CHIAMATO UNA VOLTA QUANDO LA POLICY VIENE DISATTIVATA
-    // LE SOTTOCLASSI POSSONO SOVRASCRIVERLO PER LOGICA DI CLEANUP
-    protected void onDeactivate() {
+        return name;
     }
 
     // ==============================
@@ -54,15 +30,7 @@ public abstract class Policy {
     // ==============================
 
     // APPLICA GLI EFFETTI DELLA POLICY ALLO STATO DELLA CITTÀ PER UN TICK DI SIMULAZIONE
-    // RICEVE UN CityContext (INTERFACCIA MINIMALE) INVECE DI CityState
-    // PER MANTENERE IL MINIMO ACCOPPIAMENTO CON IL RESTO DEL DOMINIO
+    // CHIAMATO DAL SISTEMA OGNI TICK (vedi SSD - Advance Simulation Tick: applyActivePolicy())
     public abstract void apply(CityState state);
 
-    // ==============================
-    // METODO DI UTILITY
-    // ==============================
-
-    // APPLICA TUTTI GLI EFFECT REGISTRATI AL CONTESTO
-    // CHIAMATO DALLE SOTTOCLASSI DENTRO apply()
-    //protected void applyAllEffects(CityContext ctx) {}
 }
