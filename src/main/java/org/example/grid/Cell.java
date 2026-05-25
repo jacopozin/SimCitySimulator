@@ -1,13 +1,16 @@
 package org.example.grid;
 
-import org.example.grid.element.Empty;
 import org.example.grid.element.ICityElement;
 
 public class Cell {
 
+    public static class CellAlreadyOccupiedException extends Exception {}
+    public static class CellIsEmptyException extends Exception {}
+
+    //DATA MEMBERS
     private final int x ;
     private final int y ;
-    private ICityElement element = Empty.EMPTY;
+    private ICityElement element ;
 
     //COSTRUTTORE (CREA UNA CELLA VUOTA DI COORDINATE x,y)
     public Cell(int x, int y) {
@@ -23,11 +26,11 @@ public class Cell {
         return this.x;
     }
 
-    public int getY(){
+    public int getY() {
         return this.y;
     }
 
-    // Se la cella e' vuota, conviene ritornare null? O sarebbe meglio dare un Building/Element considerato "vuoto"?
+    //NOTA: SE LA CELLA È VUOTA RESTITUISCE NULL
     public ICityElement getElement() {
         return this.element;
     }
@@ -38,7 +41,7 @@ public class Cell {
 
     //RESTITUISCE true SE LA CELLA È VUOTA, false ALTRIMENTI
     public boolean isEmpty() {
-        return this.element instanceof Empty;
+        return this.getElement() == null;
     }
 
     //==============================================
@@ -46,19 +49,16 @@ public class Cell {
     //==============================================
 
     //ASSEGNA UN CityElement ALLA CELLA (SE LA CELLA CONTIENE GIÀ UN ELEMENTO, LANCIA UN'ECCEZIONE)
-    public void setElement(ICityElement element) throws CellAlreadyOccupiedException, IllegalArgumentException {
-        if(element == null) throw new IllegalArgumentException();
-        else if(!this.isEmpty()) throw new CellAlreadyOccupiedException();
-        else this.element = element;
+    public void setElement(ICityElement element) throws CellAlreadyOccupiedException {
+        if (!this.isEmpty()) throw new CellAlreadyOccupiedException();
+        this.element = element;
     }
 
     //RIMUOVE IL CityElement ASSOCIATO ALLA CELLA (SE LA CELLA È VUOTA, LANCIA UN'ECCEZIONE)
     public ICityElement removeElement() throws CellIsEmptyException {
-        if(this.isEmpty()) throw new CellIsEmptyException();
-        ICityElement old = this.element;
-        this.element = Empty.EMPTY;
-        return old;
+        if (this.isEmpty()) throw new CellIsEmptyException();
+        ICityElement removed = this.getElement();
+        this.element = null;
+        return removed;
     }
-
-    //public boolean validateElement()
 }
