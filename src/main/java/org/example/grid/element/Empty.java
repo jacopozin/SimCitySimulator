@@ -4,6 +4,8 @@ public class Empty implements ICityElement{
 
     public static final Empty EMPTY = new Empty();
 
+    // Si potrebbe usare uno dei parametri sotto per identificare che si sta lavorando con un Element EMPTY, al posto
+    // di avere un'intera classe a parte
     private Empty(){
 
     }

@@ -2,13 +2,12 @@ package org.example.grid;
 
 import org.example.grid.element.ICityElement;
 
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Grid {
-
-    private class InvalidPositionException extends Throwable { }
-    private class CellAlreadyOccupiedException extends Throwable { }
-    private class CellIsEmptyException extends Throwable { }
 
     // DATA MEMBERS
     private final int width;
@@ -17,10 +16,16 @@ public class Grid {
 
     //COSTRUTTORE (CREA UNA GRIGLIA width x height)
     public Grid(int width, int height) {
-        //SISTEMARE
         this.width = width;
         this.height = height;
         this.cells = new Cell[0][0];
+
+        //populateGrid();
+    }
+
+    // Metodo per riempire la Grid di Cell quando viene creata?
+    private void populateGrid(){
+
     }
 
     //===========================
@@ -28,12 +33,11 @@ public class Grid {
     //===========================
 
     public int getWidth() {
-        //SISTEMARE
-        return 0;
+        return this.width;
     }
+
     public int getHeight() {
-        //SISTEMARE
-        return 0;
+        return this.height;
     }
 
     //==============================================
@@ -45,16 +49,22 @@ public class Grid {
         //SISTEMARE
         return null;
     }
+
     // RESTITUISCE TUTTI GLI ELEMENTI DELLA GRIGLIA
     public List<ICityElement> getAllElements() {
         //SISTEMARE
         return null;
     }
+
     // RESTITUISCE TUTTE LE CELLE DELLA GRIGLIA
-    public List<Cell> getAllCells() {
-        //SISTEMARE
-        return null;
+    public Cell[][] getAllCells() {
+
+        // Ritorna una copia della matrice, non la vera matrice, ma dato che la matrice contiene Objects, stiamo
+        // comunque passando le reference di quegli Object, lasciandoli vulnerabili. Idealmente creiamo copie di quegli
+        // Objects, ma poi dovremmo anche prendere tale copie e scriverne i cambiamenti sugli Object originali
+        return this.cells.clone();
     }
+
     // RESTITUISCE LE CELLE ADIACENTI (DA DEFINIRE: N,S,W,E OPPURE ANCHE LE DIAGONALI?)
     public List<Cell> getAdjacentCells(int x, int y) throws InvalidPositionException {
         //SISTEMARE
@@ -67,9 +77,14 @@ public class Grid {
 
     // RESTITUISCE true SE LE COORDINATE SONO VALIDE, ALTRIMENTI false
     public boolean isValidPosition(int x, int y) {
-        //SISTEMARE
-        return false;
+        try{
+            Cell cell = getCellAt(x, y);
+        }catch (InvalidPositionException e){
+            return false;
+        }
+        return true;
     }
+
     // RESTITUISCE true SE LA CELLA È DISPONIBILE, ALTRIMENTI false (LANCIA ECCEZIONE SE LE COORDINATE NON SONO VALIDE)
     public boolean isCellAvailable(int x, int y) throws InvalidPositionException {
         //SISTEMARE
