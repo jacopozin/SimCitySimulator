@@ -13,8 +13,12 @@ public interface ICityElement {
     float getCost();
 
     /**
-     * Ritorna una descrizione dell'Element. Va implementato per ciascuna classe, nel nostro caso sara' compito delle
-     * classi specifiche, come {@link Commercial}, {@link Park}
+     * Ritorna i "residenti" dell'Element
+     */
+    int getCapacity();
+
+    /**
+     * Ritorna una descrizione dell'Element. Va implementato per ciascuna classe
      */
     String getDescription();
 
