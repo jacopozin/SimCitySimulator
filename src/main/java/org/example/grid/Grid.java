@@ -99,7 +99,7 @@ public class Grid {
 
     // RESTITUISCE true SE LE COORDINATE SONO VALIDE, ALTRIMENTI false
     public boolean isValidPosition(int x, int y) {
-        return (x >= 0 && x < this.getWidth() && y >= 0 && y < this.getHeight());
+        return (x >= 0 && x < this.width && y >= 0 && y < this.height);
     }
 
     // RESTITUISCE true SE LA CELLA È DISPONIBILE, ALTRIMENTI false (LANCIA ECCEZIONE SE LE COORDINATE NON SONO VALIDE)
