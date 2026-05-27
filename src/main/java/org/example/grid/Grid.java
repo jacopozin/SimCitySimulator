@@ -2,14 +2,9 @@ package org.example.grid;
 
 import org.example.grid.element.ICityElement;
 
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
 public class Grid {
-
-    public static class InvalidPositionException extends Exception { }
-    public static class CellAlreadyOccupiedException extends Exception { }
-    public static class CellIsEmptyException extends Exception { }
 
     // DATA MEMBERS
     private final int width;
@@ -21,6 +16,12 @@ public class Grid {
         this.width = width;
         this.height = height;
         this.cells = new Cell[width][height];
+
+        populateGrid();
+    }
+
+    // Metodo per riempire la Grid di Cell nuove
+    private void populateGrid(){
         for (int i = 0; i < width; i++) {
             for (int j = 0; j < height; j++)
                 this.cells[i][j] = new Cell(i, j);
@@ -34,6 +35,7 @@ public class Grid {
     public int getWidth() {
         return this.width;
     }
+
     public int getHeight() {
         return this.height;
     }
@@ -47,40 +49,47 @@ public class Grid {
         if (!this.isValidPosition(x, y)) throw new InvalidPositionException();
         return this.cells[x][y];
     }
-    // RESTITUISCE TUTTE LE CELLE DELLA GRIGLIA (Complessità O(w*h))
-    public List<Cell> getAllCells() {
-        List<Cell> result = new ArrayList<>();
-        for (int i = 0 ; i < this.getWidth() ; i++) {
-            for (int j = 0 ; j < this.getHeight() ; j++)
-                result.add(this.getCellAt[i][j]);
-        }
-        return result;
-    }
-    // RESTITUISCE TUTTI GLI ELEMENTI DELLA GRIGLIA (Complessità O(w*h))
+
+    // RESTITUISCE TUTTI GLI ELEMENTI DELLA GRIGLIA
     public List<ICityElement> getAllElements() {
         List<ICityElement> result = new ArrayList<>();
         for (Cell cell : this.getAllCells()) {
+
+            // La risultante List puo' essere piu' corta dell'effettiva lunghezza della matrice
             if(!cell.isEmpty()) result.add(cell.getElement());
         }
         return result;
     }
-    // RESTITUISCE LE CELLE VICINE (N,S,W,E E LE DIAGONALI)
+
+    // RESTITUISCE TUTTE LE CELLE DELLA GRIGLIA
+    public List<Cell> getAllCells() {
+        List<Cell> result = new ArrayList<>();
+        for (int i = 0 ; i < this.width ; i++) {
+            for (int j = 0 ; j < this.height ; j++)
+                result.add(this.getCellAt(i, j));
+        }
+        return result;
+    }
+
+    public List<ICityElement> getNearbyElements(int x, int y) throws InvalidPositionException {
+        List<ICityElement> result = new ArrayList<>();
+        for (Cell cell : this.getNearbyCells(x, y))
+            if (!cell.isEmpty()) result.add(cell.getElement());
+        return result;
+    }
+
+    // RESTITUISCE LE CELLE ADIACENTI (DA DEFINIRE: N,S,W,E OPPURE ANCHE LE DIAGONALI?)
     public List<Cell> getNearbyCells(int x, int y) throws InvalidPositionException {
         if (!this.isValidPosition(x, y)) throw new InvalidPositionException();
         List<Cell> result = new ArrayList<>();
+
         for (int dx = -1 ; dx <= 1 ; dx++) {
             for (int dy = -1 ; dy <= 1 ; dy++) {
                 if (!(dx == 0 && dy == 0) && this.isValidPosition(x + dx, y + dy))
                     result.add(this.cells[x + dx][y + dy]);
             }
         }
-        return result;
-    }
-    // RESTITUISCE GLI ELEMENTI NELLE CELLE VICINE (N,S,W,E E LE DIAGONALI)
-    public List<ICityElement> getNearbyElements(int x, int y) throws InvalidPositionException {
-        List<ICityElement> result = new ArrayList<>();
-        for (Cell cell : this.getNearbyCells(x, y))
-            if (!cell.isEmpty()) result.add(cell.getElement());
+
         return result;
     }
 
@@ -90,8 +99,9 @@ public class Grid {
 
     // RESTITUISCE true SE LE COORDINATE SONO VALIDE, ALTRIMENTI false
     public boolean isValidPosition(int x, int y) {
-         return (x >= 0 && x < this.getWidth() && y >= 0 && y < this.getHeight());
+        return (x >= 0 && x < this.getWidth() && y >= 0 && y < this.getHeight());
     }
+
     // RESTITUISCE true SE LA CELLA È DISPONIBILE, ALTRIMENTI false (LANCIA ECCEZIONE SE LE COORDINATE NON SONO VALIDE)
     public boolean isCellAvailable(int x, int y) throws InvalidPositionException {
         return this.getCellAt(x, y).isEmpty();
@@ -110,7 +120,7 @@ public class Grid {
         try {
             this.getCellAt(x, y).setElement(element);
         }
-        catch (Cell.CellAlreadyOccupiedException e) {
+        catch (CellAlreadyOccupiedException e) {
             throw new CellAlreadyOccupiedException();
         }
     }
@@ -124,7 +134,7 @@ public class Grid {
         try {
             return this.getCellAt(x, y).removeElement();
         }
-        catch (Cell.CellIsEmptyException e) {
+        catch (CellIsEmptyException e) {
             throw new CellIsEmptyException();
         }
     }
@@ -133,11 +143,8 @@ public class Grid {
     //METODI DI UTILITY GLOBALE
     //============================
 
-    //RIPORTA LA GRIGLIA ALLO STATO INIZIALE
+    //RIPORTA LA GRIGLIA ALLO STATO INIZIALE (DA CHIARIRE SE SERVE)
     public void reset() {
-        for (int i = 0; i < this.width; i++) {
-            for (int j = 0; j < this.height; j++)
-                this.cells[i][j] = new Cell(i, j);
-        }
+        populateGrid();
     }
 }
