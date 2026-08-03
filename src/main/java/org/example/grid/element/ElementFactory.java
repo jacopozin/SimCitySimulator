@@ -6,34 +6,18 @@ import org.example.grid.element.infrastructure.Road;
 
 public class ElementFactory {
 
-    // Da sistemare i costruttori di ciascuna classe per avere nome finale formattato:
-    // "CATEGORIA//NOME", ad esempio "ROAD//Highway", "POWERPLANT//Nuclear"
+    //COSTRUTTORE dell'oggetto factory su cui poi verrà chiamato il "factory method"
+    public ElementFactory() {}
 
-    public static Road road() {
-        return new Road(new CityElement.Builder("Highway", 100f, 0));
-    }
-
-    public static Road highway() {
-        return new Road(new CityElement.Builder("Road", 1000f, 0)
-                .pollution(10f)
-                .happiness(-10f));
-    }
-
-    public static Park park() {
-        return new Park(new CityElement.Builder("Park", 200f, 0)
-                .budget(20f)
-                .happiness(100f)
-                .pollution(-5f));
-    }
-
-    public static PowerPlant nuclearPowerPlant() {
-        return new PowerPlant(new CityElement.Builder("Nuclear", 5000f, 0)
-                .happiness(20f));
-    }
-
-    public static PowerPlant coalPowerPlant() {
-        return new PowerPlant(new CityElement.Builder("Coal", 1000f, 0)
-                .happiness(-50f)
-                .pollution(50f));
+    //FACTORY METHOD: restituisce un CityElement di tipo ICityElement in funzione del TIPO passatogli in input
+    public ICityElement create(ElementType type) {
+        return switch (type) {
+            case RESIDENTIAL -> new Residential() ;
+            case INDUSTRIAL  -> new Industrial() ;
+            case COMMERCIAL  -> new Commercial() ;
+            case PARK        -> new Park() ;
+            case ROAD        -> new Road() ;
+            case POWER_PLANT -> new PowerPlant() ;
+        } ;
     }
 }

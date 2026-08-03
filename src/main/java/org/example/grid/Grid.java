@@ -1,3 +1,7 @@
+/*NOTA: se volessimo implementare un sistema di incremento dei tick automatico
+* (ad esempio dopo X secondi), allora bisognerebbe mettere come "synchronized" tutti
+* i metodi di lettura e scrittura della grid (tranne populateGrid(), getWidth(), getHeight(),
+* isValidPosition() e isCellAvailable())*/
 package org.example.grid;
 
 import org.example.grid.element.ICityElement;
