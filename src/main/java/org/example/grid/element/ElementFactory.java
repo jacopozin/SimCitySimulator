@@ -1,8 +1,7 @@
 package org.example.grid.element;
 
-import org.example.grid.element.infrastructure.Park;
-import org.example.grid.element.infrastructure.PowerPlant;
-import org.example.grid.element.infrastructure.Road;
+import org.example.grid.element.building.*;
+import org.example.grid.element.infrastructure.*;
 
 public class ElementFactory {
 

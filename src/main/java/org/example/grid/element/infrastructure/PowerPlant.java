@@ -1,33 +1,13 @@
 package org.example.grid.element.infrastructure;
 
-import org.example.grid.element.CityElement;
+import org.example.grid.element.ElementType;
 
-public class PowerPlant extends CityElement {
+public class PowerPlant extends Infrastructure {
 
-    public PowerPlant(CityElement.Builder builder){
-        super(builder);
-    }
+    //Costruttore base del cityElement "PowerPlant"
+    public PowerPlant() { super(0, 0, 0, 0, 0, 0, 0, 0); }
 
-    /*
-    private PowerPlant(String name, float cost, float budget, float population, float happiness, float pollution) {
-        super("POWERPLANT//" + name, cost, budget, population, happiness, pollution);
-    }
-
-     */
-
+    //override del metodo getType() di CityElement che restituisce il tipo di cityElement
     @Override
-    public String getDescription() {
-        return "Electricity Generator";
-    }
-
-    /*
-    public static PowerPlant createCoalPowerPlant(){
-        return new PowerPlant("Coal", 1000f, 0f, 0f, -50f, 50f);
-    }
-
-    public static PowerPlant createNuclearPowerPlant(){
-        return new PowerPlant("Nuclear", 5000f, 0f, 0f, 20f, 0f);
-    }
-
-     */
+    public ElementType getType() { return ElementType.POWER_PLANT; }
 }

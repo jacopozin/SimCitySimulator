@@ -1,21 +1,17 @@
 package org.example.grid.element.building;
 
-import org.example.grid.element.CityElement;
+import org.example.grid.element.ElementType;
 
-public class Industrial extends CityElement {
+public class Industrial extends Building {
 
-    // Sapere il numero di lavoratori non penso serva, potrebbe essere utile per un indicatore DISOCCUPAZIONE
-    /**
-     * Costruttore per un Building di tipo industriale
-     * @param name nome dell'attivita' industriale, es.: Acciaieria
-     * @param cost costo di costruzione del Building
-     */
-    public Industrial(String name, float cost, float budget, float population, float happiness, float pollution) {
-        super(name, cost, budget, population, happiness, pollution);
+    //Costruttore base del cityElement "Industrial"
+    public Industrial() {
+        super(0, 0, 0, 0, 0, 0, 0, 0);
     }
 
+    //override del metodo getType() di CityElement che restituisce il tipo di cityElement
     @Override
-    public String getDescription() {
-        return "Industrial building";
+    public ElementType getType() {
+        return ElementType.INDUSTRIAL;
     }
 }

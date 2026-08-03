@@ -1,33 +1,17 @@
 package org.example.grid.element.infrastructure;
 
-import org.example.grid.element.CityElement;
+import org.example.grid.element.ElementType;
 
-public class Road extends CityElement {
+public class Road extends Infrastructure {
 
-    public Road(CityElement.Builder builder){
-        super(builder);
+    //Costruttore base del cityElement "Road"
+    public Road(){
+        super(0, 0, 0, 0, 0, 0, 0, 0);
     }
 
-    /*
-    private Road(String name, float cost, float budget, float population, float happiness, float pollution) {
-        super("ROAD//" + name, cost, budget, population, happiness, pollution);
-    }
-
-     */
-
+    //override del metodo getType() di CityElement che restituisce il tipo di cityElement
     @Override
-    public String getDescription() {
-        return "Road Infrastructure";
+    public ElementType getType() {
+        return ElementType.ROAD;
     }
-
-    /*
-    public static Road createHighway(){
-        return new Road("Highway", 1000f, 0f, 0f, -10f, 10f);
-    }
-
-    public static Road createRoad(){
-        return new Road("Road", 100f, 0f, 0f, 0f, 0f);
-    }
-
-     */
 }

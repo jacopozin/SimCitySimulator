@@ -1,29 +1,17 @@
 package org.example.grid.element.infrastructure;
 
-import org.example.grid.element.CityElement;
+import org.example.grid.element.ElementType;
 
-public class Park extends CityElement {
+public class Park extends Infrastructure {
 
-    public Park(CityElement.Builder builder){
-        super(builder);
+    //Costruttore base del cityElement "Park"
+    public Park(){
+        super(0, 0, 0, 0, 0, 0, 0, 0);
     }
 
-    /*
-    private Park(String name, float cost, float budget, float population, float happiness, float pollution) {
-        super("PARK//" + name, cost, budget, population, happiness, pollution);
-    }
-
-     */
-
+    //override del metodo getType() di CityElement che restituisce il tipo di cityElement
     @Override
-    public String getDescription() {
-        return "Park";
+    public ElementType getType() {
+        return ElementType.PARK;
     }
-
-    /*
-    public static Park createPark(){
-        return new Park("Park", 200f, 20f, 0f, 100, -5f);
-    }
-
-     */
 }
