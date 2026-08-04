@@ -5,15 +5,15 @@ package org.example.grid.element;
  */
 public abstract class CityElement implements ICityElement {
 
-    private int baseCost;
-    private int basePopulation;
-    private double basePollution;
-    private double baseHappiness;
+    private final int baseCost;
+    private final int basePopulation;
+    private final double basePollution;
+    private final double baseHappiness;
 
-    private int budgetDelta = 0;
-    private int populationDelta = 0;
-    private double pollutionDelta = 0;
-    private double happinessDelta = 0;
+    private final int budgetDelta;
+    private final int populationDelta;
+    private final double pollutionDelta;
+    private final double happinessDelta;
 
     protected CityElement(int baseCost, int basePopulation, double basePollution, double baseHappiness, int budgetDelta, int populationDelta, double pollutionDelta, double happinessDelta){
         this.baseCost = baseCost;
