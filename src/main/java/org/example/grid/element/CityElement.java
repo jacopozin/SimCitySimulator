@@ -5,109 +5,65 @@ package org.example.grid.element;
  */
 public abstract class CityElement implements ICityElement {
 
-    private String name;
-    private float cost;
-    private int capacity;
-    private float budget = 0;
-    private float population = 0;
-    private float happiness = 0;
-    private float pollution = 0;
+    private int baseCost;
+    private int basePopulation;
+    private double basePollution;
+    private double baseHappiness;
 
-    protected CityElement(Builder builder){
-        this(builder.name, builder.cost, builder.capacity, builder.budget, builder.population, builder.happiness, builder.pollution);
-    }
+    private int budgetDelta = 0;
+    private int populationDelta = 0;
+    private double pollutionDelta = 0;
+    private double happinessDelta = 0;
 
-    protected CityElement(String name, float cost, float budget, float population, float happiness, float pollution){
-        this(name, cost, 0, budget, population, happiness, pollution);
-    }
+    protected CityElement(int baseCost, int basePopulation, double basePollution, double baseHappiness, int budgetDelta, int populationDelta, double pollutionDelta, double happinessDelta){
+        this.baseCost = baseCost;
+        this.basePopulation = basePopulation;
+        this.basePollution = basePollution;
+        this.baseHappiness = baseHappiness;
 
-    protected CityElement(String name, float cost, int capacity, float budget, float population, float happiness, float pollution){
-        this(name, cost, capacity);
-        this.budget = budget;
-        this.population = population;
-        this.happiness = happiness;
-        this.pollution = pollution;
-    }
-
-    private CityElement(String name, float cost, int capacity){
-        this.name = name;
-        this.cost = cost;
-        this.capacity = capacity;
+        this.budgetDelta = budgetDelta;
+        this.populationDelta = populationDelta;
+        this.pollutionDelta = pollutionDelta;
+        this.happinessDelta = happinessDelta;
     }
 
     @Override
-    public String getName(){
-        return this.name;
+    public int getBaseCost() {
+        return this.baseCost;
     }
 
     @Override
-    public float getCost() {
-        return this.cost;
+    public int getBasePopulation(){
+        return this.basePopulation;
     }
 
     @Override
-    public int getCapacity(){
-        return this.capacity;
+    public double getBasePollution(){
+        return this.basePollution;
     }
 
     @Override
-    public float getBudgetDelta(){
-        return this.budget;
+    public double getBaseHappiness(){
+        return this.baseHappiness;
     }
 
     @Override
-    public float getPopulationDelta(){
-        return this.population;
+    public int getBudgetDelta(){
+        return this.budgetDelta;
     }
 
     @Override
-    public float getHappinessDelta(){
-        return this.happiness;
+    public int getPopulationDelta(){
+        return this.populationDelta;
     }
 
     @Override
-    public float getPollutionDelta(){
-        return this.pollution;
+    public double getPollutionDelta(){
+        return this.pollutionDelta;
     }
 
-    public static class Builder{
-
-        private final String name;
-        private float cost;
-        private final int capacity;
-        private float budget = 0;
-        private float population = 0;
-        private float happiness = 0;
-        private float pollution = 0;
-
-        public Builder(String name, float cost, int capacity){
-            this.name = name;
-            this.cost = cost;
-            this.capacity = capacity;
-        }
-
-        public Builder cost(float cost){
-            this.cost = cost;
-            return this;
-        }
-
-        public Builder budget(float budget){
-            this.budget = budget;
-            return this;
-        }
-
-        public Builder population(float population){
-            this.population = population;
-            return this;
-        }
-
-        public Builder happiness(float happiness){
-            this.happiness = happiness;
-            return this;
-        }
-        public Builder pollution(float pollution) {
-            this.pollution = pollution;
-            return this;
-        }
+    @Override
+    public double getHappinessDelta(){
+        return this.happinessDelta;
     }
 }
