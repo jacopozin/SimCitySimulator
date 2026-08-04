@@ -14,7 +14,7 @@ public class CityState
 
     private Grid grid;
 
-    public CityState()
+    public CityState(int gridWidthAndHeight)
     {
         System.out.println("CityState initialized");
 
@@ -27,7 +27,7 @@ public class CityState
         happiness = roundValue(temp_happiness);
         pollution = roundValue(temp_pollution);
 
-        grid = new Grid(20, 20);
+        grid = new Grid(gridWidthAndHeight, gridWidthAndHeight);
     }
 
     public CityState(int _capital, int _population, float _happiness, float _pollution)
@@ -39,6 +39,8 @@ public class CityState
 
         happiness = roundValue(_happiness);
         pollution = roundValue(_pollution);
+
+        //DA COMPLETARE
     }
 
     public void modifyCapital(long amount)

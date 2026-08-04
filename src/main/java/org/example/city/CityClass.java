@@ -6,6 +6,7 @@ package org.example.city;
 //import java.util.List;
 //import policy.Policy;
 
+/*
 public class CityClass
 {
     private static CityState city_state;
@@ -21,3 +22,4 @@ public class CityClass
         //policy = new ArrayList<>();
     }
 }
+*/

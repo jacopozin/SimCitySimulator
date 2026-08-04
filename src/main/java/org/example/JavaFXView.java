@@ -2,30 +2,175 @@ package org.example;
 
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
+import javafx.geometry.Pos;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 
-public class JavaFXView {
+import org.example.enums.ViewState;
 
-    private InputController input_controller;
-    private Bootstrap bootstrap;
-    private GameState game_state;
+public class JavaFXView
+{
+    ViewState viewState = ViewState.START_MENU;
 
-    public JavaFXView(Stage stage)
+    private Stage stage;
+
+    private Scene menuScene;
+    private final Button newGameButton;
+    private final Button loadGameButton;
+    private final Button quitGameButton;
+
+    private Scene playingMenuScene;
+    private final Button StartGameButton;
+    private final Button backGameButton;
+    private final TextArea TextBox;
+
+    public JavaFXView(Stage _stage)
     {
-        System.out.println("JavaFXView initialized");
-
-        Button button1 = new Button("New Game");
-        Button button2 = new Button("Load Game");
-
-        VBox layout = new VBox(10);
-        layout.getChildren().addAll(button1, button2);
-
-        Scene scene = new Scene(layout, 800, 600);
-
+        // window
+        stage = _stage;
         stage.setTitle("Sim City Simulator");
+
+
+
+        // MAIN MENU STUFF
+        // things that are in the scene
+        newGameButton = new Button("New Game");
+        loadGameButton = new Button("Load Game");
+        quitGameButton = new Button("Quit Game");
+
+        BorderPane menuRoot = new BorderPane();
+
+        VBox layoutMenuMainMenu = new VBox(10);
+        layoutMenuMainMenu.setAlignment(Pos.CENTER);
+        layoutMenuMainMenu.getChildren().addAll(newGameButton, loadGameButton, quitGameButton);
+
+        menuRoot.setCenter(layoutMenuMainMenu);
+
+        // things drawn on the window
+        menuScene = new Scene(menuRoot, 600, 600);
+        // END MAIN MENU STUFF
+
+
+
+        // PLAYING STUFF
+        // things that are in the scene
+        StartGameButton = new Button("Start Game");
+        backGameButton = new Button("Back");
+
+        BorderPane playingMenuRoot = new BorderPane();
+
+        // Testo
+        Label title = new Label("Insert the size of the grid of the city\n(MAX 20, it will be a square)");
+        title.setWrapText(true);
+        title.setTextAlignment(TextAlignment.CENTER);
+
+        TextBox = new TextArea();
+        TextBox.setText("8");
+        TextBox.setPromptText("Insert here...");
+        TextBox.setEditable(true);
+        TextBox.setMaxWidth(200);
+        TextBox.setMaxHeight(50);
+
+        VBox layoutMenuPlayingButtons = new VBox(10);
+        layoutMenuPlayingButtons.setAlignment(Pos.CENTER);
+        layoutMenuPlayingButtons.getChildren().addAll(StartGameButton, backGameButton);
+
+        VBox layoutMenuPlayingButtonsGeneral = new VBox(20);
+        layoutMenuPlayingButtonsGeneral.setAlignment(Pos.CENTER);
+        layoutMenuPlayingButtonsGeneral.getChildren().addAll(title, TextBox, layoutMenuPlayingButtons);
+
+        playingMenuRoot.setCenter(layoutMenuPlayingButtonsGeneral);
+
+        // things drawn on the window
+        playingMenuScene = new Scene(playingMenuRoot, 600, 600);
+        // END PLAYING STUFF
+
+
+
+        // show
+        UpdateScene(menuScene);
+    }
+
+    private void UpdateScene(Scene scene)
+    {
         stage.setScene(scene);
         stage.show();
     }
 
+    public Button getNewGameButton()
+    {
+        return newGameButton;
+    }
+
+    public void setStatePlaying()
+    {
+        viewState = ViewState.PLAYING;
+    }
+
+    public Button getLoadGameButton()
+    {
+        return loadGameButton;
+    }
+
+    public void setStateStartMenu()
+    {
+        // DA FARE
+    }
+
+    public Button getQuitGameButton()
+    {
+        return quitGameButton;
+    }
+
+    public void onQuitEvent()
+    {
+
+    }
+
+    public Button getStartGameButton()
+    {
+        return StartGameButton;
+    }
+
+    public String onStartGameButton()
+    {
+        return TextBox.getText();
+    }
+
+    public Button getBackGameButton()
+    {
+        return backGameButton;
+    }
+
+    public void onBackButton()
+    {
+        if(viewState == ViewState.PLAYING)
+        {
+            UpdateScene(menuScene);
+            viewState = ViewState.START_MENU;
+        }
+    }
+
+
+
+    public void update()
+    {
+        if(viewState == ViewState.START_MENU)
+        {
+            UpdateScene(menuScene);
+        }
+        else if(viewState == ViewState.PLAYING)
+        {
+            UpdateScene(playingMenuScene);
+        }
+    }
+
+    public Stage onCloseRequest()
+    {
+        return stage;
+    }
 }

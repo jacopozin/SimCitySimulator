@@ -1,37 +1,49 @@
 
 package org.example;
 
-import org.example.city.CityClass;
-import org.example.city.CityState;
-import org.example.enums.CityInstantationType;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public class InputController
 {
-    //private CityClass city;
-    public static GameState game_state;
-
-    public InputController(JavaFXView javaView, CityState cityState)
+    public InputController()
     {
         System.out.println("InputController initialized");
     }
 
-    public void onNewGameClicked()
-    {
-        if(game_state == null)
-        {
-            System.out.println("New Game Started");
 
-            game_state = new GameState(CityInstantationType.NEW_GAME);
-        }
+
+    public void onNewGameClicked(Runnable model, Runnable view)
+    {
+        model.run();
+        view.run();
+        System.out.println("New Game Started");
     }
 
-    public void onLoadGameClicked()
+    public void onLoadGameClicked(Runnable model, Runnable view)
     {
-        if(game_state == null)
-        {
-            System.out.println("Loading Game");
+        model.run();
+        view.run();
+        System.out.println("Load Game Started");
+    }
 
-            game_state = new GameState(CityInstantationType.LOAD_GAME);
-        }
+    public void onQuitClicked(Runnable model, Runnable view)
+    {
+        model.run();
+        view.run();
+        System.out.println("Quit Game");
+    }
+
+    public void onStartGameClicked(Consumer<String> model, Supplier<String> view)
+    {
+        model.accept(view.get());
+        System.out.println("Game started");
+    }
+
+    public void onBackGameClicked(Runnable model, Runnable view)
+    {
+        model.run();
+        view.run();
+        System.out.println("Back at previous state");
     }
 }
