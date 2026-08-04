@@ -18,15 +18,18 @@ public class JavaFXView
 
     private Stage stage;
 
-    private Scene menuScene;
+    private final Scene menuScene;
     private final Button newGameButton;
     private final Button loadGameButton;
     private final Button quitGameButton;
 
-    private Scene playingMenuScene;
+    private final Scene playingMenuScene;
     private final Button StartGameButton;
     private final Button backGameButton;
     private final TextArea TextBox;
+
+    private Scene playingScene;
+    private Button[][] cellsButtons;
 
     public JavaFXView(Stage _stage)
     {
@@ -56,7 +59,7 @@ public class JavaFXView
 
 
 
-        // PLAYING STUFF
+        // PLAYING MENU STUFF
         // things that are in the scene
         StartGameButton = new Button("Start Game");
         backGameButton = new Button("Back");
@@ -87,7 +90,7 @@ public class JavaFXView
 
         // things drawn on the window
         playingMenuScene = new Scene(playingMenuRoot, 600, 600);
-        // END PLAYING STUFF
+        // END PLAYING MENU STUFF
 
 
 
@@ -101,14 +104,12 @@ public class JavaFXView
         stage.show();
     }
 
+
+
+    // active changes to the state
     public Button getNewGameButton()
     {
         return newGameButton;
-    }
-
-    public void setStatePlaying()
-    {
-        viewState = ViewState.PLAYING;
     }
 
     public Button getLoadGameButton()
@@ -148,24 +149,66 @@ public class JavaFXView
 
     public void onBackButton()
     {
-        if(viewState == ViewState.PLAYING)
+        if(viewState == ViewState.PLAYING_MENU)
         {
             UpdateScene(menuScene);
             viewState = ViewState.START_MENU;
         }
+
+        // CONTINUA
     }
 
 
 
+    public void createGameContest(int size, CellViewDraw[][] allCellsViewDraw)
+    {
+        cellsButtons = new Button[size][size];
+
+
+
+        BorderPane playingRoot = new BorderPane();
+
+        VBox spacingBetweenButtons = new VBox(10);
+        spacingBetweenButtons.setAlignment(Pos.CENTER);
+
+        for(int x = 0; x < size; x ++)
+        {
+            for(int y = 0; y < size; y ++)
+            {
+                cellsButtons[x][y] = new Button(allCellsViewDraw[x][y].getName());
+                spacingBetweenButtons.getChildren().add(cellsButtons[x][y]);
+            }
+        }
+
+        playingRoot.setCenter(spacingBetweenButtons);
+
+        playingScene = new Scene(playingRoot, 600, 600);
+
+        System.out.println(size);
+    }
+
+    // passive changes to the state
+    public void setViewState(ViewState newViewState)
+    {
+        viewState = newViewState;
+    }
+
+
+
+    // things that can be used externally
     public void update()
     {
         if(viewState == ViewState.START_MENU)
         {
             UpdateScene(menuScene);
         }
-        else if(viewState == ViewState.PLAYING)
+        else if(viewState == ViewState.PLAYING_MENU)
         {
             UpdateScene(playingMenuScene);
+        }
+        else if(viewState == ViewState.PLAYING)
+        {
+            UpdateScene(playingScene);
         }
     }
 

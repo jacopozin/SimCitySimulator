@@ -1,9 +1,12 @@
 package org.example;
 
 import org.example.city.CityState;
+import org.example.enums.ModelState;
+import org.example.grid.Cell;
 
 public class GameState {
 
+    private static ModelState model_state = ModelState.NOT_STARTED;
     private static CityState city_state;
 
     public GameState()
@@ -31,15 +34,32 @@ public class GameState {
 
     }
 
-    public void StartTheGame(String str)
+    public boolean StartTheGame(String str)
     {
         int widthAndHeight = inputStringToInt(str);
         if(city_state == null)
         {
             city_state = new CityState(widthAndHeight);
+            model_state = ModelState.PLAYING;
             System.out.println(widthAndHeight);
+
+            return true;
         }
+
+        return false;
     }
+
+    public int getCitySize()
+    {
+        return city_state.getSize();
+    }
+
+    public Cell[][] getAllCells()
+    {
+        return city_state.getAllCells();
+    }
+
+
 
     public void update()
     {

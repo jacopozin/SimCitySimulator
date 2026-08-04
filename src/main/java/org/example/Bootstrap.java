@@ -7,8 +7,8 @@ import javafx.stage.Stage;
 
 import javafx.application.Platform;
 
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+import org.example.enums.ModelState;
+import org.example.enums.ViewState;
 
 public class Bootstrap extends Application
 {
@@ -22,25 +22,20 @@ public class Bootstrap extends Application
     {
         // model
         gameState = new GameState();
-
         // view
         javaFxView = new JavaFXView(stage);
-
         //controller
         inputController = new InputController();
 
 
 
         // Start of the game and initialization of standard correlations
-        javaFxView.getNewGameButton().setOnAction(e -> inputController.onNewGameClicked(gameState::newGame, javaFxView::setStatePlaying));
+        javaFxView.getNewGameButton().setOnAction(e -> inputController.onNewGameClicked(gameState::newGame, javaFxView::setViewState));
         javaFxView.getLoadGameButton().setOnAction(e -> inputController.onLoadGameClicked(gameState::loadGame, javaFxView::setStateStartMenu));
         javaFxView.getQuitGameButton().setOnAction(e -> inputController.onQuitClicked(this::closeApplication, javaFxView::onQuitEvent));
 
-        Consumer<String> consumerStartNewGame = gameState::StartTheGame;
-        Supplier<String> supplierStartGame = javaFxView::onStartGameButton;
-        javaFxView.getStartGameButton().setOnAction(e -> inputController.onStartGameClicked(consumerStartNewGame, supplierStartGame));
-        Runnable action = () -> {};
-        javaFxView.getBackGameButton().setOnAction(e -> inputController.onBackGameClicked(action, javaFxView::onBackButton));
+        javaFxView.getStartGameButton().setOnAction(e -> inputController.onStartGameClicked(gameState::StartTheGame, javaFxView::onStartGameButton, gameState::getCitySize, javaFxView::createGameContest, javaFxView::setViewState, gameState::getAllCells));
+        javaFxView.getBackGameButton().setOnAction(e -> inputController.onBackGameClicked(() -> {}, javaFxView::onBackButton));
 
         // for when it will have to close
         javaFxView.onCloseRequest().setOnCloseRequest(e -> {
@@ -53,8 +48,9 @@ public class Bootstrap extends Application
             @Override
             public void handle(long now)
             {
-                gameState.update();
+                //inputController.update(gameState::getModelState, javaFxView::setViewState);
                 javaFxView.update();
+                gameState.update();
             }
         };
 

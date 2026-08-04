@@ -1,5 +1,6 @@
 package org.example.city;
 
+import org.example.grid.Cell;
 import org.example.grid.Grid;
 
 import java.util.Random;
@@ -64,6 +65,17 @@ public class CityState
         pollution += roundValue(amount);
         pollution = correctValue(pollution);
     }
+
+    public int getSize()
+    {
+        return grid.getWidth();
+    }
+
+    public Cell[][] getAllCells()
+    {
+        return grid.getAllCells();
+    }
+
 
     private float roundValue(float ammount_to_check)
     {
