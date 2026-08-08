@@ -28,7 +28,7 @@ public class Cell {
         return this.y;
     }
 
-    // Se la cella e' vuota, conviene ritornare null? O sarebbe meglio dare un Building/Element considerato "vuoto"?
+    // Ritorna il CityElement dentro la cella. Se è vuota ritorna "null".
     public ICityElement getElement() {
         return this.element;
     }
@@ -53,13 +53,15 @@ public class Cell {
         else this.element = element;
     }
 
+    /*CODICE MORTO: NON AVENDO IMPLEMENTATO IL SISTEMA DI RIMOZIONE, NON HA SENSO TENERLO*/
+
     //RIMUOVE IL CityElement ASSOCIATO ALLA CELLA (SE LA CELLA È VUOTA, LANCIA UN'ECCEZIONE)
-    public ICityElement removeElement() throws CellIsEmptyException {
+    /*public ICityElement removeElement() throws CellIsEmptyException {
         if(this.isEmpty()) throw new CellIsEmptyException();
         ICityElement old = this.element;
         emptyElement();
         return old;
-    }
+    }*/
 
     private void emptyElement(){
         this.element = null;

@@ -70,7 +70,16 @@ public class Grid {
         List<Cell> result = new ArrayList<>();
         for (int i = 0 ; i < this.width ; i++) {
             for (int j = 0 ; j < this.height ; j++)
-                result.add(this.getCellAt(i, j));
+                result.add(this.cells[i][j]);
+        }
+        return result;
+    }
+
+    //RESTITUISCE LE CELLE NON VUOTE DELLA GRID (METODO PENSATO PER LA SERIALIZZAZIONE)
+    public List<Cell> getOccupiedCells() {
+        List<Cell> result = new ArrayList<>();
+        for (Cell cell : this.getAllCells()) {
+            if(!cell.isEmpty()) result.add(cell);
         }
         return result;
     }
@@ -121,19 +130,15 @@ public class Grid {
     // - LA CELLA ALLE COORDINATE (x,y) È GIÀ OCCUPATA
     public void placeElement(int x, int y, ICityElement element) throws InvalidPositionException, CellAlreadyOccupiedException {
         if (!this.isValidPosition(x, y)) throw new InvalidPositionException();
-        try {
-            this.getCellAt(x, y).setElement(element);
-        }
-        catch (CellAlreadyOccupiedException e) {
-            throw new CellAlreadyOccupiedException();
-        }
+        this.getCellAt(x, y).setElement(element);
     }
 
+    /*CODICE MORTO, STESSO RAGIONAMENTO DI removeElement() DI Cell*/
     // RIMUOVE L'ELEMENTO DALLA CELLA ALLE COORDINATE (x,y)
     // LANCIA ECCEZIONE SE:
     // - LE COORDINATE SONO INVALIDE
     // - LA CELLA ALLE COORDINATE (x,y) È GIÀ VUOTA
-    public ICityElement removeElement(int x, int y) throws InvalidPositionException, CellIsEmptyException {
+    /*public ICityElement removeElement(int x, int y) throws InvalidPositionException, CellIsEmptyException {
         if (!this.isValidPosition(x, y)) throw new InvalidPositionException();
         try {
             return this.getCellAt(x, y).removeElement();
@@ -141,7 +146,7 @@ public class Grid {
         catch (CellIsEmptyException e) {
             throw new CellIsEmptyException();
         }
-    }
+    }*/
 
     //============================
     //METODI DI UTILITY GLOBALE
