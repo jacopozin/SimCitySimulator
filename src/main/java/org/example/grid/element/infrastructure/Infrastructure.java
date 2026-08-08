@@ -5,7 +5,7 @@ import org.example.grid.element.CityElement;
 public abstract class Infrastructure extends CityElement {
 
     //costruttore accessibile solo alle sottoclassi concrete (ossia Park, PowerPlant e Road)
-    protected Infrastructure(int baseCost, int basePopulation, double basePollution, double baseHappiness, int budgetDelta, int populationDelta, double pollutionDelta, double happinessDelta) {
+    protected Infrastructure(int baseCost, int basePopulation, float basePollution, float baseHappiness, int budgetDelta, int populationDelta, float pollutionDelta, float happinessDelta) {
         super(baseCost, basePopulation, basePollution, baseHappiness, budgetDelta, populationDelta, pollutionDelta, happinessDelta);
     }
 }

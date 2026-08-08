@@ -5,7 +5,7 @@ import org.example.grid.element.CityElement;
 public abstract class Building extends CityElement {
 
     //costruttore accessibile solo alle classi concrete (ossia Commercial, Industrial e Residential)
-    protected Building(int baseCost, int basePopulation, double basePollution, double baseHappiness, int budgetDelta, int populationDelta, double pollutionDelta, double happinessDelta) {
+    protected Building(int baseCost, int basePopulation, float basePollution, float baseHappiness, int budgetDelta, int populationDelta, float pollutionDelta, float happinessDelta) {
         super(baseCost, basePopulation, basePollution, baseHappiness, budgetDelta, populationDelta, pollutionDelta, happinessDelta);
     }
 }

@@ -7,15 +7,15 @@ public abstract class CityElement implements ICityElement {
 
     private final int baseCost;
     private final int basePopulation;
-    private final double basePollution;
-    private final double baseHappiness;
+    private final float basePollution;
+    private final float baseHappiness;
 
     private final int budgetDelta;
     private final int populationDelta;
-    private final double pollutionDelta;
-    private final double happinessDelta;
+    private final float pollutionDelta;
+    private final float happinessDelta;
 
-    protected CityElement(int baseCost, int basePopulation, double basePollution, double baseHappiness, int budgetDelta, int populationDelta, double pollutionDelta, double happinessDelta){
+    protected CityElement(int baseCost, int basePopulation, float basePollution, float baseHappiness, int budgetDelta, int populationDelta, float pollutionDelta, float happinessDelta){
         this.baseCost = baseCost;
         this.basePopulation = basePopulation;
         this.basePollution = basePollution;
@@ -38,12 +38,12 @@ public abstract class CityElement implements ICityElement {
     }
 
     @Override
-    public double getBasePollution(){
+    public float getBasePollution(){
         return this.basePollution;
     }
 
     @Override
-    public double getBaseHappiness(){
+    public float getBaseHappiness(){
         return this.baseHappiness;
     }
 
@@ -58,12 +58,10 @@ public abstract class CityElement implements ICityElement {
     }
 
     @Override
-    public double getPollutionDelta(){
+    public float getPollutionDelta(){
         return this.pollutionDelta;
     }
 
     @Override
-    public double getHappinessDelta(){
-        return this.happinessDelta;
-    }
+    public float getHappinessDelta(){ return this.happinessDelta; }
 }

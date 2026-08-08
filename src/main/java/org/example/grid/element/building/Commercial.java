@@ -6,7 +6,7 @@ public class Commercial extends Building {
 
     //Costruttore base del cityElement "Commercial"
     public Commercial() {
-        super(0, 0, 0, 0, 0, 0, 0, 0);
+        super(0, 0, 0f, 0f, 0, 0, 0f, 0f);
     }
 
     //override del metodo getType() di CityElement che restituisce il tipo di cityElement
