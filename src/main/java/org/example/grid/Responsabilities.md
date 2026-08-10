@@ -9,6 +9,7 @@
 4. Validate coordinates and enforce bounds checking.
 5. Retrieve information about selected cell.
 6. Retrieve information about neighboring cells.
+7. Reset the grid object to its initial empty state
 
 ### Design Role
 `Grid` manages cells and their spatial organization.  

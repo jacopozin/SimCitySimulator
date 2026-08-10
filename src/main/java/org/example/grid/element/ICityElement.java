@@ -3,26 +3,52 @@ package org.example.grid.element;
 public interface ICityElement {
 
     /**
-     * Ritorna il nome dell'element
+     * Ritorna il TIPO del cityElement
      */
-    String getName();
+    ElementType getType();
+
+    //===============================================
 
     /**
-     * Ritorna una copia del costo di costruzione di questo Element
+     * Ritorna una copia del COSTO DI COSTRUZIONE di questo cityElement
      */
-    float getCost();
+    int getBaseCost();
 
     /**
-     * Ritorna una descrizione dell'Element. Va implementato per ciascuna classe, nel nostro caso sara' compito delle
-     * classi specifiche, come {@link Commercial}, {@link Park}
+     * Ritorna i "residenti" del cityElement al momento del "placement"
      */
-    String getDescription();
+    int getBasePopulation();
 
-    float getBudgetDelta();
+    /**
+     * Ritorna l'INQUINAMENTO prodotto dal cityElement al momento del "placement"
+     */
+    float getBasePollution();
 
-    float getPopulationDelta();
+    /**
+     * Ritorna la FELICITà prodotta del cityElement al momento del "placement"
+     */
+    float getBaseHappiness();
 
+    //=================================================
+
+    /**
+     * Ritorna il GUADAGNO/SPESA del cityElement all'avanzare dei tick
+     */
+    int getBudgetDelta();
+
+    /**
+     * Ritorna la variazione che il cityElement apporta alla POPOLAZIONE all'avanzare dei tick
+     */
+    int getPopulationDelta();
+
+    /**
+     * Ritorna l'INQUINAMENTO che il cityElement produce/diminuisce all'avanzare dei tick
+     */
+    float getPollutionDelta();
+
+    /**
+     * Ritorna la FELICITA' che apporta il cityElement all'avanzare dei tick
+     */
     float getHappinessDelta();
 
-    float getPollutionDelta();
 }

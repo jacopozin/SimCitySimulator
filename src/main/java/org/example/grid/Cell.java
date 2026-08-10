@@ -1,21 +1,19 @@
 package org.example.grid;
 
+//import org.example.grid.element.Empty;
 import org.example.grid.element.ICityElement;
 
 public class Cell {
 
-    private class CellAlreadyOccupiedException extends Throwable {}
-    private class CellIsEmptyException extends Throwable {}
-
-    //DATA MEMBERS
     private final int x ;
     private final int y ;
-    private ICityElement element ;
+    private ICityElement element;
 
     //COSTRUTTORE (CREA UNA CELLA VUOTA DI COORDINATE x,y)
     public Cell(int x, int y) {
         this.x = x;
         this.y = y;
+        emptyElement();
     }
 
     //=======================================
@@ -23,19 +21,16 @@ public class Cell {
     //=======================================
 
     public int getX() {
-        //SISTEMARE
-        return x;
+        return this.x;
     }
 
     public int getY(){
-        //SISTEMARE
-        return y;
+        return this.y;
     }
 
-    //NOTA: SE LA CELLA È VUOTA RESTITUISCE NULL
+    // Ritorna il CityElement dentro la cella. Se è vuota ritorna "null".
     public ICityElement getElement() {
-        //SISTEMARE
-        return null;
+        return this.element;
     }
 
     //=====================
@@ -44,8 +39,7 @@ public class Cell {
 
     //RESTITUISCE true SE LA CELLA È VUOTA, false ALTRIMENTI
     public boolean isEmpty() {
-        //SISTEMARE
-        return true;
+        return this.element == null;
     }
 
     //==============================================
@@ -54,12 +48,22 @@ public class Cell {
 
     //ASSEGNA UN CityElement ALLA CELLA (SE LA CELLA CONTIENE GIÀ UN ELEMENTO, LANCIA UN'ECCEZIONE)
     public void setElement(ICityElement element) throws CellAlreadyOccupiedException {
-
+        //if(element == null) throw new IllegalArgumentException();
+        if(!this.isEmpty()) throw new CellAlreadyOccupiedException();
+        else this.element = element;
     }
 
+    /*CODICE MORTO: NON AVENDO IMPLEMENTATO IL SISTEMA DI RIMOZIONE, NON HA SENSO TENERLO*/
+
     //RIMUOVE IL CityElement ASSOCIATO ALLA CELLA (SE LA CELLA È VUOTA, LANCIA UN'ECCEZIONE)
-    public ICityElement removeElement() throws CellIsEmptyException {
-        //SISTEMARE
-        return null;
+    /*public ICityElement removeElement() throws CellIsEmptyException {
+        if(this.isEmpty()) throw new CellIsEmptyException();
+        ICityElement old = this.element;
+        emptyElement();
+        return old;
+    }*/
+
+    private void emptyElement(){
+        this.element = null;
     }
 }

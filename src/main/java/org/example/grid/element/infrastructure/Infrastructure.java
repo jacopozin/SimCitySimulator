@@ -1,62 +1,14 @@
 package org.example.grid.element.infrastructure;
 
-import org.example.grid.element.ICityElement;
+import org.example.grid.element.CityElement;
 
-/**
- * Classe abstract da estendere per creare Element che non necessitano di tener traccia delle persone al loro interno </br>
- * es.: {@link Park}, {@link Road}
- */
-public abstract class Infrastructure implements ICityElement {
+public abstract class Infrastructure extends CityElement {
 
-    private String name;
-    private float cost;
-    //private int capacity;
-
-    private float budget = 0;
-    private float population = 0;
-    private float happiness = 0;
-    private float pollution = 0;
-
-    public Infrastructure(String name, float cost, float... indicators){
-        this(name, cost);
-        this.budget = indicators[0];
-        this.pollution = indicators[1];
-        this.happiness = indicators[2];
-        this.pollution = indicators[3];
-    }
-
-    public Infrastructure(String name, float cost) {
-        this.name = name;
-        this.cost = cost;
-    }
-
-    @Override
-    public String getName(){
-        return this.name;
-    }
-
-    @Override
-    public float getCost() {
-        return this.cost;
-    }
-
-    @Override
-    public float getBudgetDelta(){
-        return this.budget;
-    }
-
-    @Override
-    public float getPopulationDelta(){
-        return this.population;
-    }
-
-    @Override
-    public float getHappinessDelta(){
-        return this.happiness;
-    }
-
-    @Override
-    public float getPollutionDelta(){
-        return this.pollution;
+    //costruttore accessibile solo alle sottoclassi concrete (ossia Park, PowerPlant e Road)
+    protected Infrastructure(int baseCost, int basePopulation, float basePollution, float baseHappiness, int budgetDelta, int populationDelta, float pollutionDelta, float happinessDelta) {
+        super(baseCost, basePopulation, basePollution, baseHappiness, budgetDelta, populationDelta, pollutionDelta, happinessDelta);
     }
 }
+//NOTA: questa è una classe vuota che serve solo per mantenere una certa suddivisione tra i buildings e le infrastructures
+//Potrebbe essere utile dividerle in caso volessimo implementare comportamenti comuni solo ad una categoria di placeable,
+//oppure in caso volessimo introdurre un'altra categoria.

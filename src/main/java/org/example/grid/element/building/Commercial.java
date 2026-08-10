@@ -1,20 +1,17 @@
 package org.example.grid.element.building;
 
+import org.example.grid.element.ElementType;
+
 public class Commercial extends Building {
 
-    // Sapere il numero di dipendenti non penso serva, potrebbe essere utile per un indicatore DISOCCUPAZIONE
-    /**
-     * Costruttore per un Building di tipo commerciale
-     * @param name nome dell'attivita' commerciale, es.: Fioreria
-     * @param cost costo di costruzione del Building
-     * @param employees numero di dipendenti
-     */
-    public Commercial(String name, float cost, int employees) {
-        super(name, cost, employees);
+    //Costruttore base del cityElement "Commercial"
+    public Commercial() {
+        super(0, 0, 0f, 0f, 0, 0, 0f, 0f);
     }
 
+    //override del metodo getType() di CityElement che restituisce il tipo di cityElement
     @Override
-    public String getDescription() {
-        return "Commercial building";
+    public ElementType getType() {
+        return ElementType.COMMERCIAL;
     }
 }
