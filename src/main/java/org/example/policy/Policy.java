@@ -1,36 +1,50 @@
 package org.example.policy;
 
-import org.example.city.CityState;
+import org.example.enums.PolicyType;
 
-public abstract class Policy {
+// Comportamento comune a tutte le policy
+public interface Policy {
 
-    // DATA MEMBERS
-    // (corrispondono esattamente al domain model: solo name)
-    // isActive NON è un campo di Policy: chi gestisce quale policy è attiva
-    // è City, che mantiene un riferimento all'unica Policy corrente (relazione "uses 1").
-    // Questo è coerente con il SSD "Activate/Switch Policy", dove è il sistema
-    // a fare setInitialPolicy() e switchActivePolicy(), non la policy stessa.
-    private final String name;
+    // Restituisce il tipo della policy
+    PolicyType getType();
 
-    // COSTRUTTORE
-    public Policy(String name) {
-        this.name = name;
+    // Modifica l'effetto della policy sul budget
+    int modifyBudgetDelta(int baseBudgetDelta);
+
+    // Modifica l'effetto della policy sulla popolazione
+    int modifyPopulationDelta(int basePopulationDelta);
+
+    // Modifica l'inquinamento in punti percentuali
+    float modifyPollutionDelta(float basePollutionDelta);
+
+    // Modifica la felicità in punti percentuali
+    float modifyHappinessDelta(float baseHappinessDelta);
+
+    // Evita che un effetto negativo della policy peggiori un valore già negativo
+    static int applyPolicyDelta(int baseDelta, int policyDelta) {
+
+        if (policyDelta < 0) {
+            if (baseDelta <= 0) {
+                return baseDelta;
+            }
+
+            return Math.max(0, baseDelta + policyDelta);
+        }
+
+        return baseDelta + policyDelta;
     }
 
-    // ==============================
-    // METODI GETTER
-    // ==============================
+    // Versione per pollution e happiness
+    static float applyPolicyDelta(float baseDelta, float policyDelta) {
 
-    public String getName() {
-        return name;
+        if (policyDelta < 0.0f) {
+            if (baseDelta <= 0.0f) {
+                return baseDelta;
+            }
+
+            return Math.max(0.0f, baseDelta + policyDelta);
+        }
+
+        return baseDelta + policyDelta;
     }
-
-    // ==============================
-    // METODO STRATEGY (DA IMPLEMENTARE NELLE SOTTOCLASSI)
-    // ==============================
-
-    // APPLICA GLI EFFETTI DELLA POLICY ALLO STATO DELLA CITTÀ PER UN TICK DI SIMULAZIONE
-    // CHIAMATO DAL SISTEMA OGNI TICK (vedi SSD - Advance Simulation Tick: applyActivePolicy())
-    public abstract void apply(CityState state);
-
 }

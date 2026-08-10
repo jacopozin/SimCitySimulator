@@ -1,47 +1,44 @@
 package org.example.policy;
 
-import org.example.city.CityState;
+import org.example.enums.PolicyType;
 
-public class IndustrialPolicy extends Policy {
+// Policy che favorisce crescita economica e industriale
+public final class IndustrialPolicy implements Policy {
 
-    // DELTA APPLICATI OGNI TICK
-    // (private static final: i valori sono specifici di questa policy,
-    //  non ha senso che la classe base li conosca)
-    private static final long  CAPITAL_DELTA   = +15L;
-    private static final float POLLUTION_DELTA = +12.0f;
-    private static final float HAPPINESS_DELTA = -6.0f;
+    // Aumenta il budget di 20 unità
+    private static final int BUDGET_DELTA = 20;
 
-    // SOGLIA E SUSSIDIO DI EMERGENZA:
-    // SE IL CAPITALE SCENDE SOTTO QUESTA SOGLIA DOPO IL DELTA BASE,
-    // VIENE APPLICATO UN SUSSIDIO AGGIUNTIVO PER EVITARE IL FALLIMENTO (SCRUM-21)
-    private static final long CAPITAL_THRESHOLD = 20L;
-    private static final long EMERGENCY_SUBSIDY = +20L;
+    // Aumenta la popolazione di 5 unità
+    private static final int POPULATION_DELTA = 5;
 
-    // COSTRUTTORE
-    public IndustrialPolicy() {
-        super("Industrial Policy");
+    // Aumenta l'inquinamento di 8 punti percentuali
+    private static final float POLLUTION_DELTA = 8.0f;
+
+    // Riduce la felicità di 5 punti percentuali
+    private static final float HAPPINESS_DELTA = -5.0f;
+
+    @Override
+    public PolicyType getType() {
+        return PolicyType.INDUSTRIAL;
     }
 
-    // ==============================
-    // METODO STRATEGY
-    // ==============================
-
-    // APPLICA GLI EFFETTI INDUSTRIALI PER UN TICK:
-    // - AUMENTA IL CAPITALE (ENTRATE INDUSTRIALI)
-    // - AUMENTA L'INQUINAMENTO
-    // - RIDUCE LA FELICITÀ
-    // - SE IL CAPITALE È ANCORA CRITICO (< SOGLIA), APPLICA SUSSIDIO DI EMERGENZA
     @Override
-    public void apply(CityState state) {
-        state.modifyCapital(CAPITAL_DELTA);
-        state.ModifyPollution(POLLUTION_DELTA);
-        state.modifyHappiness(HAPPINESS_DELTA);
+    public int modifyBudgetDelta(int baseBudgetDelta) {
+        return baseBudgetDelta + BUDGET_DELTA;
+    }
 
-        // REGOLA DI EMERGENZA: se il capitale è ancora sotto la soglia critica
-        // dopo il delta base, viene applicato un sussidio straordinario.
-        // Evita il fallimento della città (SCRUM-21)
-        if (state.getCapital() < CAPITAL_THRESHOLD) {
-            state.modifyCapital(EMERGENCY_SUBSIDY);
-        }
+    @Override
+    public int modifyPopulationDelta(int basePopulationDelta) {
+        return basePopulationDelta + POPULATION_DELTA;
+    }
+
+    @Override
+    public float modifyPollutionDelta(float basePollutionDelta) {
+        return basePollutionDelta + POLLUTION_DELTA;
+    }
+
+    @Override
+    public float modifyHappinessDelta(float baseHappinessDelta) {
+        return baseHappinessDelta + HAPPINESS_DELTA;
     }
 }
