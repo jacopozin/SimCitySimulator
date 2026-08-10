@@ -1,7 +1,6 @@
 package org.example.grid;
 
 import org.example.grid.element.ICityElement;
-
 import java.util.List;
 
 public class Grid {
@@ -16,24 +15,33 @@ public class Grid {
     private final Cell[][] cells;
 
     //COSTRUTTORE (CREA UNA GRIGLIA width x height)
-    public Grid(int width, int height) {
-        //SISTEMARE
+    public Grid(int width, int height)
+    {
         this.width = width;
         this.height = height;
-        this.cells = new Cell[0][0];
+        this.cells = new Cell[width][height];
+
+        for(int x = 0; x < width; x ++)
+        {
+            for(int y = 0; y < height; y ++)
+            {
+                cells[x][y] = new Cell(x, y);
+            }
+        }
     }
 
     //===========================
     //METODI GETTER DIMENSIONI
     //===========================
 
-    public int getWidth() {
-        //SISTEMARE
-        return 0;
+    public int getWidth()
+    {
+        return width;
     }
-    public int getHeight() {
-        //SISTEMARE
-        return 0;
+
+    public int getHeight()
+    {
+        return height;
     }
 
     //==============================================
@@ -41,7 +49,8 @@ public class Grid {
     //==============================================
 
     //RESTITUISCE LA CELLA ALLE COORDINATE (x,y) E LANCIA ECCEZIONE SE LE COORDINATE NON SONO VALIDE
-    public Cell getCellAt(int x, int y) throws InvalidPositionException {
+    public Cell getCellAt(int x, int y) throws InvalidPositionException
+    {
         //SISTEMARE
         return null;
     }
@@ -51,10 +60,16 @@ public class Grid {
         return null;
     }
     // RESTITUISCE TUTTE LE CELLE DELLA GRIGLIA
-    public List<Cell> getAllCells() {
+    public Cell[][] getAllCells() {
         //SISTEMARE
-        return null;
+        return cells;
     }
+
+    public Cell getCell(int x, int y)
+    {
+        return cells[x][y];
+    }
+
     // RESTITUISCE LE CELLE ADIACENTI (DA DEFINIRE: N,S,W,E OPPURE ANCHE LE DIAGONALI?)
     public List<Cell> getAdjacentCells(int x, int y) throws InvalidPositionException {
         //SISTEMARE
@@ -102,7 +117,8 @@ public class Grid {
     //============================
 
     //RIPORTA LA GRIGLIA ALLO STATO INIZIALE (DA CHIARIRE SE SERVE)
-    public void reset() {
+    public void reset()
+    {
 
     }
 }

@@ -1,35 +1,73 @@
+
 package org.example;
 
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.example.city.CityState;
 
-public class Bootstrap extends Application {
+import javafx.application.Platform;
+
+public class Bootstrap extends Application
+{
+    GameState gameState;
+    JavaFXView javaFxView;
+    InputController inputController;
+    AnimationTimer gameLoop;
 
     @Override
     public void start(Stage stage)
     {
-        System.out.println("Bootstrap initialized");
+        // model
+        gameState = new GameState();
+        // view
+        javaFxView = new JavaFXView(stage);
+        //controller
+        inputController = new InputController();
 
-        CityState city_state = new CityState();
 
-        JavaFXView javaFX_view = new JavaFXView(stage);
 
-        InputController input_controller = new InputController(javaFX_view, city_state);
+        // Start of the game and initialization of standard correlations
+        // TO NEW GAME
+        javaFxView.getNewGameButton().setOnAction(e -> inputController.onNewGameClicked(gameState::newGame, javaFxView::setViewState));
+        // TO LOAD
+        javaFxView.getLoadGameButton().setOnAction(e -> inputController.onLoadGameClicked(() -> {}, javaFxView::setViewState));
+        javaFxView.getLoadButton().setOnAction(e -> inputController.onLoadClicked(gameState::loadGame, javaFxView::getLoadPath, gameState::getCitySize, javaFxView::createGameContest, javaFxView::setViewState, gameState::getAllCells));
+        // TO SAVE
+        javaFxView.getSaveMenuButton().setOnAction(e -> inputController.onSaveMenuClicked(gameState::saveGame, javaFxView::setViewState, javaFxView::getPathString, javaFxView::getNameString));
+        javaFxView.getDontSaveButton().setOnAction(e -> inputController.onDontSaveClicked(gameState::destroyCurrentGame, javaFxView::setViewState));
+        // TO QUIT
+        javaFxView.getQuitGameButton().setOnAction(e -> inputController.onQuitClicked(this::closeApplication, javaFxView::onQuitEvent));
+        // TO ACTUALLY START
+        javaFxView.getStartGameButton().setOnAction(e -> inputController.onStartGameClicked(gameState::StartTheGame, javaFxView::onStartGameButton, gameState::getCitySize, javaFxView::createGameContest, javaFxView::setViewState, gameState::getAllCells));
+        // BACK BUTTON THINGS
+        javaFxView.getLoadBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> { return true; }, javaFxView::onBackButton));
+        javaFxView.getPlayingMenuBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> { return true; }, javaFxView::onBackButton));
+        javaFxView.getPlayingBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> {return true; }, javaFxView::onBackButton));
+        javaFxView.getSaveBackButton().setOnAction(e ->  inputController.onBackGameClicked(() -> {return true; }, javaFxView::onBackButton));
 
-        //SISTEMARE
-        //InputController controller = new InputController();
-        //button1.setOnAction(e -> controller.onNewGameClicked());
+        // for when it will have to close
+        javaFxView.onCloseRequest().setOnCloseRequest(e -> {
+            closeApplication();
+        });
+
+        // main loop
+        gameLoop = new AnimationTimer()
+        {
+            @Override
+            public void handle(long now)
+            {
+                //inputController.update(gameState::getModelState, javaFxView::setViewState);
+                javaFxView.update();
+                gameState.update();
+            }
+        };
+
+        gameLoop.start();
+    }
+
+    private void closeApplication()
+    {
+        gameLoop.stop();
+        Platform.exit();
     }
 }
-
-/*
-private InputController controller;
-
-controller = new InputController();
-button1.setOnAction(e -> controller.onNewGameClicked());
-button2.setOnAction(e -> controller.onLoadGameClicked());
- */

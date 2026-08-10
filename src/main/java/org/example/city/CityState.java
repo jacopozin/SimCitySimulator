@@ -1,5 +1,6 @@
 package org.example.city;
 
+import org.example.grid.Cell;
 import org.example.grid.Grid;
 
 import java.util.Random;
@@ -7,30 +8,30 @@ import java.lang.Math;
 
 public class CityState
 {
-    private long capital = 0;
-    private long population = 0;
+    private int capital = 0;
+    private int population = 0;
     private float happiness = 0;
     private float pollution = 0;
 
     private Grid grid;
 
-    public CityState()
+    public CityState(int _sizeWidth, int _sizeHeight)
     {
         System.out.println("CityState initialized");
 
         Random rand = new Random();
-        capital = rand.nextLong(100, 400);
-        population = rand.nextLong(20, 60);
+        capital = rand.nextInt(100, 400);
+        population = rand.nextInt(20, 60);
         float temp_happiness = rand.nextFloat(50, 100);
         float temp_pollution = rand.nextFloat(5, 40);
 
         happiness = roundValue(temp_happiness);
         pollution = roundValue(temp_pollution);
 
-        grid = new Grid(20, 20);
+        grid = new Grid(_sizeWidth, _sizeHeight);
     }
 
-    public CityState(int _capital, int _population, float _happiness, float _pollution)
+    public CityState(int _sizeWidth, int _sizeHeight, int _capital, int _population, float _happiness, float _pollution)
     {
         System.out.println("CityState initialized");
 
@@ -39,16 +40,31 @@ public class CityState
 
         happiness = roundValue(_happiness);
         pollution = roundValue(_pollution);
+
+        grid = new Grid(_sizeWidth, _sizeHeight);
+
+        //DA COMPLETARE
     }
 
-    // ==============================
-    // METODI GETTER
-    // (necessari per le regole di emergenza delle Policy e per i test)
-    // ==============================
+
+
+    // CAPITAL THINGS
+    public void modifyCapital(long amount)
+    {
+        capital += amount;
+    }
 
     public long getCapital()
     {
         return capital;
+    }
+
+
+
+    // POPULATION THINGS
+    public void modifyPopulation(long amount)
+    {
+        population += amount;
     }
 
     public long getPopulation()
@@ -56,36 +72,60 @@ public class CityState
         return population;
     }
 
-    public float getHappiness()
-    {
-        return happiness;
-    }
 
-    public float getPollution()
-    {
-        return pollution;
-    }
 
-    public void modifyCapital(long amount)
-    {
-        capital += amount;
-    }
-
-    public void modifyPopulation(long amount)
-    {
-        population += amount;
-    }
-
+    // HAPPINESS THINGS
     public void modifyHappiness(float amount)
     {
         happiness += roundValue(amount);
         happiness = correctValue(happiness);
     }
 
+    public float getHappiness()
+    {
+        return happiness;
+    }
+
+
+
+    // POLLUTION THINGS
     public void ModifyPollution(float amount)
     {
         pollution += roundValue(amount);
         pollution = correctValue(pollution);
+    }
+
+
+
+    public float getPollution()
+    {
+        return pollution;
+    }
+
+
+
+    // GET GRID AND RELATED
+    public Grid getGrid()
+    {
+        return grid;
+    }
+
+    public int getSizeWidth()
+    {
+        return grid.getWidth();
+    }
+
+    public int getSizeHeight()
+    {
+        return grid.getHeight();
+    }
+
+
+
+    // OTHER UTILITIES
+    public Cell[][] getAllCells()
+    {
+        return grid.getAllCells();
     }
 
     private float roundValue(float ammount_to_check)
@@ -109,8 +149,6 @@ public class CityState
 
         return ammount_to_check;
     }
-
-    //BLABLABLA
 
     public String toString()
     {
