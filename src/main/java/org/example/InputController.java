@@ -4,6 +4,7 @@ package org.example;
 import java.util.function.Consumer;
 import  java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 import org.example.grid.Cell;
@@ -26,11 +27,61 @@ public class InputController
         System.out.println("New Game Started");
     }
 
-    public void onLoadGameClicked(Runnable model, Runnable view)
+    public void onLoadGameClicked(Runnable model, Consumer<ViewState> view)
+    {
+        model.run();
+        view.accept(ViewState.LOAD_MENU);
+        System.out.println("Load Game Started");
+    }
+
+    public void onLoadClicked(Function<String, Boolean> model, Supplier<String> view, Supplier<Integer> modelGetSize, BiConsumer<Integer, CellViewDraw[][]> viewCreateContest, Consumer<ViewState> viewInCaseOfSuccess, Supplier<Cell[][]> allCellsToPass)
+    {
+        if(model.apply(view.get()))
+        {
+            int size = modelGetSize.get();
+            Cell[][] cells = allCellsToPass.get();
+            CellViewDraw[][] obj = new CellViewDraw[size][size];
+            for(int x = 0; x < size; x ++)
+            {
+                for(int y = 0; y < size; y ++)
+                {
+                    //obj[x][y] = new CellViewDraw(cells[x][y].);
+                    obj[x][y] = new CellViewDraw("CAZZO PALLE E SUDORE");
+                }
+            }
+
+            viewCreateContest.accept(size, obj);
+            viewInCaseOfSuccess.accept(ViewState.PLAYING);
+        }
+    }
+
+    public void onSaveMenuClicked(BiFunction<String, String, Boolean> model, Consumer<ViewState> view, Supplier<String> path, Supplier<String> name)
+    {
+        if(!path.get().isEmpty() && !name.get().isEmpty())
+        {
+            if(model.apply(path.get(), name.get()))
+            {
+                view.accept(ViewState.START_MENU);
+                System.out.println("Save menu");
+            }
+            else
+            {
+                System.out.println("Failed");
+            }
+        }
+    }
+
+    public void onDontSaveClicked(Runnable model, Consumer<ViewState> view)
+    {
+        model.run();
+        view.accept(ViewState.START_MENU);
+    }
+
+    public void onSaveBackClicked(Runnable model, Runnable view)
     {
         model.run();
         view.run();
-        System.out.println("Load Game Started");
+        System.out.println("Back at previous state");
     }
 
     public void onQuitClicked(Runnable model, Runnable view)
@@ -61,20 +112,16 @@ public class InputController
         }
     }
 
-    public void onBackGameClicked(Runnable model, Runnable view)
+    public void onBackGameClicked(Supplier<Boolean> model, Runnable view)
     {
-        model.run();
-        view.run();
-        System.out.println("Back at previous state");
-    }
-
-
-
-    /*public void update(Supplier<ModelState> currentModelState, Consumer<ViewState> currentViewState)
-    {
-        /*if(currentModelState.get() == ModelState.PLAYING)
+        if(model.get())
         {
-            // AAA
-        }* /
-    }*/
+            view.run();
+            System.out.println("Back at previous state");
+        }
+        else
+        {
+            System.out.println("Failed");
+        }
+    }
 }

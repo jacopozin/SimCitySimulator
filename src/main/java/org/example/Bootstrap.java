@@ -7,9 +7,6 @@ import javafx.stage.Stage;
 
 import javafx.application.Platform;
 
-import org.example.enums.ModelState;
-import org.example.enums.ViewState;
-
 public class Bootstrap extends Application
 {
     GameState gameState;
@@ -30,12 +27,23 @@ public class Bootstrap extends Application
 
 
         // Start of the game and initialization of standard correlations
+        // TO NEW GAME
         javaFxView.getNewGameButton().setOnAction(e -> inputController.onNewGameClicked(gameState::newGame, javaFxView::setViewState));
-        javaFxView.getLoadGameButton().setOnAction(e -> inputController.onLoadGameClicked(gameState::loadGame, javaFxView::setStateStartMenu));
+        // TO LOAD
+        javaFxView.getLoadGameButton().setOnAction(e -> inputController.onLoadGameClicked(() -> {}, javaFxView::setViewState));
+        javaFxView.getLoadButton().setOnAction(e -> inputController.onLoadClicked(gameState::loadGame, javaFxView::getLoadPath, gameState::getCitySize, javaFxView::createGameContest, javaFxView::setViewState, gameState::getAllCells));
+        // TO SAVE
+        javaFxView.getSaveMenuButton().setOnAction(e -> inputController.onSaveMenuClicked(gameState::saveGame, javaFxView::setViewState, javaFxView::getPathString, javaFxView::getNameString));
+        javaFxView.getDontSaveButton().setOnAction(e -> inputController.onDontSaveClicked(gameState::destroyCurrentGame, javaFxView::setViewState));
+        // TO QUIT
         javaFxView.getQuitGameButton().setOnAction(e -> inputController.onQuitClicked(this::closeApplication, javaFxView::onQuitEvent));
-
+        // TO ACTUALLY START
         javaFxView.getStartGameButton().setOnAction(e -> inputController.onStartGameClicked(gameState::StartTheGame, javaFxView::onStartGameButton, gameState::getCitySize, javaFxView::createGameContest, javaFxView::setViewState, gameState::getAllCells));
-        javaFxView.getBackGameButton().setOnAction(e -> inputController.onBackGameClicked(() -> {}, javaFxView::onBackButton));
+        // BACK BUTTON THINGS
+        javaFxView.getLoadBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> { return true; }, javaFxView::onBackButton));
+        javaFxView.getPlayingMenuBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> { return true; }, javaFxView::onBackButton));
+        javaFxView.getPlayingBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> {return true; }, javaFxView::onBackButton));
+        javaFxView.getSaveBackButton().setOnAction(e ->  inputController.onBackGameClicked(() -> {return true; }, javaFxView::onBackButton));
 
         // for when it will have to close
         javaFxView.onCloseRequest().setOnCloseRequest(e -> {

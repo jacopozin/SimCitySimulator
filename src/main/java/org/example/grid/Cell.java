@@ -24,12 +24,12 @@ public class Cell {
 
     public int getX() {
         //SISTEMARE
-        return 0;
+        return x;
     }
 
     public int getY(){
         //SISTEMARE
-        return 0;
+        return y;
     }
 
     //NOTA: SE LA CELLA È VUOTA RESTITUISCE NULL

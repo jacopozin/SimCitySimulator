@@ -3,30 +3,31 @@ package org.example;
 import org.example.city.CityState;
 import org.example.enums.ModelState;
 import org.example.grid.Cell;
+import org.example.saving.SavingSystem;
+
+import java.io.IOException;
 
 public class GameState {
 
-    private static ModelState model_state = ModelState.NOT_STARTED;
-    private static CityState city_state;
+    private static ModelState modelState = ModelState.NOT_STARTED;
+    private static CityState cityState;
+    private SavingSystem savingSystem;
 
+    private final SavingSystem savingAndLoading;
+
+    // CONSTRUCTORS
     public GameState()
     {
+        savingAndLoading = new SavingSystem();
         System.out.println("game state initialized");
     }
 
+
+
+    // METHODS TO MAKE SOMETHING HAPPEN WHEN THE BUTTONS ARE PRESSED
     public void newGame()
     {
 
-    }
-
-    public void loadGame()
-    {
-        /*if(city_state == null)
-        {
-            //BLABLABLA
-            city_state = new CityState();
-            System.out.println("scrivile scemo coglione bastardo imbecille testa di cazzooo");
-        }*/
     }
 
     public void quitGame()
@@ -34,14 +35,67 @@ public class GameState {
 
     }
 
+    public boolean saveGame(String path, String name)
+    {
+        try
+        {
+            savingAndLoading.save(cityState, path + "\\" + name + ".json");
+            System.out.println("Saved");
+        }
+        catch (IOException e)
+        {
+            System.out.println("Failed to save");
+            return false;
+        }
+
+        return true;
+    }
+
+    public boolean loadGame(String path)
+    {
+        try
+        {
+            //E:\desktop\Per Programmare\NYAHU.json
+            cityState = savingAndLoading.load(path);
+        }
+        catch (IOException e)
+        {
+            System.out.println("Failed to load");
+            e.printStackTrace();
+            return false;
+        }
+
+        modelState = ModelState.PLAYING;
+        System.out.println("Loading");
+
+        return true;
+    }
+
+    public void destroyCurrentGame()
+    {
+        cityState = null;
+        modelState = ModelState.NOT_STARTED;
+    }
+
+
+
+    // TO USE WHEN PLAYER ENTERS IN GAME
     public boolean StartTheGame(String str)
     {
         int widthAndHeight = inputStringToInt(str);
-        if(city_state == null)
+        if(widthAndHeight < 5)
         {
-            city_state = new CityState(widthAndHeight);
-            model_state = ModelState.PLAYING;
-            System.out.println(widthAndHeight);
+            widthAndHeight = 5;
+        }
+        else if(widthAndHeight > 20)
+        {
+            widthAndHeight = 20;
+        }
+
+        if(cityState == null)
+        {
+            cityState = new CityState(widthAndHeight, widthAndHeight);
+            modelState = ModelState.PLAYING;
 
             return true;
         }
@@ -49,18 +103,22 @@ public class GameState {
         return false;
     }
 
+
+
+    // GETTER FOR CITY STATE
     public int getCitySize()
     {
-        return city_state.getSize();
+        return cityState.getSizeWidth();
     }
 
     public Cell[][] getAllCells()
     {
-        return city_state.getAllCells();
+        return cityState.getAllCells();
     }
 
 
 
+    // UPDATE
     public void update()
     {
 
@@ -68,6 +126,7 @@ public class GameState {
 
 
 
+    // PRIVATE METHOD, USED BY: StartTheGame
     private int inputStringToInt(String str)
     {
         String wanted = "0123456789";
