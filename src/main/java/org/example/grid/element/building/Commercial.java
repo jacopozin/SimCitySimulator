@@ -1,6 +1,6 @@
 package org.example.grid.element.building;
 
-import org.example.grid.element.ElementType;
+import org.example.enums.ElementType;
 
 public class Commercial extends Building {
 

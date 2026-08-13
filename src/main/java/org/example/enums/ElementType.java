@@ -1,4 +1,4 @@
-package org.example.grid.element;
+package org.example.enums;
 
 public enum ElementType {
 

@@ -1,6 +1,6 @@
 package org.example.grid.element.infrastructure;
 
-import org.example.grid.element.ElementType;
+import org.example.enums.ElementType;
 
 public class Road extends Infrastructure {
 

@@ -1,5 +1,6 @@
 package org.example.grid.element;
 
+import org.example.enums.ElementType;
 import org.example.grid.element.building.*;
 import org.example.grid.element.infrastructure.*;
 import org.junit.jupiter.params.ParameterizedTest;
