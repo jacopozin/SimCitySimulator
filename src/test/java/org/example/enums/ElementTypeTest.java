@@ -1,6 +1,5 @@
-package org.example.grid.element;
+package org.example.enums;
 
-import org.example.enums.ElementType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
