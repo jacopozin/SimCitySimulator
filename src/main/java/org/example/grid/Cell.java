@@ -1,6 +1,6 @@
 package org.example.grid;
 
-//import org.example.grid.element.Empty;
+import org.example.exceptions.CellAlreadyOccupiedException;
 import org.example.grid.element.ICityElement;
 
 public class Cell {

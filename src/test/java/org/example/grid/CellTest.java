@@ -1,5 +1,6 @@
 package org.example.grid;
 
+import org.example.exceptions.CellAlreadyOccupiedException;
 import org.example.grid.element.ICityElement;
 import org.example.grid.element.building.Residential;
 import org.example.grid.element.infrastructure.Road;
