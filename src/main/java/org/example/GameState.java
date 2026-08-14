@@ -4,13 +4,16 @@ import org.example.city.CityState;
 import org.example.enums.ModelState;
 import org.example.grid.Cell;
 import org.example.saving.SavingSystem;
+import org.example.city.City;
+import org.example.city.CityState;
+import org.example.grid.Grid;
 
 import java.io.IOException;
 
 public class GameState {
 
     private static ModelState modelState = ModelState.NOT_STARTED;
-    private static CityState cityState;
+    private static City city;
     private SavingSystem savingSystem;
 
     private final SavingSystem savingAndLoading;
@@ -39,7 +42,11 @@ public class GameState {
     {
         try
         {
-            savingAndLoading.save(cityState, path + "\\" + name + ".json");
+            savingAndLoading.save(
+                    city,
+                    path + "\\" + name + ".json"
+            );
+
             System.out.println("Saved");
         }
         catch (IOException e)
@@ -55,8 +62,7 @@ public class GameState {
     {
         try
         {
-            //E:\desktop\Per Programmare\NYAHU.json
-            cityState = savingAndLoading.load(path);
+            city = savingAndLoading.load(path);
         }
         catch (IOException e)
         {
@@ -66,6 +72,7 @@ public class GameState {
         }
 
         modelState = ModelState.PLAYING;
+
         System.out.println("Loading");
 
         return true;
@@ -73,7 +80,7 @@ public class GameState {
 
     public void destroyCurrentGame()
     {
-        cityState = null;
+        city = null;
         modelState = ModelState.NOT_STARTED;
     }
 
@@ -92,9 +99,19 @@ public class GameState {
             widthAndHeight = 20;
         }
 
-        if(cityState == null)
+        if(city == null)
         {
-            cityState = new CityState(widthAndHeight, widthAndHeight);
+            CityState cityState = new CityState(
+                    250,    // budget iniziale
+                    40,     // popolazione iniziale
+                    15.0f,  // inquinamento iniziale
+                    70.0f,  // felicità iniziale
+                    0       // tick iniziale
+            );
+
+            Grid grid = new Grid(widthAndHeight, widthAndHeight);
+
+            city = new City(cityState, grid);
             modelState = ModelState.PLAYING;
 
             return true;
@@ -108,12 +125,22 @@ public class GameState {
     // GETTER FOR CITY STATE
     public int getCitySize()
     {
-        return cityState.getSizeWidth();
+        return city.getGrid().getWidth();
     }
 
     public Cell[][] getAllCells()
     {
-        return cityState.getAllCells();
+        Grid grid = city.getGrid();
+
+        Cell[][] cells =
+                new Cell[grid.getWidth()][grid.getHeight()];
+
+        for (Cell cell : grid.getAllCells())
+        {
+            cells[cell.getX()][cell.getY()] = cell;
+        }
+
+        return cells;
     }
 
 

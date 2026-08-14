@@ -24,21 +24,33 @@ public final class IndustrialPolicy implements Policy {
 
     @Override
     public int modifyBudgetDelta(int baseBudgetDelta) {
-        return baseBudgetDelta + BUDGET_DELTA;
+        return Policy.applyPolicyDelta(
+                baseBudgetDelta,
+                BUDGET_DELTA
+        );
     }
 
     @Override
     public int modifyPopulationDelta(int basePopulationDelta) {
-        return basePopulationDelta + POPULATION_DELTA;
+        return Policy.applyPolicyDelta(
+                basePopulationDelta,
+                POPULATION_DELTA
+        );
     }
 
     @Override
     public float modifyPollutionDelta(float basePollutionDelta) {
-        return basePollutionDelta + POLLUTION_DELTA;
+        return Policy.applyPolicyDelta(
+                basePollutionDelta,
+                POLLUTION_DELTA
+        );
     }
 
     @Override
     public float modifyHappinessDelta(float baseHappinessDelta) {
-        return baseHappinessDelta + HAPPINESS_DELTA;
+        return Policy.applyPolicyDelta(
+                baseHappinessDelta,
+                HAPPINESS_DELTA
+        );
     }
 }

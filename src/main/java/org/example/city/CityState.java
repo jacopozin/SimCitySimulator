@@ -1,158 +1,93 @@
 package org.example.city;
 
-import org.example.grid.Cell;
-import org.example.grid.Grid;
+public class CityState {
 
-import java.util.Random;
-import java.lang.Math;
+    private int budget;
+    private int population;
+    private float pollution;
+    private float happiness;
+    private int currentTick;
 
-public class CityState
-{
-    private int capital = 0;
-    private int population = 0;
-    private float happiness = 0;
-    private float pollution = 0;
-
-    private Grid grid;
-
-    public CityState(int _sizeWidth, int _sizeHeight)
-    {
-        System.out.println("CityState initialized");
-
-        Random rand = new Random();
-        capital = rand.nextInt(100, 400);
-        population = rand.nextInt(20, 60);
-        float temp_happiness = rand.nextFloat(50, 100);
-        float temp_pollution = rand.nextFloat(5, 40);
-
-        happiness = roundValue(temp_happiness);
-        pollution = roundValue(temp_pollution);
-
-        grid = new Grid(_sizeWidth, _sizeHeight);
+    public CityState(
+            int budget,
+            int population,
+            float pollution,
+            float happiness,
+            int currentTick
+    ) {
+        this.budget = budget;
+        this.population = population;
+        this.pollution = correctPercentage(roundValue(pollution));
+        this.happiness = correctPercentage(roundValue(happiness));
+        this.currentTick = currentTick;
     }
 
-    public CityState(int _sizeWidth, int _sizeHeight, int _capital, int _population, float _happiness, float _pollution)
-    {
-        System.out.println("CityState initialized");
-
-        capital = _capital;
-        population = _population;
-
-        happiness = roundValue(_happiness);
-        pollution = roundValue(_pollution);
-
-        grid = new Grid(_sizeWidth, _sizeHeight);
-
-        //DA COMPLETARE
+    public void applyBudgetDelta(int delta) {
+        budget += delta;
     }
 
-
-
-    // CAPITAL THINGS
-    public void modifyCapital(long amount)
-    {
-        capital += amount;
+    public void applyPopulationDelta(int delta) {
+        population += delta;
     }
 
-    public long getCapital()
-    {
-        return capital;
+    public void applyPollutionDelta(float delta) {
+        pollution = correctPercentage(
+                roundValue(pollution + delta)
+        );
     }
 
-
-
-    // POPULATION THINGS
-    public void modifyPopulation(long amount)
-    {
-        population += amount;
+    public void applyHappinessDelta(float delta) {
+        happiness = correctPercentage(
+                roundValue(happiness + delta)
+        );
     }
 
-    public long getPopulation()
-    {
+    public void applyTickDelta(int delta) {
+        currentTick += delta;
+    }
+
+    public int getBudget() {
+        return budget;
+    }
+
+    public int getPopulation() {
         return population;
     }
 
-
-
-    // HAPPINESS THINGS
-    public void modifyHappiness(float amount)
-    {
-        happiness += roundValue(amount);
-        happiness = correctValue(happiness);
-    }
-
-    public float getHappiness()
-    {
-        return happiness;
-    }
-
-
-
-    // POLLUTION THINGS
-    public void ModifyPollution(float amount)
-    {
-        pollution += roundValue(amount);
-        pollution = correctValue(pollution);
-    }
-
-
-
-    public float getPollution()
-    {
+    public float getPollution() {
         return pollution;
     }
 
-
-
-    // GET GRID AND RELATED
-    public Grid getGrid()
-    {
-        return grid;
+    public float getHappiness() {
+        return happiness;
     }
 
-    public int getSizeWidth()
-    {
-        return grid.getWidth();
+    public int getCurrentTick() {
+        return currentTick;
     }
 
-    public int getSizeHeight()
-    {
-        return grid.getHeight();
+    private float roundValue(float value) {
+        return Math.round(value * 100) / 100.0f;
     }
 
-
-
-    // OTHER UTILITIES
-    public Cell[][] getAllCells()
-    {
-        return grid.getAllCells();
-    }
-
-    private float roundValue(float ammount_to_check)
-    {
-        ammount_to_check = (Math.round(ammount_to_check * 100)) / 100.0f;
-
-        return ammount_to_check;
-    }
-
-    private float correctValue(float ammount_to_check)
-    {
-        if(ammount_to_check < 0)
-        {
-            ammount_to_check = 0.0f;
+    private float correctPercentage(float value) {
+        if (value < 0.0f) {
+            return 0.0f;
         }
 
-        if(ammount_to_check > 100)
-        {
-            ammount_to_check = 100.0f;
+        if (value > 100.0f) {
+            return 100.0f;
         }
 
-        return ammount_to_check;
+        return value;
     }
 
-    public String toString()
-    {
-        return "Capital: " + capital + " money" + "\nPopulation: " + population + " people"
-        + "\nHappiness: " + happiness + " %" + "\nPollution: " + pollution + " %";
+    @Override
+    public String toString() {
+        return "Budget: " + budget + " money"
+                + "\nPopulation: " + population + " people"
+                + "\nHappiness: " + happiness + " %"
+                + "\nPollution: " + pollution + " %"
+                + "\nCurrent tick: " + currentTick;
     }
 }
