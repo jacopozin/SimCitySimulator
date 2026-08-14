@@ -1,4 +1,4 @@
-package org.example.grid;
+package org.example.exceptions;
 
 public class CellAlreadyOccupiedException extends Exception {
     public CellAlreadyOccupiedException() {

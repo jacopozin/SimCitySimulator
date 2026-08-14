@@ -1,6 +1,6 @@
 package org.example.grid;
 
-//import org.example.grid.element.Empty;
+import org.example.exceptions.CellAlreadyOccupiedException;
 import org.example.grid.element.ICityElement;
 
 public class Cell {
@@ -47,9 +47,10 @@ public class Cell {
     //==============================================
 
     //ASSEGNA UN CityElement ALLA CELLA (SE LA CELLA CONTIENE GIÀ UN ELEMENTO, LANCIA UN'ECCEZIONE)
+    //SE ALLA CELLA VIENE PASSATO null LANCIA UN'ECCEZIONE (unchecked)
     public void setElement(ICityElement element) throws CellAlreadyOccupiedException {
-        //if(element == null) throw new IllegalArgumentException();
-        if(!this.isEmpty()) throw new CellAlreadyOccupiedException();
+        if(element == null) throw new IllegalArgumentException();
+        else if(!this.isEmpty()) throw new CellAlreadyOccupiedException();
         else this.element = element;
     }
 

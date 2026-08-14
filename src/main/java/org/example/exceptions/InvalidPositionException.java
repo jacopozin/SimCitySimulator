@@ -1,4 +1,4 @@
-package org.example.grid;
+package org.example.exceptions;
 
 public class InvalidPositionException extends Exception {
     public InvalidPositionException() {

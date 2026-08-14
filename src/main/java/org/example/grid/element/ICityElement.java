@@ -1,5 +1,7 @@
 package org.example.grid.element;
 
+import org.example.enums.ElementType;
+
 public interface ICityElement {
 
     /**

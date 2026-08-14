@@ -4,6 +4,8 @@
 * isValidPosition() e isCellAvailable())*/
 package org.example.grid;
 
+import org.example.exceptions.CellAlreadyOccupiedException;
+import org.example.exceptions.InvalidPositionException;
 import org.example.grid.element.ICityElement;
 
 import java.util.*;
@@ -17,6 +19,10 @@ public class Grid {
 
     //COSTRUTTORE (CREA UNA GRIGLIA width x height)
     public Grid(int width, int height) {
+        // Lancia eccezione (unchecked) qualora le dimensioni fossero invalide
+        if (width <= 0 || height <= 0)
+            throw new IllegalArgumentException();
+
         this.width = width;
         this.height = height;
         this.cells = new Cell[width][height];
