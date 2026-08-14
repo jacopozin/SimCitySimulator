@@ -6,23 +6,21 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CityStateTest {
 
-    private static final float TOLERANCE = 0.0001f;
-
     @Test
     void constructorShouldInitializeStateCorrectly() {
 
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                70.0f,
+                15,
+                70,
                 0
         );
 
         assertEquals(250, state.getBudget());
         assertEquals(40, state.getPopulation());
-        assertEquals(15.0f, state.getPollution(), TOLERANCE);
-        assertEquals(70.0f, state.getHappiness(), TOLERANCE);
+        assertEquals(15, state.getPollution());
+        assertEquals(70, state.getHappiness());
         assertEquals(0, state.getCurrentTick());
     }
 
@@ -32,8 +30,8 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                70.0f,
+                15,
+                70,
                 0
         );
 
@@ -48,8 +46,8 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                70.0f,
+                15,
+                70,
                 0
         );
 
@@ -64,18 +62,14 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                70.0f,
+                15,
+                70,
                 0
         );
 
-        state.applyPollutionDelta(10.0f);
+        state.applyPollutionDelta(10);
 
-        assertEquals(
-                25.0f,
-                state.getPollution(),
-                TOLERANCE
-        );
+        assertEquals(25, state.getPollution());
     }
 
     @Test
@@ -84,18 +78,14 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                5.0f,
-                70.0f,
+                5,
+                70,
                 0
         );
 
-        state.applyPollutionDelta(-10.0f);
+        state.applyPollutionDelta(-10);
 
-        assertEquals(
-                0.0f,
-                state.getPollution(),
-                TOLERANCE
-        );
+        assertEquals(0, state.getPollution());
     }
 
     @Test
@@ -104,18 +94,14 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                95.0f,
-                70.0f,
+                95,
+                70,
                 0
         );
 
-        state.applyPollutionDelta(10.0f);
+        state.applyPollutionDelta(10);
 
-        assertEquals(
-                100.0f,
-                state.getPollution(),
-                TOLERANCE
-        );
+        assertEquals(100, state.getPollution());
     }
 
     @Test
@@ -124,18 +110,14 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                70.0f,
+                15,
+                70,
                 0
         );
 
-        state.applyHappinessDelta(5.0f);
+        state.applyHappinessDelta(5);
 
-        assertEquals(
-                75.0f,
-                state.getHappiness(),
-                TOLERANCE
-        );
+        assertEquals(75, state.getHappiness());
     }
 
     @Test
@@ -144,18 +126,14 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                5.0f,
+                15,
+                5,
                 0
         );
 
-        state.applyHappinessDelta(-10.0f);
+        state.applyHappinessDelta(-10);
 
-        assertEquals(
-                0.0f,
-                state.getHappiness(),
-                TOLERANCE
-        );
+        assertEquals(0, state.getHappiness());
     }
 
     @Test
@@ -164,18 +142,14 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                95.0f,
+                15,
+                95,
                 0
         );
 
-        state.applyHappinessDelta(10.0f);
+        state.applyHappinessDelta(10);
 
-        assertEquals(
-                100.0f,
-                state.getHappiness(),
-                TOLERANCE
-        );
+        assertEquals(100, state.getHappiness());
     }
 
     @Test
@@ -184,8 +158,8 @@ class CityStateTest {
         CityState state = new CityState(
                 250,
                 40,
-                15.0f,
-                70.0f,
+                15,
+                70,
                 0
         );
 

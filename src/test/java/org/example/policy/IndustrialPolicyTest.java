@@ -7,8 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class IndustrialPolicyTest {
 
-    private static final float TOLERANCE = 0.0001f;
-
     @Test
     void getTypeShouldReturnIndustrial() {
         Policy policy = new IndustrialPolicy();
@@ -40,55 +38,55 @@ class IndustrialPolicyTest {
     void pollutionShouldIncreaseByEightPoints() {
         Policy policy = new IndustrialPolicy();
 
-        float result = policy.modifyPollutionDelta(3.0f);
+        int result = policy.modifyPollutionDelta(3);
 
-        assertEquals(11.0f, result, TOLERANCE);
+        assertEquals(11, result);
     }
 
-    // HAPPINESS: effetto -5 punti
+    // HAPPINESS: effetto -5
 
     @Test
     void happinessAboveReductionShouldBeReducedNormally() {
         Policy policy = new IndustrialPolicy();
 
-        float result = policy.modifyHappinessDelta(10.0f);
+        int result = policy.modifyHappinessDelta(10);
 
-        assertEquals(5.0f, result, TOLERANCE);
+        assertEquals(5, result);
     }
 
     @Test
     void happinessEqualToReductionShouldBecomeZero() {
         Policy policy = new IndustrialPolicy();
 
-        float result = policy.modifyHappinessDelta(5.0f);
+        int result = policy.modifyHappinessDelta(5);
 
-        assertEquals(0.0f, result, TOLERANCE);
+        assertEquals(0, result);
     }
 
     @Test
-    void happinessBelowReductionShouldNotBecomeNegative() {
+    void happinessBelowReductionShouldBecomeNegative() {
         Policy policy = new IndustrialPolicy();
 
-        float result = policy.modifyHappinessDelta(3.0f);
+        int result = policy.modifyHappinessDelta(3);
 
-        assertEquals(0.0f, result, TOLERANCE);
+        assertEquals(-2, result);
     }
 
     @Test
-    void zeroHappinessDeltaShouldRemainZero() {
+    void zeroHappinessDeltaShouldBecomeNegative() {
         Policy policy = new IndustrialPolicy();
 
-        float result = policy.modifyHappinessDelta(0.0f);
+        int result = policy.modifyHappinessDelta(0);
 
-        assertEquals(0.0f, result, TOLERANCE);
+        assertEquals(-5, result);
     }
 
     @Test
-    void negativeHappinessDeltaShouldNotBeMadeMoreNegative() {
+    void negativeHappinessDeltaShouldBeMadeMoreNegative() {
         Policy policy = new IndustrialPolicy();
 
-        float result = policy.modifyHappinessDelta(-2.0f);
+        int result = policy.modifyHappinessDelta(-2);
 
-        assertEquals(-2.0f, result, TOLERANCE);
+        assertEquals(-7, result);
     }
 }

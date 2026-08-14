@@ -24,12 +24,12 @@ public interface ICityElement {
     /**
      * Ritorna l'INQUINAMENTO prodotto dal cityElement al momento del "placement"
      */
-    float getBasePollution();
+    int getBasePollution();
 
     /**
-     * Ritorna la FELICITà prodotta del cityElement al momento del "placement"
+     * Ritorna la FELICITÀ prodotta dal cityElement al momento del "placement"
      */
-    float getBaseHappiness();
+    int getBaseHappiness();
 
     //=================================================
 
@@ -39,18 +39,20 @@ public interface ICityElement {
     int getBudgetDelta();
 
     /**
-     * Ritorna la variazione che il cityElement apporta alla POPOLAZIONE all'avanzare dei tick
+     * Ritorna la variazione che il cityElement apporta alla POPOLAZIONE
+     * all'avanzare dei tick
      */
     int getPopulationDelta();
 
     /**
-     * Ritorna l'INQUINAMENTO che il cityElement produce/diminuisce all'avanzare dei tick
+     * Ritorna l'INQUINAMENTO che il cityElement produce/diminuisce
+     * all'avanzare dei tick
      */
-    float getPollutionDelta();
+    int getPollutionDelta();
 
     /**
-     * Ritorna la FELICITA' che apporta il cityElement all'avanzare dei tick
+     * Ritorna la FELICITÀ che apporta il cityElement
+     * all'avanzare dei tick
      */
-    float getHappinessDelta();
-
+    int getHappinessDelta();
 }

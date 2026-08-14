@@ -27,8 +27,8 @@ class IndustrialTest {
     void hasExpectedBaseValues() {
         assertEquals(0, industrial.getBaseCost());
         assertEquals(0, industrial.getBasePopulation());
-        assertEquals(0f, industrial.getBasePollution());
-        assertEquals(0f, industrial.getBaseHappiness());
+        assertEquals(0, industrial.getBasePollution());
+        assertEquals(0, industrial.getBaseHappiness());
     }
 
     // Verifica che i "Delta Values" siano corretti
@@ -36,8 +36,8 @@ class IndustrialTest {
     void hasExpectedDeltaValues() {
         assertEquals(0, industrial.getBudgetDelta());
         assertEquals(0, industrial.getPopulationDelta());
-        assertEquals(0f, industrial.getPollutionDelta());
-        assertEquals(0f, industrial.getHappinessDelta());
+        assertEquals(0, industrial.getPollutionDelta());
+        assertEquals(0, industrial.getHappinessDelta());
     }
 }
 

@@ -104,8 +104,8 @@ public class GameState {
             CityState cityState = new CityState(
                     250,    // budget iniziale
                     40,     // popolazione iniziale
-                    15.0f,  // inquinamento iniziale
-                    70.0f,  // felicità iniziale
+                    15,     // inquinamento iniziale
+                    70,     // felicità iniziale
                     0       // tick iniziale
             );
 

@@ -27,8 +27,8 @@ class ResidentialTest {
     void hasExpectedBaseValues() {
         assertEquals(0, residential.getBaseCost());
         assertEquals(0, residential.getBasePopulation());
-        assertEquals(0f, residential.getBasePollution());
-        assertEquals(0f, residential.getBaseHappiness());
+        assertEquals(0, residential.getBasePollution());
+        assertEquals(0, residential.getBaseHappiness());
     }
 
     // Verifica che i "Delta Values" siano corretti
@@ -36,7 +36,7 @@ class ResidentialTest {
     void hasExpectedDeltaValues() {
         assertEquals(0, residential.getBudgetDelta());
         assertEquals(0, residential.getPopulationDelta());
-        assertEquals(0f, residential.getPollutionDelta());
-        assertEquals(0f, residential.getHappinessDelta());
+        assertEquals(0, residential.getPollutionDelta());
+        assertEquals(0, residential.getHappinessDelta());
     }
 }

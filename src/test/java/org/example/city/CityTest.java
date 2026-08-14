@@ -20,8 +20,8 @@ class CityTest {
         cityState = new CityState(
                 250,
                 40,
-                15.0f,
-                70.0f,
+                15,
+                70,
                 0
         );
 
