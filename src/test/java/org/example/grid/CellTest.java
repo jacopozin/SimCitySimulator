@@ -70,11 +70,11 @@ class CellTest {
         assertFalse(cell.isEmpty());
     }
 
-    // Verifica che il metodo "setElement" lanci l'eccezione unchecked IllegalArgumentException
+    // Verifica che il metodo "setElement" lanci l'eccezione unchecked NullPointerException
     // qualora si cerchi di passare un oggetto "null"
     @Test
-    void settingNullElementThrowsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException.class, () -> cell.setElement(null));
+    void settingNullElementThrowsNullPointerException() {
+        assertThrows(NullPointerException.class, () -> cell.setElement(null));
     }
 
     // Verifica che il metodo "setElement" lasci invariato lo stato "vuoto" qualora si passi un oggetto null
@@ -82,8 +82,8 @@ class CellTest {
     void settingNullElementKeepsCellEmpty() throws CellAlreadyOccupiedException {
         try {
             cell.setElement(null);
-        } catch (IllegalArgumentException e) {
-            // Ignoriamo l'eccezione IllegalArgumentException (non gestiamo l'eccezione
+        } catch (NullPointerException e) {
+            // Ignoriamo l'eccezione NullPointerException (non gestiamo l'eccezione
             // CellAlreadyOccupiedException in quanto il metodo termina prima di poterla lanciare)
         }
         assertTrue(cell.isEmpty());
@@ -118,12 +118,12 @@ class CellTest {
         assertSame(original, cell.getElement());
     }
 
-    // Verifica che il metodo "setElement" lanci l'eccezione (unchecked) IllegalArgumentException
+    // Verifica che il metodo "setElement" lanci l'eccezione (unchecked) NullPointerException
     // qualora gli venga passato un oggetto null (la cella contiene un oggetto valido)
     @Test
-    void settingNullElementOnOccupiedCellThrowsIllegalArgumentException() throws CellAlreadyOccupiedException {
+    void settingNullElementOnOccupiedCellThrowsNullPointerException() throws CellAlreadyOccupiedException {
         cell.setElement(new Residential());
-        assertThrows(IllegalArgumentException.class, () -> cell.setElement(null));
+        assertThrows(NullPointerException.class, () -> cell.setElement(null));
     }
 
     // Verifica che il metodo "setElement" non sovrascriva l'oggetto corrente nella cella
@@ -135,8 +135,8 @@ class CellTest {
 
         try {
             cell.setElement(null);
-        } catch (CellAlreadyOccupiedException | IllegalArgumentException ignored) {
-            // il lancio dell'eccezione IllegalArgumentException è atteso e lo ignoreremo
+        } catch (CellAlreadyOccupiedException | NullPointerException ignored) {
+            // il lancio dell'eccezione NullPointerException è atteso e lo ignoreremo
         }
 
         assertSame(original, cell.getElement());

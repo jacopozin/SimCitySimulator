@@ -3,6 +3,8 @@ package org.example.grid;
 import org.example.exceptions.CellAlreadyOccupiedException;
 import org.example.grid.element.ICityElement;
 
+import java.util.Objects;
+
 public class Cell {
 
     private final int x ;
@@ -49,8 +51,8 @@ public class Cell {
     //ASSEGNA UN CityElement ALLA CELLA (SE LA CELLA CONTIENE GIÀ UN ELEMENTO, LANCIA UN'ECCEZIONE)
     //SE ALLA CELLA VIENE PASSATO null LANCIA UN'ECCEZIONE (unchecked)
     public void setElement(ICityElement element) throws CellAlreadyOccupiedException {
-        if(element == null) throw new IllegalArgumentException();
-        else if(!this.isEmpty()) throw new CellAlreadyOccupiedException();
+        Objects.requireNonNull(element, "element must not be null");
+        if(!this.isEmpty()) throw new CellAlreadyOccupiedException();
         else this.element = element;
     }
 

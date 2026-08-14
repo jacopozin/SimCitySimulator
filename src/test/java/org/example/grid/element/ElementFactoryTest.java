@@ -3,6 +3,7 @@ package org.example.grid.element;
 import org.example.enums.ElementType;
 import org.example.grid.element.building.*;
 import org.example.grid.element.infrastructure.*;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -49,5 +50,12 @@ class ElementFactoryTest {
     void createReturnsCorrectConcreteClass(ElementType type, Class<? extends ICityElement> expectedClass) {
         ICityElement element = factory.create(type);
         assertInstanceOf(expectedClass, element);
+    }
+
+    // Verifica che il metodo lanci NullPointerException qualora gli si passi un oggetto "null"
+    // (tale comportamento in realtà è garantito dal linguaggio, tuttavia è utile che sia documentato)
+    @Test
+    void createWithNullTypeThrowsNullPointerException() {
+        assertThrows(NullPointerException.class, () -> factory.create(null));
     }
 }
