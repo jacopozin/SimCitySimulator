@@ -25,7 +25,7 @@ class RoadTest {
     // Verifica che i "Base Values" siano corretti
     @Test
     void hasExpectedBaseValues() {
-        assertEquals(0, road.getBaseCost());
+        assertEquals(10, road.getBaseCost());
         assertEquals(0, road.getBasePopulation());
         assertEquals(0, road.getBasePollution());
         assertEquals(0, road.getBaseHappiness());
@@ -34,7 +34,7 @@ class RoadTest {
     // Verifica che i "Delta Values" siano corretti
     @Test
     void hasExpectedDeltaValues() {
-        assertEquals(0, road.getBudgetDelta());
+        assertEquals(-1, road.getBudgetDelta());
         assertEquals(0, road.getPopulationDelta());
         assertEquals(0, road.getPollutionDelta());
         assertEquals(0, road.getHappinessDelta());

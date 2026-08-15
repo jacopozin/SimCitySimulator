@@ -17,8 +17,8 @@ public class CityState {
     ) {
         this.budget = budget;
         this.population = population;
-        this.pollution = correctPercentage(pollution);
-        this.happiness = correctPercentage(happiness);
+        this.pollution = pollution;
+        this.happiness = happiness;
         this.currentTick = currentTick;
     }
 
@@ -31,11 +31,11 @@ public class CityState {
     }
 
     public void applyPollutionDelta(int delta) {
-        pollution = correctPercentage(pollution + delta);
+        pollution += delta;
     }
 
     public void applyHappinessDelta(int delta) {
-        happiness = correctPercentage(happiness + delta);
+        happiness += delta;
     }
 
     public void applyTickDelta(int delta) {
@@ -60,19 +60,6 @@ public class CityState {
 
     public int getCurrentTick() {
         return currentTick;
-    }
-
-    private int correctPercentage(int value) {
-
-        if (value < 0) {
-            return 0;
-        }
-
-        if (value > 100) {
-            return 100;
-        }
-
-        return value;
     }
 
     @Override

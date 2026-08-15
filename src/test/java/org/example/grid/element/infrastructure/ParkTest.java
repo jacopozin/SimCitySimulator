@@ -25,18 +25,18 @@ class ParkTest {
     // Verifica che i "Base Values" siano corretti
     @Test
     void hasExpectedBaseValues() {
-        assertEquals(0, park.getBaseCost());
+        assertEquals(30, park.getBaseCost());
         assertEquals(0, park.getBasePopulation());
-        assertEquals(0, park.getBasePollution());
-        assertEquals(0, park.getBaseHappiness());
+        assertEquals(-2, park.getBasePollution());
+        assertEquals(6, park.getBaseHappiness());
     }
 
     // Verifica che i "Delta Values" siano corretti
     @Test
     void hasExpectedDeltaValues() {
-        assertEquals(0, park.getBudgetDelta());
+        assertEquals(-2, park.getBudgetDelta());
         assertEquals(0, park.getPopulationDelta());
-        assertEquals(0, park.getPollutionDelta());
-        assertEquals(0, park.getHappinessDelta());
+        assertEquals(-2, park.getPollutionDelta());
+        assertEquals(2, park.getHappinessDelta());
     }
 }

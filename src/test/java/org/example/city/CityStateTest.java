@@ -73,7 +73,7 @@ class CityStateTest {
     }
 
     @Test
-    void pollutionShouldNotGoBelowZero() {
+    void pollutionCanBecomeNegative() {
 
         CityState state = new CityState(
                 250,
@@ -85,11 +85,11 @@ class CityStateTest {
 
         state.applyPollutionDelta(-10);
 
-        assertEquals(0, state.getPollution());
+        assertEquals(-5, state.getPollution());
     }
 
     @Test
-    void pollutionShouldNotExceedOneHundred() {
+    void pollutionCanExceedOneHundred() {
 
         CityState state = new CityState(
                 250,
@@ -101,7 +101,7 @@ class CityStateTest {
 
         state.applyPollutionDelta(10);
 
-        assertEquals(100, state.getPollution());
+        assertEquals(105, state.getPollution());
     }
 
     @Test
@@ -121,7 +121,7 @@ class CityStateTest {
     }
 
     @Test
-    void happinessShouldNotGoBelowZero() {
+    void happinessCanBecomeNegative() {
 
         CityState state = new CityState(
                 250,
@@ -133,11 +133,11 @@ class CityStateTest {
 
         state.applyHappinessDelta(-10);
 
-        assertEquals(0, state.getHappiness());
+        assertEquals(-5, state.getHappiness());
     }
 
     @Test
-    void happinessShouldNotExceedOneHundred() {
+    void happinessCanExceedOneHundred() {
 
         CityState state = new CityState(
                 250,
@@ -149,7 +149,7 @@ class CityStateTest {
 
         state.applyHappinessDelta(10);
 
-        assertEquals(100, state.getHappiness());
+        assertEquals(105, state.getHappiness());
     }
 
     @Test
