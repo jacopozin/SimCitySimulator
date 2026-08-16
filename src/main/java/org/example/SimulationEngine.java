@@ -6,17 +6,19 @@ import org.example.enums.ElementType;
 import org.example.exceptions.CellAlreadyOccupiedException;
 import org.example.exceptions.InsufficientBudgetException;
 import org.example.exceptions.InvalidPositionException;
+import org.example.exceptions.SaveLoadException;
 import org.example.grid.Grid;
 import org.example.grid.Cell;
 import org.example.enums.PolicyType;
+import org.example.helpers.CellData;
+import org.example.helpers.Snapshot;
 import org.example.policy.Policy;
 import org.example.grid.element.ElementFactory;
 import org.example.grid.element.ICityElement;
 import org.example.helpers.TickContribution;
+import org.example.saving.ISaveLoadManager;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * System Controller GRASP del simulatore.
@@ -38,6 +40,11 @@ public class SimulationEngine {
     private ICity city;
 
     /*
+     * Oggetto che gestisce il sistema di "save" e di "load"
+     */
+    private final ISaveLoadManager saveLoadManager;
+
+    /*
      * Factory utilizzata per creare gli elementi urbani.
      */
     private final ElementFactory elementFactory;
@@ -53,17 +60,24 @@ public class SimulationEngine {
      * Costruisce il SimulationEngine.
      *
      * @param city città iniziale da gestire
+     * @param saveLoadManager oggetto coordinatore del sistema di save e load
      * @param elementFactory factory degli elementi urbani
      *
-     * @throws NullPointerException se city o elementFactory sono null
+     * @throws NullPointerException se city, saveLoadManager o elementFactory sono null
      */
     public SimulationEngine(
             ICity city,
+            ISaveLoadManager saveLoadManager,
             ElementFactory elementFactory
     ) {
         this.city = Objects.requireNonNull(
                 city,
                 "city must not be null"
+        );
+
+        this.saveLoadManager = Objects.requireNonNull(
+                saveLoadManager,
+                "saveLoadManager must not be null"
         );
 
         this.elementFactory = Objects.requireNonNull(
@@ -106,8 +120,10 @@ public class SimulationEngine {
         // La creazione dell'elemento è delegata alla Factory.
         ICityElement element = elementFactory.create(type);
 
+        CityState cityState = city.getCityState();
+
         // Innanzitutto verifichiamo che il budget sia sufficiente
-        if (city.getCityState().getBudget() < element.getBaseCost())
+        if (cityState.getBudget() < element.getBaseCost())
             throw new InsufficientBudgetException();
         // Budget insufficiente, allora il metodo termina lanciando un'eccezione checked
         // senza modificare lo stato di City
@@ -128,7 +144,6 @@ public class SimulationEngine {
          * Il placement è riuscito:
          * possiamo applicare gli effetti iniziali dell'elemento.
          */
-        CityState cityState = city.getCityState();
 
         cityState.applyBudgetDelta(
                 -element.getBaseCost() //- perchè il metodo restituisce +40 ma quando viene posizionato l'oggetto il budget deve diminuire
@@ -145,6 +160,18 @@ public class SimulationEngine {
         cityState.applyHappinessDelta(
                 element.getBaseHappiness()
         );
+
+
+        // Notifichiamo il cambiamento delle metriche agli observers
+        notifyObservers();
+
+        CellData placed = new CellData(x, y, type);
+
+        // Notifichiamo ANCHE il placement agli observers
+        // (il metodo sarà "no-op" solo per gli observers che non implementano onElementPlaced)
+        for (ICityObserver observer : observers) {
+            observer.onElementPlaced(placed);
+        }
     }
 
     /**
@@ -261,6 +288,9 @@ public class SimulationEngine {
          * Il tick è completato.
          */
         cityState.incrementTick();
+
+        // Notifichiamo il cambiamento delle metriche agli observers
+        notifyObservers();
     }
 
     /**
@@ -313,5 +343,71 @@ public class SimulationEngine {
      */
     public void switchPolicyTo(PolicyType type) {
         city.switchPolicyTo(type);
+
+        // Notifichiamo gli observers del cambio di policy
+        notifyObservers();
+    }
+
+    // Ritorna lo Snapshot attuale, ossia la collezione (record) di tutti i parametri della città
+    // Verrà poi usato dal metodo notify() per implementare il sistema di notifiche "pull".
+    // NOTA: DA CAPIRE SE TENERLO PUBLIC O PRIVATE
+    public Snapshot getSnapshot() {
+
+        return new Snapshot(city.getCityState().getBudget(),  //budget
+                            city.getCityState().getPopulation(),  //population
+                            city.getCityState().getPollution(),  //pollution
+                            city.getCityState().getHappiness(),  //happiness
+                            city.getCityState().getCurrentTick(),  //currentTick
+                            city.getActivePolicy().getType());  //activePolicyType
+    }
+
+    // Restituisce la lista dei DTO (records) CellData, che contengono tutte le informazioni (View-friendly)
+    // riguardanti la cella della griglia. Serve per implementare il sistema di notifica "push" del sistema di
+    // load (durante il load la View deve essere caricata delle celle riempite in precedenza)
+    public List<CellData> getOccupiedCellsData() {
+
+        List<CellData> result = new ArrayList<>() ;
+        for (Cell cell : city.getGrid().getOccupiedCells()) {
+            CellData temp = new CellData(cell.getX(), cell.getY(), cell.getElement().getType());
+            result.add(temp);
+        }
+        return result;
+    }
+
+    // Metodo per notificare agli observers iscritti che i parametri della città sono cambiati
+    // (non necessariamente a causa di un placement)
+    public void notifyObservers() {
+        Snapshot snapshot = getSnapshot();
+        for (ICityObserver observer : observers) {
+            observer.update(snapshot);
+        }
+    }
+
+    // Metodo per registrare un nuovo observer
+    public void registerObserver(ICityObserver observer) {
+        observers.add(observer);
+    }
+
+    // Metodo per rimuovere dalla lista degli iscritti un observer
+    public void removeObserver(ICityObserver observer) {
+        observers.remove(observer);
+    }
+
+    // NOTA: I prossimi due metodi (save e load) PROPAGANO L'ECCEZIONE SaveLoadException,
+    // che il controller poi gestirà insieme alla View per far visualizzare un messaggio di warning.
+
+    // Metodo per salvare lo stato attuale della città su un file JSON
+    public void save(String path) throws SaveLoadException {
+        saveLoadManager.saveToFile(this.city, path);
+    }
+
+    // Metodo per caricare una partita da un file JSON (viene deserializzato solo l'oggetto City)
+    // NOTA: il controller, chiamando il load, dovrà anche ricevere la lista di celle occupate
+    // (tramite getOccupiedCellsData) da restituire alla View per ripopolare il grafico della griglia
+    public void load(String path) throws SaveLoadException {
+        this.city = saveLoadManager.loadFromFile(path);
+
+        // Notifichiamo gli observers del nuovo stato della simulazione
+        notifyObservers();
     }
 }
