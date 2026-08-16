@@ -385,6 +385,7 @@ public class SimulationEngine {
 
     // Metodo per registrare un nuovo observer
     public void registerObserver(ICityObserver observer) {
+        Objects.requireNonNull(observer, "observer must not be null");
         observers.add(observer);
     }
 
