@@ -4,6 +4,7 @@ import org.example.city.CityState;
 import org.example.city.ICity;
 import org.example.enums.ElementType;
 import org.example.exceptions.CellAlreadyOccupiedException;
+import org.example.exceptions.InsufficientBudgetException;
 import org.example.exceptions.InvalidPositionException;
 import org.example.grid.Grid;
 import org.example.grid.Cell;
@@ -11,6 +12,7 @@ import org.example.enums.PolicyType;
 import org.example.policy.Policy;
 import org.example.grid.element.ElementFactory;
 import org.example.grid.element.ICityElement;
+import org.example.helpers.TickContribution;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,16 +48,6 @@ public class SimulationEngine {
      * La loro gestione verrà completata nella Fase D.
      */
     private final List<ICityObserver> observers;
-    /*
-     * Effetti complessivi prodotti dagli elementi
-     * durante il tick corrente.
-     *
-     * Vengono azzerati all'inizio di ogni advanceTick().
-     */
-    private int tickBudgetDelta;
-    private int tickPopulationDelta;
-    private int tickPollutionDelta;
-    private int tickHappinessDelta;
 
     /**
      * Costruisce il SimulationEngine.
@@ -99,6 +91,9 @@ public class SimulationEngine {
      * @throws CellAlreadyOccupiedException
      *         se la cella contiene già un elemento
      *
+     * @throws InsufficientBudgetException
+     *         se il costo della struttura eccede il budget posseduto
+     *
      * @throws NullPointerException
      *         se type è null
      */
@@ -106,10 +101,18 @@ public class SimulationEngine {
             int x,
             int y,
             ElementType type
-    ) throws InvalidPositionException, CellAlreadyOccupiedException {
+    ) throws InvalidPositionException, CellAlreadyOccupiedException, InsufficientBudgetException {
 
         // La creazione dell'elemento è delegata alla Factory.
         ICityElement element = elementFactory.create(type);
+
+        // Innanzitutto verifichiamo che il budget sia sufficiente
+        if (city.getCityState().getBudget() < element.getBaseCost())
+            throw new InsufficientBudgetException();
+        // Budget insufficiente, allora il metodo termina lanciando un'eccezione checked
+        // senza modificare lo stato di City
+
+        // Budget sufficiente, continuiamo...
 
         Grid grid = city.getGrid();
 
@@ -148,20 +151,15 @@ public class SimulationEngine {
      * Aggiunge agli effetti complessivi del tick
      * il contributo periodico di un CityElement.
      *
-     * Il CityState non viene modificato direttamente:
-     * vengono aggiornati solamente gli accumulatori.
+     * Il metodo restituisce un piccolo DTO immutabile (record)
+     * contenente tutti i delta dell'elemento
      *
      * @param element elemento di cui considerare gli effetti periodici
      */
-    private void computeElementContribution(ICityElement element) {
+    private TickContribution computeElementContribution(ICityElement element) {
 
-        tickBudgetDelta += element.getBudgetDelta();
-
-        tickPopulationDelta += element.getPopulationDelta();
-
-        tickPollutionDelta += element.getPollutionDelta();
-
-        tickHappinessDelta += element.getHappinessDelta();
+        return new TickContribution(element.getBudgetDelta(), element.getPopulationDelta(),
+                element.getPollutionDelta(), element.getHappinessDelta()) ;
     }
 
     /**
@@ -178,14 +176,11 @@ public class SimulationEngine {
 
         /*
          * Ogni tick parte da zero.
-         *
-         * Senza questo reset, gli effetti del tick precedente
-         * verrebbero conteggiati nuovamente.
          */
-        tickBudgetDelta = 0;
-        tickPopulationDelta = 0;
-        tickPollutionDelta = 0;
-        tickHappinessDelta = 0;
+        int tickBudgetDelta = 0;
+        int tickPopulationDelta = 0;
+        int tickPollutionDelta = 0;
+        int tickHappinessDelta = 0;
 
         /*
          * Analizziamo tutte le celle occupate della Grid.
@@ -202,7 +197,12 @@ public class SimulationEngine {
              * Prima raccogliamo normalmente tutti gli effetti
              * prodotti dall'elemento.
              */
-            computeElementContribution(element);
+            TickContribution contribution = computeElementContribution(element);
+
+            tickBudgetDelta += contribution.budgetContribution();
+            tickPopulationDelta += contribution.populationContribution();
+            tickPollutionDelta += contribution.pollutionContribution();
+            tickHappinessDelta += contribution.happinessContribution();
 
             /*
              * Un Residential senza una PowerPlant vicina
@@ -260,7 +260,7 @@ public class SimulationEngine {
         /*
          * Il tick è completato.
          */
-        cityState.applyTickDelta(1);
+        cityState.incrementTick();
     }
 
     /**

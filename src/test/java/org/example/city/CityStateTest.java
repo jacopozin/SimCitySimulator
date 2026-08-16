@@ -1,10 +1,17 @@
 package org.example.city;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class CityStateTest {
+
+    // =========================
+    // COSTRUTTORE
+    // =========================
 
     @Test
     void constructorShouldInitializeStateCorrectly() {
@@ -24,6 +31,23 @@ class CityStateTest {
         assertEquals(0, state.getCurrentTick());
     }
 
+    @ParameterizedTest(name = "constructor with negative {0} throws IllegalArgumentException")
+    @CsvSource({
+            "budget,     -1, 0, 0, 0, 0",
+            "population, 0, -1, 0, 0, 0",
+            "pollution,  0, 0, -1, 0, 0",
+            "happiness,  0, 0, 0, -1, 0",
+            "tick,       0, 0, 0, 0, -1"
+    })
+    void constructorWithNegativeParameterThrowsException(String variable, int budget, int population, int pollution, int happiness, int currentTick) {
+        assertThrows(IllegalArgumentException.class,
+                () -> new CityState(budget, population, pollution, happiness, currentTick));
+    }
+
+    // ==========================
+    // METODO applyBudgetDelta
+    // ==========================
+
     @Test
     void applyBudgetDeltaShouldUpdateBudget() {
 
@@ -39,6 +63,17 @@ class CityStateTest {
 
         assertEquals(270, state.getBudget());
     }
+
+    @Test
+    void budgetCannotBecomeNegative() {
+        CityState state = new CityState(10, 0, 0, 0, 0);
+        state.applyBudgetDelta(-50);
+        assertEquals(0, state.getBudget());
+    }
+
+    // =============================
+    // METODO applyPopulationDelta
+    // =============================
 
     @Test
     void applyPopulationDeltaShouldUpdatePopulation() {
@@ -57,6 +92,17 @@ class CityStateTest {
     }
 
     @Test
+    void populationCannotBecomeNegative() {
+        CityState state = new CityState(0, 10, 0, 0, 0);
+        state.applyPopulationDelta(-20);
+        assertEquals(0, state.getPopulation());
+    }
+
+    // ==============================
+    // METODO applyPollutionDelta
+    // ==============================
+
+    @Test
     void applyPollutionDeltaShouldUpdatePollution() {
 
         CityState state = new CityState(
@@ -73,19 +119,10 @@ class CityStateTest {
     }
 
     @Test
-    void pollutionCanBecomeNegative() {
-
-        CityState state = new CityState(
-                250,
-                40,
-                5,
-                70,
-                0
-        );
-
-        state.applyPollutionDelta(-10);
-
-        assertEquals(-5, state.getPollution());
+    void pollutionCannotBecomeNegative() {
+        CityState state = new CityState(0, 0, 10, 0, 0);
+        state.applyPollutionDelta(-40);
+        assertEquals(0, state.getPollution());
     }
 
     @Test
@@ -104,6 +141,10 @@ class CityStateTest {
         assertEquals(105, state.getPollution());
     }
 
+    // ============================
+    // METODO applyHappinessDelta
+    // ============================
+
     @Test
     void applyHappinessDeltaShouldUpdateHappiness() {
 
@@ -121,19 +162,10 @@ class CityStateTest {
     }
 
     @Test
-    void happinessCanBecomeNegative() {
-
-        CityState state = new CityState(
-                250,
-                40,
-                15,
-                5,
-                0
-        );
-
-        state.applyHappinessDelta(-10);
-
-        assertEquals(-5, state.getHappiness());
+    void happinessCannotBecomeNegative() {
+        CityState state = new CityState(0, 0, 0, 10, 0);
+        state.applyHappinessDelta(-30);
+        assertEquals(0, state.getHappiness());
     }
 
     @Test
@@ -152,8 +184,12 @@ class CityStateTest {
         assertEquals(105, state.getHappiness());
     }
 
+    // ==============================
+    // METODO incrementTick
+    // ==============================
+
     @Test
-    void applyTickDeltaShouldUpdateCurrentTick() {
+    void incrementTickShouldIncrementCurrentTick() {
 
         CityState state = new CityState(
                 250,
@@ -163,7 +199,7 @@ class CityStateTest {
                 0
         );
 
-        state.applyTickDelta(1);
+        state.incrementTick();
 
         assertEquals(1, state.getCurrentTick());
     }

@@ -7,27 +7,4 @@ import org.example.enums.ElementType;
 // si occupa della condivisione della cella durante il load (canale Model --> Controller --> View) e il placement
 // (canale Model --> View)
 
-public class CellDTO {
-
-    private final int x;
-    private final int y;
-    private final ElementType type;
-
-    public CellDTO(int x, int y, ElementType type) {
-        this.x = x;
-        this.y = y;
-        this.type = type;
-    }
-
-    public int getX() {
-        return this.x;
-    }
-
-    public int getY() {
-        return this.y;
-    }
-
-    public ElementType getType() {
-        return this.type;
-    }
-}
+public record CellDTO(int x, int y, ElementType type) { }

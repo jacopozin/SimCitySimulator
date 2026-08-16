@@ -15,6 +15,11 @@ public class CityState {
             int happiness,
             int currentTick
     ) {
+        // Il costruttore lancia IllegalArgumentException qualora si cerchi di costruire un CityState
+        // di parametri negativi (invalidi)
+        if (budget < 0 || population < 0 || pollution < 0 || happiness < 0 || currentTick < 0) {
+            throw new IllegalArgumentException("CityState parameters must not be negative");
+        }
         this.budget = budget;
         this.population = population;
         this.pollution = pollution;
@@ -22,24 +27,29 @@ public class CityState {
         this.currentTick = currentTick;
     }
 
+    // I metodi apply...Delta contengono un "check" che impedisce ai parametri
+    // di essere negativi
     public void applyBudgetDelta(int delta) {
-        budget += delta;
+        this.budget = Math.max(0, this.budget + delta);
     }
 
     public void applyPopulationDelta(int delta) {
-        population += delta;
+        this.population = Math.max(0, this.population + delta);
     }
 
     public void applyPollutionDelta(int delta) {
-        pollution += delta;
+        this.pollution = Math.max(0, this.pollution + delta);
     }
 
     public void applyHappinessDelta(int delta) {
-        happiness += delta;
+        this.happiness = Math.max(0, this.happiness + delta);
     }
 
-    public void applyTickDelta(int delta) {
-        currentTick += delta;
+    // NOTA: il metodo incrementTick è più che sufficiente in quanto per il load
+    // viene usato direttamente il costruttore. incrementTick quindi viene usato solo
+    // durante advanceTick()
+    public void incrementTick() {
+        currentTick += 1;
     }
 
     public int getBudget() {
@@ -62,12 +72,4 @@ public class CityState {
         return currentTick;
     }
 
-    @Override
-    public String toString() {
-        return "Budget: " + budget + " money"
-                + "\nPopulation: " + population + " people"
-                + "\nHappiness: " + happiness + " %"
-                + "\nPollution: " + pollution + " %"
-                + "\nCurrent tick: " + currentTick;
-    }
 }
