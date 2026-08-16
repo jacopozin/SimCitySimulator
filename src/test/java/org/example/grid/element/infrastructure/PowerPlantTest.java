@@ -25,18 +25,18 @@ class PowerPlantTest {
     // Verifica che i "Base Values" siano corretti
     @Test
     void hasExpectedBaseValues() {
-        assertEquals(0, powerPlant.getBaseCost());
+        assertEquals(80, powerPlant.getBaseCost());
         assertEquals(0, powerPlant.getBasePopulation());
-        assertEquals(0f, powerPlant.getBasePollution());
-        assertEquals(0f, powerPlant.getBaseHappiness());
+        assertEquals(5, powerPlant.getBasePollution());
+        assertEquals(-2, powerPlant.getBaseHappiness());
     }
 
     // Verifica che i "Delta Values" siano corretti
     @Test
     void hasExpectedDeltaValues() {
-        assertEquals(0, powerPlant.getBudgetDelta());
+        assertEquals(-4, powerPlant.getBudgetDelta());
         assertEquals(0, powerPlant.getPopulationDelta());
-        assertEquals(0f, powerPlant.getPollutionDelta());
-        assertEquals(0f, powerPlant.getHappinessDelta());
+        assertEquals(2, powerPlant.getPollutionDelta());
+        assertEquals(-1, powerPlant.getHappinessDelta());
     }
 }

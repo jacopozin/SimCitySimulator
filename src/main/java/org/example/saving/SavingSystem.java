@@ -44,8 +44,8 @@ public class SavingSystem implements ISavingSystem {
 
         int budget = root.get("budget").asInt();
         int population = root.get("population").asInt();
-        float happiness = (float) root.get("happiness").asDouble();
-        float pollution = (float) root.get("pollution").asDouble();
+        int happiness = root.get("happiness").asInt();
+        int pollution = root.get("pollution").asInt();
         int currentTick = root.get("currentTick").asInt();
 
         CityState cityState = new CityState(

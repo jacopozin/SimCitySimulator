@@ -25,18 +25,18 @@ class CommercialTest {
     // Verifica che i "Base Values" siano corretti
     @Test
     void hasExpectedBaseValues() {
-        assertEquals(0, commercial.getBaseCost());
+        assertEquals(50, commercial.getBaseCost());
         assertEquals(0, commercial.getBasePopulation());
-        assertEquals(0f, commercial.getBasePollution());
-        assertEquals(0f, commercial.getBaseHappiness());
+        assertEquals(1, commercial.getBasePollution());
+        assertEquals(2, commercial.getBaseHappiness());
     }
 
     // Verifica che i "Delta Values" siano corretti
     @Test
     void hasExpectedDeltaValues() {
-        assertEquals(0, commercial.getBudgetDelta());
+        assertEquals(10, commercial.getBudgetDelta());
         assertEquals(0, commercial.getPopulationDelta());
-        assertEquals(0f, commercial.getPollutionDelta());
-        assertEquals(0f, commercial.getHappinessDelta());
+        assertEquals(1, commercial.getPollutionDelta());
+        assertEquals(1, commercial.getHappinessDelta());
     }
 }

@@ -25,18 +25,18 @@ class ResidentialTest {
     // Verifica che i "Base Values" siano corretti
     @Test
     void hasExpectedBaseValues() {
-        assertEquals(0, residential.getBaseCost());
-        assertEquals(0, residential.getBasePopulation());
-        assertEquals(0f, residential.getBasePollution());
-        assertEquals(0f, residential.getBaseHappiness());
+        assertEquals(40, residential.getBaseCost());
+        assertEquals(10, residential.getBasePopulation());
+        assertEquals(1, residential.getBasePollution());
+        assertEquals(2, residential.getBaseHappiness());
     }
 
     // Verifica che i "Delta Values" siano corretti
     @Test
     void hasExpectedDeltaValues() {
         assertEquals(0, residential.getBudgetDelta());
-        assertEquals(0, residential.getPopulationDelta());
-        assertEquals(0f, residential.getPollutionDelta());
-        assertEquals(0f, residential.getHappinessDelta());
+        assertEquals(2, residential.getPopulationDelta());
+        assertEquals(0, residential.getPollutionDelta());
+        assertEquals(0, residential.getHappinessDelta());
     }
 }

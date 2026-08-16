@@ -7,11 +7,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PolicyFactoryTest {
 
-    private final PolicyFactory factory = new PolicyFactory();
-
     @Test
     void noneTypeShouldCreateNonePolicy() {
-        Policy policy = factory.create(PolicyType.NONE);
+        Policy policy = PolicyFactory.create(PolicyType.NONE);
 
         assertInstanceOf(NonePolicy.class, policy);
         assertEquals(PolicyType.NONE, policy.getType());
@@ -19,7 +17,7 @@ class PolicyFactoryTest {
 
     @Test
     void environmentalTypeShouldCreateEnvironmentalPolicy() {
-        Policy policy = factory.create(PolicyType.ENVIRONMENTAL);
+        Policy policy = PolicyFactory.create(PolicyType.ENVIRONMENTAL);
 
         assertInstanceOf(EnvironmentalPolicy.class, policy);
         assertEquals(PolicyType.ENVIRONMENTAL, policy.getType());
@@ -27,7 +25,7 @@ class PolicyFactoryTest {
 
     @Test
     void industrialTypeShouldCreateIndustrialPolicy() {
-        Policy policy = factory.create(PolicyType.INDUSTRIAL);
+        Policy policy = PolicyFactory.create(PolicyType.INDUSTRIAL);
 
         assertInstanceOf(IndustrialPolicy.class, policy);
         assertEquals(PolicyType.INDUSTRIAL, policy.getType());
@@ -37,7 +35,7 @@ class PolicyFactoryTest {
     void nullTypeShouldThrowNullPointerException() {
         assertThrows(
                 NullPointerException.class,
-                () -> factory.create(null)
+                () -> PolicyFactory.create(null)
         );
     }
 }

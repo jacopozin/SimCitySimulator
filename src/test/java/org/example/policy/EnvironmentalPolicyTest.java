@@ -7,8 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class EnvironmentalPolicyTest {
 
-    private static final float TOLERANCE = 0.0001f;
-
     @Test
     void getTypeShouldReturnEnvironmental() {
         Policy policy = new EnvironmentalPolicy();
@@ -39,30 +37,30 @@ class EnvironmentalPolicyTest {
     }
 
     @Test
-    void budgetBelowReductionShouldNotBecomeNegative() {
+    void budgetBelowReductionShouldBecomeNegative() {
         Policy policy = new EnvironmentalPolicy();
 
         int result = policy.modifyBudgetDelta(5);
 
-        assertEquals(0, result);
+        assertEquals(-5, result);
     }
 
     @Test
-    void zeroBudgetDeltaShouldRemainZero() {
+    void zeroBudgetDeltaShouldBecomeNegative() {
         Policy policy = new EnvironmentalPolicy();
 
         int result = policy.modifyBudgetDelta(0);
 
-        assertEquals(0, result);
+        assertEquals(-10, result);
     }
 
     @Test
-    void negativeBudgetDeltaShouldNotBeMadeMoreNegative() {
+    void negativeBudgetDeltaShouldBeMadeMoreNegative() {
         Policy policy = new EnvironmentalPolicy();
 
         int result = policy.modifyBudgetDelta(-5);
 
-        assertEquals(-5, result);
+        assertEquals(-15, result);
     }
 
     // POPULATION: effetto +2
@@ -76,61 +74,61 @@ class EnvironmentalPolicyTest {
         assertEquals(12, result);
     }
 
-    // POLLUTION: effetto -5 punti
+    // POLLUTION: effetto -5
 
     @Test
     void pollutionAboveReductionShouldBeReducedNormally() {
         Policy policy = new EnvironmentalPolicy();
 
-        float result = policy.modifyPollutionDelta(8.0f);
+        int result = policy.modifyPollutionDelta(8);
 
-        assertEquals(3.0f, result, TOLERANCE);
+        assertEquals(3, result);
     }
 
     @Test
     void pollutionEqualToReductionShouldBecomeZero() {
         Policy policy = new EnvironmentalPolicy();
 
-        float result = policy.modifyPollutionDelta(5.0f);
+        int result = policy.modifyPollutionDelta(5);
 
-        assertEquals(0.0f, result, TOLERANCE);
+        assertEquals(0, result);
     }
 
     @Test
-    void pollutionBelowReductionShouldNotBecomeNegative() {
+    void pollutionBelowReductionShouldBecomeNegative() {
         Policy policy = new EnvironmentalPolicy();
 
-        float result = policy.modifyPollutionDelta(3.0f);
+        int result = policy.modifyPollutionDelta(3);
 
-        assertEquals(0.0f, result, TOLERANCE);
+        assertEquals(-2, result);
     }
 
     @Test
-    void zeroPollutionDeltaShouldRemainZero() {
+    void zeroPollutionDeltaShouldBecomeNegative() {
         Policy policy = new EnvironmentalPolicy();
 
-        float result = policy.modifyPollutionDelta(0.0f);
+        int result = policy.modifyPollutionDelta(0);
 
-        assertEquals(0.0f, result, TOLERANCE);
+        assertEquals(-5, result);
     }
 
     @Test
-    void negativePollutionDeltaShouldNotBeMadeMoreNegative() {
+    void negativePollutionDeltaShouldBeMadeMoreNegative() {
         Policy policy = new EnvironmentalPolicy();
 
-        float result = policy.modifyPollutionDelta(-2.0f);
+        int result = policy.modifyPollutionDelta(-2);
 
-        assertEquals(-2.0f, result, TOLERANCE);
+        assertEquals(-7, result);
     }
 
-    // HAPPINESS: effetto +5 punti
+    // HAPPINESS: effetto +5
 
     @Test
     void happinessShouldIncreaseByFivePoints() {
         Policy policy = new EnvironmentalPolicy();
 
-        float result = policy.modifyHappinessDelta(2.0f);
+        int result = policy.modifyHappinessDelta(2);
 
-        assertEquals(7.0f, result, TOLERANCE);
+        assertEquals(7, result);
     }
 }

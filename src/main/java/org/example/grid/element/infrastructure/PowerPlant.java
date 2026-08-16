@@ -4,10 +4,24 @@ import org.example.enums.ElementType;
 
 public class PowerPlant extends Infrastructure {
 
-    //Costruttore base del cityElement "PowerPlant"
-    public PowerPlant() { super(0, 0, 0f, 0f, 0, 0, 0f, 0f); }
+    // PowerPlant:
+    // placement -> cost 80, pollution +5, happiness -2
+    // tick      -> budget -4, pollution +2, happiness -1
+    public PowerPlant() {
+        super(
+                80,     // baseCost
+                0,      // basePopulation
+                5,      // basePollution
+                -2,     // baseHappiness
+                -4,     // budgetDelta
+                0,      // populationDelta
+                2,      // pollutionDelta
+                -1      // happinessDelta
+        );
+    }
 
-    //override del metodo getType() di CityElement che restituisce il tipo di cityElement
     @Override
-    public ElementType getType() { return ElementType.POWER_PLANT; }
+    public ElementType getType() {
+        return ElementType.POWER_PLANT;
+    }
 }

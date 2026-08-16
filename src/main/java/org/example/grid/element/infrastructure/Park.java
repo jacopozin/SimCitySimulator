@@ -4,12 +4,22 @@ import org.example.enums.ElementType;
 
 public class Park extends Infrastructure {
 
-    //Costruttore base del cityElement "Park"
-    public Park(){
-        super(0, 0, 0f, 0f, 0, 0, 0f, 0f);
+    // Park:
+    // placement -> cost 30, pollution -2, happiness +6
+    // tick      -> budget -2, pollution -2, happiness +2
+    public Park() {
+        super(
+                30,     // baseCost
+                0,      // basePopulation
+                -2,     // basePollution
+                6,      // baseHappiness
+                -2,     // budgetDelta
+                0,      // populationDelta
+                -2,     // pollutionDelta
+                2       // happinessDelta
+        );
     }
 
-    //override del metodo getType() di CityElement che restituisce il tipo di cityElement
     @Override
     public ElementType getType() {
         return ElementType.PARK;

@@ -9,8 +9,8 @@ import java.util.Objects;
 
 public class City implements ICity {
 
-    private final CityState cityState;
-    private final Grid grid;
+    private CityState cityState;
+    private Grid grid;
     private Policy activePolicy;
 
     public City(CityState cityState, Grid grid) {
@@ -24,8 +24,7 @@ public class City implements ICity {
                 "Grid cannot be null"
         );
 
-        PolicyFactory policyFactory = new PolicyFactory();
-        this.activePolicy = policyFactory.create(PolicyType.NONE);
+        this.activePolicy = PolicyFactory.create(PolicyType.NONE);
     }
 
     @Override
@@ -45,7 +44,6 @@ public class City implements ICity {
 
     @Override
     public void switchPolicyTo(PolicyType type) {
-        PolicyFactory policyFactory = new PolicyFactory();
-        this.activePolicy = policyFactory.create(type);
+        this.activePolicy = PolicyFactory.create(type);
     }
 }

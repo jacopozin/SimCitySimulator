@@ -2,21 +2,25 @@ package org.example.helpers;
 
 import org.example.enums.PolicyType;
 
-// Classe helper/DTO contenente le metriche rilevanti che possono/devono cambiare all'avanzare dei tick
-// (un'oggetto Snapshot viene consegnato agli observer col metodo "update")
-
+// Classe helper/DTO contenente le metriche rilevanti
+// che possono cambiare all'avanzare dei tick
 public class Snapshot {
 
     private final int budget;
     private final int population;
-    private final float pollution;
-    private final float happiness;
+    private final int pollution;
+    private final int happiness;
     private final int currentTick;
     private final PolicyType activePolicyType;
 
-    public Snapshot(int budget, int population, float pollution,
-                    float happiness, int currentTick, PolicyType activePolicyType) {
-
+    public Snapshot(
+            int budget,
+            int population,
+            int pollution,
+            int happiness,
+            int currentTick,
+            PolicyType activePolicyType
+    ) {
         this.budget = budget;
         this.population = population;
         this.pollution = pollution;
@@ -33,11 +37,11 @@ public class Snapshot {
         return this.population;
     }
 
-    public float getPollution() {
+    public int getPollution() {
         return this.pollution;
     }
 
-    public float getHappiness() {
+    public int getHappiness() {
         return this.happiness;
     }
 

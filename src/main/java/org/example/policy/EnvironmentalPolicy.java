@@ -12,10 +12,10 @@ public final class EnvironmentalPolicy implements Policy {
     private static final int POPULATION_DELTA = 2;
 
     // Riduce l'inquinamento di 5 punti percentuali
-    private static final float POLLUTION_DELTA = -5.0f;
+    private static final int POLLUTION_DELTA = -5;
 
     // Aumenta la felicità di 5 punti percentuali
-    private static final float HAPPINESS_DELTA = 5.0f;
+    private static final int HAPPINESS_DELTA = 5;
 
     @Override
     public PolicyType getType() {
@@ -39,7 +39,7 @@ public final class EnvironmentalPolicy implements Policy {
     }
 
     @Override
-    public float modifyPollutionDelta(float basePollutionDelta) {
+    public int modifyPollutionDelta(int basePollutionDelta) {
         return Policy.applyPolicyDelta(
                 basePollutionDelta,
                 POLLUTION_DELTA
@@ -47,7 +47,7 @@ public final class EnvironmentalPolicy implements Policy {
     }
 
     @Override
-    public float modifyHappinessDelta(float baseHappinessDelta) {
+    public int modifyHappinessDelta(int baseHappinessDelta) {
         return Policy.applyPolicyDelta(
                 baseHappinessDelta,
                 HAPPINESS_DELTA

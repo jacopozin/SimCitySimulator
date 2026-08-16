@@ -4,21 +4,21 @@ public class CityState {
 
     private int budget;
     private int population;
-    private float pollution;
-    private float happiness;
+    private int pollution;
+    private int happiness;
     private int currentTick;
 
     public CityState(
             int budget,
             int population,
-            float pollution,
-            float happiness,
+            int pollution,
+            int happiness,
             int currentTick
     ) {
         this.budget = budget;
         this.population = population;
-        this.pollution = correctPercentage(roundValue(pollution));
-        this.happiness = correctPercentage(roundValue(happiness));
+        this.pollution = pollution;
+        this.happiness = happiness;
         this.currentTick = currentTick;
     }
 
@@ -30,16 +30,12 @@ public class CityState {
         population += delta;
     }
 
-    public void applyPollutionDelta(float delta) {
-        pollution = correctPercentage(
-                roundValue(pollution + delta)
-        );
+    public void applyPollutionDelta(int delta) {
+        pollution += delta;
     }
 
-    public void applyHappinessDelta(float delta) {
-        happiness = correctPercentage(
-                roundValue(happiness + delta)
-        );
+    public void applyHappinessDelta(int delta) {
+        happiness += delta;
     }
 
     public void applyTickDelta(int delta) {
@@ -54,32 +50,16 @@ public class CityState {
         return population;
     }
 
-    public float getPollution() {
+    public int getPollution() {
         return pollution;
     }
 
-    public float getHappiness() {
+    public int getHappiness() {
         return happiness;
     }
 
     public int getCurrentTick() {
         return currentTick;
-    }
-
-    private float roundValue(float value) {
-        return Math.round(value * 100) / 100.0f;
-    }
-
-    private float correctPercentage(float value) {
-        if (value < 0.0f) {
-            return 0.0f;
-        }
-
-        if (value > 100.0f) {
-            return 100.0f;
-        }
-
-        return value;
     }
 
     @Override

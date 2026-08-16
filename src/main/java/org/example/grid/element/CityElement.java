@@ -7,15 +7,24 @@ public abstract class CityElement implements ICityElement {
 
     private final int baseCost;
     private final int basePopulation;
-    private final float basePollution;
-    private final float baseHappiness;
+    private final int basePollution;
+    private final int baseHappiness;
 
     private final int budgetDelta;
     private final int populationDelta;
-    private final float pollutionDelta;
-    private final float happinessDelta;
+    private final int pollutionDelta;
+    private final int happinessDelta;
 
-    protected CityElement(int baseCost, int basePopulation, float basePollution, float baseHappiness, int budgetDelta, int populationDelta, float pollutionDelta, float happinessDelta){
+    protected CityElement(
+            int baseCost,
+            int basePopulation,
+            int basePollution,
+            int baseHappiness,
+            int budgetDelta,
+            int populationDelta,
+            int pollutionDelta,
+            int happinessDelta
+    ) {
         this.baseCost = baseCost;
         this.basePopulation = basePopulation;
         this.basePollution = basePollution;
@@ -33,35 +42,37 @@ public abstract class CityElement implements ICityElement {
     }
 
     @Override
-    public int getBasePopulation(){
+    public int getBasePopulation() {
         return this.basePopulation;
     }
 
     @Override
-    public float getBasePollution(){
+    public int getBasePollution() {
         return this.basePollution;
     }
 
     @Override
-    public float getBaseHappiness(){
+    public int getBaseHappiness() {
         return this.baseHappiness;
     }
 
     @Override
-    public int getBudgetDelta(){
+    public int getBudgetDelta() {
         return this.budgetDelta;
     }
 
     @Override
-    public int getPopulationDelta(){
+    public int getPopulationDelta() {
         return this.populationDelta;
     }
 
     @Override
-    public float getPollutionDelta(){
+    public int getPollutionDelta() {
         return this.pollutionDelta;
     }
 
     @Override
-    public float getHappinessDelta(){ return this.happinessDelta; }
+    public int getHappinessDelta() {
+        return this.happinessDelta;
+    }
 }

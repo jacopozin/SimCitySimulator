@@ -21,12 +21,12 @@ public final class NonePolicy implements Policy {
     }
 
     @Override
-    public float modifyPollutionDelta(float basePollutionDelta) {
+    public int modifyPollutionDelta(int basePollutionDelta) {
         return basePollutionDelta;
     }
 
     @Override
-    public float modifyHappinessDelta(float baseHappinessDelta) {
+    public int modifyHappinessDelta(int baseHappinessDelta) {
         return baseHappinessDelta;
     }
 }

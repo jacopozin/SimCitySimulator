@@ -10,7 +10,7 @@ public final class PolicyFactory {
     public PolicyFactory() {
     }
 
-    public Policy create(PolicyType type) {
+    public static Policy create(PolicyType type) {
 
         Objects.requireNonNull(
                 type,

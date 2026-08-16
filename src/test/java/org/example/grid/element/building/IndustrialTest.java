@@ -25,19 +25,19 @@ class IndustrialTest {
     // Verifica che i "Base Values" siano corretti
     @Test
     void hasExpectedBaseValues() {
-        assertEquals(0, industrial.getBaseCost());
+        assertEquals(60, industrial.getBaseCost());
         assertEquals(0, industrial.getBasePopulation());
-        assertEquals(0f, industrial.getBasePollution());
-        assertEquals(0f, industrial.getBaseHappiness());
+        assertEquals(4, industrial.getBasePollution());
+        assertEquals(-2, industrial.getBaseHappiness());
     }
 
     // Verifica che i "Delta Values" siano corretti
     @Test
     void hasExpectedDeltaValues() {
-        assertEquals(0, industrial.getBudgetDelta());
+        assertEquals(15, industrial.getBudgetDelta());
         assertEquals(0, industrial.getPopulationDelta());
-        assertEquals(0f, industrial.getPollutionDelta());
-        assertEquals(0f, industrial.getHappinessDelta());
+        assertEquals(3, industrial.getPollutionDelta());
+        assertEquals(-1, industrial.getHappinessDelta());
     }
 }
 
