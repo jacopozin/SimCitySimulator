@@ -54,7 +54,10 @@ public class SimulationEngine {
      *
      * La loro gestione verrà completata nella Fase D.
      */
-    private final List<ICityObserver> observers;
+
+    // Abbiamo scelto un Set rispetto ad una List standard in quanto così facendo
+    // evitiamo la possibilità di duplicazione degli observers all'interno
+    private final Set<ICityObserver> observers;
 
     /**
      * Costruisce il SimulationEngine.
@@ -85,7 +88,9 @@ public class SimulationEngine {
                 "elementFactory must not be null"
         );
 
-        this.observers = new ArrayList<>();
+        // NOTA: la struttura dati LinkedHashSat, a differenza del HashSet permette di
+        // mantenere l'ordine di iscrizione degli observers (potrebbe essere utile in futuro)
+        this.observers = new LinkedHashSet<>();
     }
 
     /**
