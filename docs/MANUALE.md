@@ -82,11 +82,19 @@ java -cp "target/classes:$(cat cp.txt)" org.example.SimCitySimulator
 
 ### 3.2. Eseguire i test automatici
 
-Il progetto ha una test suite realizzata con JUnit 5 (city, grid, elements, policies, enums and the simulation engine). Per eseguirla:
+Il progetto ha una test suite realizzata con JUnit 5 (city, grid, elements, policies, enums and the simulation engine),
+contanto circa 200 unit test
+
+E' consigliato eseguirla da IntelliJ, aprendo sul menu' a destra Maven > Lifecycle > test
+
+Per eseguirla da terminale:
+
 
 ```bash
 mvn test
 ```
+> **Nota:** E' necessario avere Maven installato sul sistema per utilizzare questo comando, consultare 2.2 per la
+> versione appropriata
 
 ---
 
@@ -118,7 +126,8 @@ update
 
 ### 4.2. Jackson Databind (`com.fasterxml.jackson.core:jackson-databind`)
 
-Usato esclusivamente nella layer di persistenza (`SavingSystem`) per implementare il sistema di salvataggio e caricamento:
+Usato esclusivamente nella layer di persistenza (`SavingSystem`) per implementare il sistema di salvataggio e 
+caricamento:
 
 - `ObjectMapper`: legge e scrive JSON file (`mapper.readTree(...)` per caricare, `mapper.writeValue(...)` per salvare)
 
@@ -167,7 +176,8 @@ Alcune API della standard library sono usate deliberatamente e supportano l'appl
 
 - `java.util.function.Function`: usata in View/Controller (`InputController`, `JavaFXView`) per passare operazioni del
 model/view come callback funzionali tra layer, mantenendo View separato dalle classi concrete Controller/Model
-- **Java records** (`Snapshot`, `CellData`, `TickContribution`, `GameSaveDTO`, `CellDTO`, `CityStateDTO`): ?
+- **Java records** (`Snapshot`, `CellData`, `TickContribution`, `GameSaveDTO`, `CellDTO`, `CityStateDTO`): classi helper
+DTO (data transfer object) per portare informazione tra layer del sistema
 - **Eccezioni** (`org.example.exceptions.*`) — `InvalidPositionException`, `CellAlreadyOccupiedException`, 
 `InsufficientBudgetException`, `NoPowerPlantNearbyException`, `SaveLoadException`: usate per reinforzare le regole
 descritte nel domain model
