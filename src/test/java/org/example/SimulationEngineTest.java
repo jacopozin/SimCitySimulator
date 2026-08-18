@@ -143,6 +143,33 @@ class SimulationEngineTest {
         verify(observerMock, times(1)).update(any(Snapshot.class));
     }
 
+    @Test
+    void registeringSameObserverTwiceNotifiesElementPlacementOnce()
+            throws InvalidPositionException,
+            CellAlreadyOccupiedException,
+            InsufficientBudgetException {
+
+        engine.registerObserver(observerMock);
+        engine.registerObserver(observerMock);
+
+        engine.placeElement(
+                2,
+                3,
+                ElementType.ROAD
+        );
+
+        verify(
+                observerMock,
+                times(1)
+        ).onElementPlaced(
+                new CellData(
+                        2,
+                        3,
+                        ElementType.ROAD
+                )
+        );
+    }
+
     // Verifica che il metodo "notifyObservers" chiami il metodo "update(snapshot)"
     // di TUTTI gli observers registrati ESATTAMENTE UNA VOLTA
     @Test
@@ -251,21 +278,117 @@ class SimulationEngineTest {
     // il budget sia minore del costo del CityElement da piazzare e che, in quel caso, non cambi
     // lo stato della Grid associata alla City
     @Test
-    void placeElementWithInsufficientBudgetThrowsException() throws InvalidPositionException, CellAlreadyOccupiedException {
-        ICityElement expensiveElement = mock(ICityElement.class);
-        when(expensiveElement.getBaseCost()).thenReturn(2000); // > budget di 1000
+    void placeElementWithInsufficientBudgetThrowsException()
+            throws InvalidPositionException,
+            CellAlreadyOccupiedException {
 
-        ElementFactory factoryMock = mock(ElementFactory.class);
-        when(factoryMock.create(any())).thenReturn(expensiveElement);
+        ICityElement expensiveElement =
+                mock(ICityElement.class);
+
+        when(expensiveElement.getBaseCost())
+                .thenReturn(2000);
+
+        ElementFactory factoryMock =
+                mock(ElementFactory.class);
+
+        when(factoryMock.create(any()))
+                .thenReturn(expensiveElement);
 
         SimulationEngine engineWithMockFactory =
-                new SimulationEngine(city, saveLoadManagerMock, factoryMock);
+                new SimulationEngine(
+                        city,
+                        saveLoadManagerMock,
+                        factoryMock
+                );
 
-        assertThrows(InsufficientBudgetException.class,
-                () -> engineWithMockFactory.placeElement(0, 0, ElementType.RESIDENTIAL));
+        engineWithMockFactory.registerObserver(observerMock);
 
-        // Verifica che, in caso di budget insufficiente, la cella NON venga occupata
-        assertTrue(city.getGrid().getCellAt(0, 0).isEmpty());
+        Snapshot before =
+                engineWithMockFactory.getSnapshot();
+
+        assertThrows(
+                InsufficientBudgetException.class,
+                () -> engineWithMockFactory.placeElement(
+                        0,
+                        0,
+                        ElementType.RESIDENTIAL
+                )
+        );
+
+        assertTrue(
+                city.getGrid()
+                        .getCellAt(0, 0)
+                        .isEmpty()
+        );
+
+        assertEquals(
+                before,
+                engineWithMockFactory.getSnapshot()
+        );
+
+        verifyNoInteractions(observerMock);
+    }
+
+    @Test
+    void placeElementAppliesBaseEffectsToCityState()
+            throws InvalidPositionException,
+            CellAlreadyOccupiedException,
+            InsufficientBudgetException {
+
+        engine.placeElement(
+                0,
+                0,
+                ElementType.RESIDENTIAL
+        );
+
+        CityState state = city.getCityState();
+
+        assertEquals(960, state.getBudget());
+        assertEquals(10, state.getPopulation());
+        assertEquals(1, state.getPollution());
+        assertEquals(2, state.getHappiness());
+    }
+
+    @Test
+    void placeElementWithBudgetExactlyEqualToCostSucceeds()
+            throws InvalidPositionException,
+            CellAlreadyOccupiedException,
+            InsufficientBudgetException {
+
+        ICity localCity = new City(
+                new CityState(
+                        40,
+                        0,
+                        0,
+                        0,
+                        0
+                ),
+                new Grid(5, 6)
+        );
+
+        SimulationEngine localEngine =
+                new SimulationEngine(
+                        localCity,
+                        saveLoadManagerMock,
+                        new ElementFactory()
+                );
+
+        localEngine.placeElement(
+                0,
+                0,
+                ElementType.RESIDENTIAL
+        );
+
+        assertEquals(
+                0,
+                localCity.getCityState().getBudget()
+        );
+
+        assertFalse(
+                localCity.getGrid()
+                        .getCellAt(0, 0)
+                        .isEmpty()
+        );
     }
 
     // =====================
@@ -375,6 +498,34 @@ class SimulationEngineTest {
 
         // Nessuna PowerPlant vicina: il delta di popolazione viene annullato
         assertEquals(populationBefore, city.getCityState().getPopulation());
+    }
+
+    @Test
+    void advanceTickDoesNotAllowResidentialGrowthWithDistantPowerPlant()
+            throws InvalidPositionException,
+            CellAlreadyOccupiedException {
+
+        city.getGrid().placeElement(
+                0,
+                0,
+                new Residential()
+        );
+
+        city.getGrid().placeElement(
+                4,
+                5,
+                new PowerPlant()
+        );
+
+        int populationBefore =
+                city.getCityState().getPopulation();
+
+        engine.advanceTick();
+
+        assertEquals(
+                populationBefore,
+                city.getCityState().getPopulation()
+        );
     }
 
     // Verifica che un ipotetico edificio (ad esempio residenziale) con populationDelta NEGATIVO
@@ -800,4 +951,6 @@ class SimulationEngineTest {
 
         verifyNoInteractions(observerMock);
     }
+
+
 }

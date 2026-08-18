@@ -9,8 +9,8 @@ import java.util.Objects;
 
 public class City implements ICity {
 
-    private CityState cityState;
-    private Grid grid;
+    private final CityState cityState;
+    private final Grid grid;
     private Policy activePolicy;
 
     public City(CityState cityState, Grid grid) {

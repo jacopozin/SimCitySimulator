@@ -52,7 +52,8 @@ public class SimulationEngine {
     /*
      * Observer interessati ai cambiamenti dello stato della città.
      *
-     * La loro gestione verrà completata nella Fase D.
+     * Viene utilizzato un Set per impedire la registrazione
+     * multipla della stessa istanza.
      */
 
     // Abbiamo scelto un Set rispetto ad una List standard in quanto così facendo
@@ -215,11 +216,10 @@ public class SimulationEngine {
         int tickHappinessDelta = 0;
 
         /*
-         * Analizziamo tutte le celle occupate della Grid.
+         * Observer interessati ai cambiamenti dello stato della città.
          *
-         * Per ora utilizziamo solamente l'elemento contenuto.
-         * Al punto 16 useremo anche x e y della Cell
-         * per implementare la regola della PowerPlant.
+         * Viene utilizzato un Set per impedire la registrazione
+         * multipla della stessa istanza.
          */
         for (Cell cell : city.getGrid().getOccupiedCells()) {
 
@@ -355,7 +355,6 @@ public class SimulationEngine {
 
     // Ritorna lo Snapshot attuale, ossia la collezione (record) di tutti i parametri della città
     // Verrà poi usato dal metodo notify() per implementare il sistema di notifiche "pull".
-    // NOTA: DA CAPIRE SE TENERLO PUBLIC O PRIVATE
     public Snapshot getSnapshot() {
 
         return new Snapshot(city.getCityState().getBudget(),  //budget
