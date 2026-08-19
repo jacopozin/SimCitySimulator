@@ -25,7 +25,7 @@ class CityTest {
                 0
         );
 
-        grid = new Grid(10, 10);
+        grid = new Grid();
 
         city = new City(cityState, grid);
     }

@@ -8,13 +8,10 @@ import org.example.grid.element.infrastructure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,15 +20,14 @@ class GridTest {
     // Griglia 5x6: abbastanza piccola da ragionare a mente sui casi limite
     // (angolo, bordo, centro), ma abbastanza grande da avere una cella
     //  con 8 vicini validi e almeno una cella di bordo non-angolo.
-    private static final int WIDTH = 5;
-    private static final int HEIGHT = 6;
+    private static final int SIZE = Grid.SIZE;
     //NOTA: se si decide di cambiare le coordinate allora vanno cambiati anche alcuni casi limite dei test
 
     private Grid grid;
 
     @BeforeEach
     void setUp() {
-        grid = new Grid(WIDTH, HEIGHT);
+        grid = new Grid();
     }
 
     // NOTA: i primi 3 metodi che testeremo saranno i metodi
@@ -47,13 +43,13 @@ class GridTest {
     @CsvSource({
             "4, 3, true",    // coordinata INTERNA
             "0, 0, true",     // ANGOLO, confine valido (limite inferiore)
-            "4, 5, true",     // ANGOLO, confine valido (limite superiore, WIDTH-1/HEIGHT-1)
+            "19, 19, true",     // ANGOLO, confine valido (limite superiore, WIDTH-1/HEIGHT-1)
             "-1, 2, false",   // x NEGATIVO
             "2, -1, false",   // y NEGATIVO
             "-1, -2, false",  // ENTRAMBI NEGATIVI
-            "5, 2, false",    // x == WIDTH (FUORI per un'unità)
-            "2, 6, false",    // y == HEIGHT (FUORI per un'unità)
-            "5, 6, false"     // ENTRAMBI FUORI
+            "20, 2, false",    // x == WIDTH (FUORI per un'unità)
+            "2, 20, false",    // y == HEIGHT (FUORI per un'unità)
+            "20, 20, false"     // ENTRAMBI FUORI
     })
     void isValidPositionReturnsExpectedResult(int x, int y, boolean expected) {
         assertEquals(expected, grid.isValidPosition(x, y));
@@ -85,11 +81,15 @@ class GridTest {
     @CsvSource({
             "-1, 2",
             "2, -1",
-            "5, 2",
-            "2, 6"
+            "-1, -1",
+            "20, 2",
+            "2, 20"
     })
     void getCellAtInvalidPositionThrowsException(int x, int y) {
-        assertThrows(InvalidPositionException.class, () -> grid.getCellAt(x, y));
+        assertThrows(
+                InvalidPositionException.class,
+                () -> grid.getCellAt(x, y)
+        );
     }
 
     // =================================
@@ -100,7 +100,7 @@ class GridTest {
     // contenere TUTTA la griglia (width * height)
     @Test
     void getAllCellsReturnsCorrectNumberOfCells() {
-        assertEquals(WIDTH * HEIGHT, grid.getAllCells().size());
+        assertEquals(SIZE * SIZE, grid.getAllCells().size());
     }
 
     /*
@@ -120,23 +120,26 @@ class GridTest {
     }
     */
 
-    // Metodo HELPER che passa al test method tutte le coordinate interne alla griglia
-    private static Stream<Arguments> allCoordinates() {
-        Stream.Builder<Arguments> builder = Stream.builder();
-        for (int x = 0; x < WIDTH; x++)
-            for (int y = 0; y < HEIGHT; y++)
-                builder.add(Arguments.of(x, y));
-        return builder.build();
-    }
-
     // Verifica che tutte le celle vengano inserite nella lista UNA SOLA VOLTA,
     // quindi verifica che non ci siano duplicati
     // COMMENTARE CON GRIGLIE MEDIO-GRANDI
-    @ParameterizedTest(name = "getAllCells() contains cell ({0}, {1}) exactly once")
-    @MethodSource("allCoordinates")
-    void getAllCellsContainsEveryCellExactlyOnce(int x, int y) throws InvalidPositionException {
-        Cell expected = grid.getCellAt(x, y);
-        assertEquals(1, Collections.frequency(grid.getAllCells(), expected));
+    @Test
+    void getAllCellsContainsEveryCellExactlyOnce()
+            throws InvalidPositionException {
+
+        List<Cell> allCells = grid.getAllCells();
+
+        for (int x = 0; x < Grid.SIZE; x++) {
+            for (int y = 0; y < Grid.SIZE; y++) {
+
+                Cell expected = grid.getCellAt(x, y);
+
+                assertEquals(
+                        1,
+                        Collections.frequency(allCells, expected)
+                );
+            }
+        }
     }
 
     // NOTA: PER GRIGLIE PARTICOLARMENTE GRANDI (e.g 20x20) questo metodo produce 400 esiti nel log,
@@ -153,8 +156,8 @@ class GridTest {
     // Verifica che le dimensioni restituite dai metodi getter siano corrette
     @Test
     void constructorSetsWidthAndHeight() {
-        assertEquals(5, grid.getWidth());
-        assertEquals(6, grid.getHeight());
+        assertEquals(grid.SIZE, grid.getWidth());
+        assertEquals(grid.SIZE, grid.getHeight());
     }
 
     // Verifica che il costruttore crei una griglia con tutte celle VUOTE
@@ -165,20 +168,7 @@ class GridTest {
         }
     }
 
-    // Verifica che il costruttore lanci l'eccezione IllegalArgumentException (unchecked) qualora
-    // le dimensioni inserite siano negative o nulle
-    @ParameterizedTest(name = "constructor with dimensions ({0}, {1}) throws IllegalArgumentException")
-    @CsvSource({
-            "0, 6",
-            "5, 0",
-            "-1, 6",
-            "5, -1",
-            "0, 0",
-            "-2, -2"
-    })
-    void constructorWithNonPositiveDimensionsThrowsException(int width, int height) {
-        assertThrows(IllegalArgumentException.class, () -> new Grid(width, height));
-    }
+
 
     // =================================
     // METODO placeElement
@@ -410,8 +400,8 @@ class GridTest {
     void resetPreservesDimensions() {
         grid.reset();
 
-        assertEquals(WIDTH, grid.getWidth());
-        assertEquals(HEIGHT, grid.getHeight());
+        assertEquals(Grid.SIZE, grid.getWidth());
+        assertEquals(Grid.SIZE, grid.getHeight());
     }
 
 }

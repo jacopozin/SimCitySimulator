@@ -87,31 +87,25 @@ public class GameState {
 
 
     // TO USE WHEN PLAYER ENTERS IN GAME
-    public boolean StartTheGame(String str)
-    {
-        int widthAndHeight = inputStringToInt(str);
-        if(widthAndHeight < 5)
-        {
-            widthAndHeight = 5;
-        }
-        else if(widthAndHeight > 20)
-        {
-            widthAndHeight = 20;
-        }
+    public boolean StartTheGame(String ignored) {
 
-        if(city == null)
-        {
+        if (city == null) {
+
             CityState cityState = new CityState(
-                    250,    // budget iniziale
-                    40,     // popolazione iniziale
-                    15,     // inquinamento iniziale
-                    70,     // felicità iniziale
-                    0       // tick iniziale
+                    250,
+                    40,
+                    15,
+                    70,
+                    0
             );
 
-            Grid grid = new Grid(widthAndHeight, widthAndHeight);
+            Grid grid = new Grid();
 
-            city = new City(cityState, grid);
+            city = new City(
+                    cityState,
+                    grid
+            );
+
             modelState = ModelState.PLAYING;
 
             return true;
@@ -151,30 +145,4 @@ public class GameState {
 
     }
 
-
-
-    // PRIVATE METHOD, USED BY: StartTheGame
-    private int inputStringToInt(String str)
-    {
-        String wanted = "0123456789";
-        String temp = "";
-        for(int i = 0; i < str.length(); i ++)
-        {
-            for(int j = 0; j < wanted.length(); j ++)
-            {
-                if(str.charAt(i) == wanted.charAt(j))
-                {
-                    temp += str.charAt(i);
-                    break;
-                }
-            }
-        }
-
-        if(temp.isEmpty())
-        {
-            return -1;
-        }
-
-        return Integer.parseInt(temp);
-    }
 }

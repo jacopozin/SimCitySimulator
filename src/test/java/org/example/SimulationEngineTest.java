@@ -50,7 +50,7 @@ class SimulationEngineTest {
     @BeforeEach
     void setUp() {
         CityState cityState = new CityState(1000, 0, 0, 0, 0);
-        Grid grid = new Grid(5, 6);
+        Grid grid = new Grid();
         city = new City(cityState, grid);
 
         engine = new SimulationEngine(city, saveLoadManagerMock, new ElementFactory());
@@ -89,7 +89,7 @@ class SimulationEngineTest {
     @Test
     void getSnapshotReturnsCurrentCityStateValues() {
         CityState localCityState = new CityState(100, 200, 300, 400, 5);
-        Grid localGrid = new Grid(5, 6);
+        Grid localGrid = new Grid();
         ICity localCity = new City(localCityState, localGrid);
         localCity.switchPolicyTo(PolicyType.INDUSTRIAL);
 
@@ -363,7 +363,7 @@ class SimulationEngineTest {
                         0,
                         0
                 ),
-                new Grid(5, 6)
+                new Grid()
         );
 
         SimulationEngine localEngine =
@@ -533,7 +533,7 @@ class SimulationEngineTest {
     @Test
     void advanceTickAllowsPopulationDeclineForResidentialWithoutNearbyPowerPlant() throws InvalidPositionException, CellAlreadyOccupiedException {
         CityState localCityState = new CityState(1000, 50, 0, 0, 0);
-        Grid localGrid = new Grid(5, 6);
+        Grid localGrid = new Grid();
 
         ICityElement mockResidential = mock(ICityElement.class);
         when(mockResidential.getType()).thenReturn(ElementType.RESIDENTIAL);
@@ -584,7 +584,7 @@ class SimulationEngineTest {
     @Test
     void advanceTickAppliesActivePolicyToAccumulatedDeltas() throws InvalidPositionException, CellAlreadyOccupiedException {
         CityState localCityState = new CityState(500, 50, 20, 60, 0);
-        Grid localGrid = new Grid(5, 6);
+        Grid localGrid = new Grid();
 
         // L'elemento contribuisce con valori piccoli e distinti per ogni metrica
         ICityElement mockElement = mock(ICityElement.class);
@@ -625,7 +625,7 @@ class SimulationEngineTest {
     @Test
     void advanceTickAppliesPolicyEvenWithNoOccupiedCells() {
         CityState localCityState = new CityState(500, 50, 20, 60, 0);
-        Grid localGrid = new Grid(5, 6);
+        Grid localGrid = new Grid();
 
         // Griglia vuota: la Policy deve comunque ricevere 0 come input
         // (nessun contributo accumulato dagli elementi) e il suo effetto
@@ -746,7 +746,7 @@ class SimulationEngineTest {
     @Test
     void loadReplacesCurrentCityWithAllValues() throws SaveLoadException {
         CityState loadedState = new CityState(999, 111, 222, 333, 7);
-        Grid loadedGrid = new Grid(5, 6);
+        Grid loadedGrid = new Grid();
         ICity loadedCity = new City(loadedState, loadedGrid);
 
         when(saveLoadManagerMock.loadFromFile("some/path.json")).thenReturn(loadedCity);
@@ -768,7 +768,7 @@ class SimulationEngineTest {
         city.getGrid().placeElement(0, 0, new Road());
 
         CityState loadedState = new CityState(500, 0, 0, 0, 0);
-        Grid loadedGrid = new Grid(5, 6);
+        Grid loadedGrid = new Grid();
         loadedGrid.placeElement(3, 4, new Residential());
         ICity loadedCity = new City(loadedState, loadedGrid);
 
@@ -787,7 +787,7 @@ class SimulationEngineTest {
     @Test
     void loadReplacesActivePolicy() throws SaveLoadException {
         CityState loadedState = new CityState(500, 0, 0, 0, 0);
-        Grid loadedGrid = new Grid(5, 6);
+        Grid loadedGrid = new Grid();
         ICity loadedCity = new City(loadedState, loadedGrid);
         loadedCity.switchPolicyTo(PolicyType.ENVIRONMENTAL);
 
@@ -802,7 +802,7 @@ class SimulationEngineTest {
     @Test
     void loadNotifiesObserversWithNewState() throws SaveLoadException {
         CityState loadedState = new CityState(999, 111, 222, 333, 7);
-        Grid loadedGrid = new Grid(5, 6);
+        Grid loadedGrid = new Grid();
         ICity loadedCity = new City(loadedState, loadedGrid);
 
         when(saveLoadManagerMock.loadFromFile(anyString())).thenReturn(loadedCity);
@@ -832,7 +832,7 @@ class SimulationEngineTest {
     @Test
     void loadDoesNotReplaceCityValuesWhenExceptionIsThrown() throws SaveLoadException {
         CityState newCityState = new CityState(1, 2, 3, 4, 5);
-        Grid newGrid = new Grid(5, 6);
+        Grid newGrid = new Grid();
         engine = new SimulationEngine(new City(newCityState, newGrid), saveLoadManagerMock, new ElementFactory());
 
         when(saveLoadManagerMock.loadFromFile(anyString()))

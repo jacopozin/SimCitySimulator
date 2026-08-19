@@ -39,9 +39,6 @@ public class SavingSystem implements ISavingSystem {
 
         JsonNode root = mapper.readTree(new File(path));
 
-        int width = root.get("width").asInt();
-        int height = root.get("height").asInt();
-
         int budget = root.get("budget").asInt();
         int population = root.get("population").asInt();
         int happiness = root.get("happiness").asInt();
@@ -56,7 +53,7 @@ public class SavingSystem implements ISavingSystem {
                 currentTick
         );
 
-        Grid grid = new Grid(width, height);
+        Grid grid = new Grid();
 
         return new City(cityState, grid);
     }

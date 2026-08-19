@@ -29,7 +29,7 @@ import java.util.*;
  * Il Controller/UI deve comunicare con il Model attraverso questa classe,
  * senza manipolare direttamente City, Grid o CityState.
  */
-public class SimulationEngine {
+public class SimulationEngine implements ISimulationEngine {
 
     /*
      * Città attualmente gestita dal motore.
@@ -117,6 +117,7 @@ public class SimulationEngine {
      * @throws NullPointerException
      *         se type è null
      */
+    @Override
     public void placeElement(
             int x,
             int y,
@@ -205,6 +206,7 @@ public class SimulationEngine {
      * 4. gli effetti vengono applicati al CityState;
      * 5. currentTick viene incrementato di uno.
      */
+    @Override
     public void advanceTick() {
 
         /*
