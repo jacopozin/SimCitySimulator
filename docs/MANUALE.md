@@ -83,7 +83,7 @@ java -cp "target/classes:$(cat cp.txt)" org.example.SimCitySimulator
 ### 3.2. Eseguire i test automatici
 
 Il progetto ha una test suite realizzata con JUnit 5 (city, grid, elements, policies, enums and the simulation engine),
-contanto circa 200 unit test
+che conta circa 200 unit test
 
 E' consigliato eseguirla da IntelliJ, aprendo sul menu' a destra Maven > Lifecycle > test
 
