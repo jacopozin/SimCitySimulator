@@ -414,7 +414,13 @@ public class SimulationEngine implements ISimulationEngine {
     public void load(String path) throws SaveLoadException {
         this.city = saveLoadManager.loadFromFile(path);
 
-        // Notifichiamo gli observers del nuovo stato della simulazione
+        // Dopo il load (qualora non abbia lanciato eccezioni) notifichiamo agli observers che
+        // "il load è avvenuto con successo"
+        for(ICityObserver observer : observers) {
+            observer.onGameLoaded();
+        }
+
+        // Successivamente, notifichiamo gli observers anche del nuovo stato della simulazione (metriche)
         notifyObservers();
     }
 }

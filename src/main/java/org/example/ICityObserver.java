@@ -12,4 +12,9 @@ public interface ICityObserver {
     default void onElementPlaced(CellData cell) {
         // l'implementazione di default prevede "no-operations"
     }
+
+    // Metodo che ALCUNI observers implementano. Notifica che è avvenuto (con successo) un "load"
+    default void onGameLoaded() {
+        // l'implementazione di default prevede "no-operations"
+    }
 }
