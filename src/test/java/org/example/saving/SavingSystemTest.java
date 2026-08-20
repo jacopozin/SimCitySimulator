@@ -8,11 +8,17 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class SavingSystemTest {
+class SavingSystemTest {
 
     @TempDir
     Path tempDir;
@@ -27,12 +33,13 @@ public class SavingSystemTest {
                 70,
                 3
         );
-        Grid grid = new Grid(8, 6);
+        Grid grid = new Grid();
         return new City(cityState, grid);
     }
 
     // Save
 
+    // Verifica che save() crea un file sul disco non vuoto
     @Test
     void saveShouldCreateFileAtGivenPath() throws IOException {
         City city = buildSampleCity();
@@ -45,6 +52,7 @@ public class SavingSystemTest {
         assertTrue(file.length() > 0);
     }
 
+    // Verifica che il JSON salvato contiene tutti i field
     @Test
     void saveShouldWriteAllCityStateFieldsToJson() throws IOException {
         City city = buildSampleCity();
@@ -52,7 +60,7 @@ public class SavingSystemTest {
 
         savingSystem.save(city, path);
 
-        String content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(path)));
+        String content = new String(Files.readAllBytes(Paths.get(path)));
 
         assertTrue(content.contains("\"width\""));
         assertTrue(content.contains("\"height\""));
@@ -63,6 +71,7 @@ public class SavingSystemTest {
         assertTrue(content.contains("\"currentTick\""));
     }
 
+    // Verifica che save() lancia un'eccezione quando il directory dove salvare non esiste
     @Test
     void saveShouldThrowIOExceptionWhenPathIsInvalid() {
         City city = buildSampleCity();
@@ -75,18 +84,20 @@ public class SavingSystemTest {
 
     // Load
 
+    // Verifica che load() ricostruisce Grid correttamente
     @Test
-    void loadShouldReturnCityWithCorrectGridDimensions() throws IOException {
+    void loadShouldReturnCityWithStandardGridDimensions() throws IOException {
         City original = buildSampleCity();
         String path = tempDir.resolve("save.json").toString();
         savingSystem.save(original, path);
 
         City loaded = savingSystem.load(path);
 
-        assertEquals(original.getGrid().getWidth(), loaded.getGrid().getWidth());
-        assertEquals(original.getGrid().getHeight(), loaded.getGrid().getHeight());
+        assertEquals(Grid.SIZE, loaded.getGrid().getWidth());
+        assertEquals(Grid.SIZE, loaded.getGrid().getHeight());
     }
 
+    // Verifica che i valori di CityState caricati combaciano con cio' che e' stato salvato
     @Test
     void loadShouldReturnCityWithCorrectCityStateValues() throws IOException {
         City original = buildSampleCity();
@@ -104,6 +115,7 @@ public class SavingSystemTest {
         assertEquals(originalState.getCurrentTick(), loadedState.getCurrentTick());
     }
 
+    // Verifica che load() costruisce nuovi City/CityState/Grid, non gli originali
     @Test
     void loadShouldReturnNewCityInstanceDistinctFromOriginal() throws IOException {
         City original = buildSampleCity();
@@ -118,6 +130,7 @@ public class SavingSystemTest {
         assertNotSame(original.getGrid(), loaded.getGrid());
     }
 
+    // Verifica che load() lancia un'eccezione quando il file di salvataggio non esiste
     @Test
     void loadShouldThrowIOExceptionWhenFileDoesNotExist() {
         String missingPath = tempDir.resolve("does-not-exist.json").toString();
@@ -125,38 +138,41 @@ public class SavingSystemTest {
         assertThrows(IOException.class, () -> savingSystem.load(missingPath));
     }
 
+    // Verifica che load() lancia un'eccezione quando il file non e' un file JSON valido
     @Test
     void loadShouldThrowExceptionWhenFileContainsInvalidJson() throws IOException {
         Path malformed = tempDir.resolve("malformed.json");
-        java.nio.file.Files.write(malformed, "{ this is not valid json".getBytes());
+        Files.write(malformed, "{ this is not valid json".getBytes());
 
         assertThrows(IOException.class, () -> savingSystem.load(malformed.toString()));
     }
 
+    // Verifica che load() lancia un'eccezione quando un field e' mancante
     @Test
     void loadShouldThrowExceptionWhenRequiredFieldIsMissing() throws IOException {
         Path incomplete = tempDir.resolve("incomplete.json");
-        // "width" e' omesso
-        String json = "{\"height\":5,\"budget\":10,\"population\":0,\"happiness\":0,\"pollution\":0,\"currentTick\":0}";
-        java.nio.file.Files.write(incomplete, json.getBytes());
+        // "budget" e' omesso
+        String json = "{\"population\":0,\"happiness\":0,\"pollution\":0,\"currentTick\":0}";
+        Files.write(incomplete, json.getBytes());
 
         assertThrows(NullPointerException.class, () -> savingSystem.load(incomplete.toString()));
     }
 
     // Save + load
 
+    // Ciclo completo di save e load, tutti i parametri dovrebbero tornare come sono entrati
     @Test
     void saveThenLoadShouldRoundTripCityStateExactly() throws IOException {
         CityState cityState = new CityState(999, 123, 42, 88, 17);
-        Grid grid = new Grid(20, 20);
+        Grid grid = new Grid();
         City original = new City(cityState, grid);
 
         String path = tempDir.resolve("roundtrip.json").toString();
         savingSystem.save(original, path);
         City loaded = savingSystem.load(path);
 
-        assertEquals(20, loaded.getGrid().getWidth());
-        assertEquals(20, loaded.getGrid().getHeight());
+        assertEquals(Grid.SIZE, loaded.getGrid().getWidth());
+        assertEquals(Grid.SIZE, loaded.getGrid().getHeight());
         assertEquals(999, loaded.getCityState().getBudget());
         assertEquals(123, loaded.getCityState().getPopulation());
         assertEquals(42, loaded.getCityState().getPollution());
@@ -164,10 +180,11 @@ public class SavingSystemTest {
         assertEquals(17, loaded.getCityState().getCurrentTick());
     }
 
+    // Ciclo completo di save e load, ma tutti i parametri sono zero
     @Test
     void saveThenLoadShouldRoundTripWithZeroValues() throws IOException {
         CityState cityState = new CityState(0, 0, 0, 0, 0);
-        Grid grid = new Grid(5, 5);
+        Grid grid = new Grid();
         City original = new City(cityState, grid);
 
         String path = tempDir.resolve("zeros.json").toString();
@@ -179,19 +196,5 @@ public class SavingSystemTest {
         assertEquals(0, loaded.getCityState().getPollution());
         assertEquals(0, loaded.getCityState().getHappiness());
         assertEquals(0, loaded.getCityState().getCurrentTick());
-    }
-
-    @Test
-    void saveThenLoadShouldRoundTripWithNonSquareGrid() throws IOException {
-        CityState cityState = new CityState(50, 10, 5, 60, 2);
-        Grid grid = new Grid(3, 12);
-        City original = new City(cityState, grid);
-
-        String path = tempDir.resolve("nonsquare.json").toString();
-        savingSystem.save(original, path);
-        City loaded = savingSystem.load(path);
-
-        assertEquals(3, loaded.getGrid().getWidth());
-        assertEquals(12, loaded.getGrid().getHeight());
     }
 }
