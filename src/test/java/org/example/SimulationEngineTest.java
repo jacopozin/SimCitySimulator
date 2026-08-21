@@ -21,6 +21,7 @@ import org.example.saving.ISaveLoadManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.ArgumentCaptor;
@@ -940,11 +941,12 @@ class SimulationEngineTest {
     }
     */
 
-    // Verifica che gli observers non vengano notificati qualora il load lanci un'eccezione
+    // Verifica che gli observers non vengano notificati (con nessun tipo di notifica)
+    // qualora il load lanci un'eccezione
     @Test
     void loadDoesNotNotifyObserversWhenExceptionIsThrown() throws SaveLoadException {
         when(saveLoadManagerMock.loadFromFile(anyString()))
-                .thenThrow(new SaveLoadException("corrupted file", new RuntimeException()));
+                .thenThrow(new SaveLoadException("corrupted file", new Exception()));
         engine.registerObserver(observerMock);
 
         assertThrows(SaveLoadException.class, () -> engine.load("some/path.json"));
@@ -952,5 +954,48 @@ class SimulationEngineTest {
         verifyNoInteractions(observerMock);
     }
 
+    // Verifica che il metodo notifichi agli observers prima il successo del load, poi le nuove metriche
+    @Test
+    void loadCallsOnGameLoadedBeforeNotifyObservers() throws SaveLoadException {
+        engine.registerObserver(observerMock);
+        when(saveLoadManagerMock.loadFromFile(anyString())).thenReturn(city);
+
+        engine.load("some/path.json");
+
+        InOrder inOrder = inOrder(observerMock);
+        inOrder.verify(observerMock).onGameLoaded();
+        inOrder.verify(observerMock).update(any(Snapshot.class));
+    }
+
+    // Verifica che la notifica "onGameLoaded" venga applicata una volta anche agli observers registrati più volte
+    @Test
+    void registeringObserverTwiceNotifiesOnGameLoadedOnce() throws SaveLoadException {
+        engine.registerObserver(observerMock);
+        engine.registerObserver(observerMock);
+
+        when(saveLoadManagerMock.loadFromFile(anyString())).thenReturn(city);
+
+        engine.load("some/path.json");
+        verify(observerMock, times(1)).onGameLoaded();
+    }
+
+    // Verifica che il metodo notifichi a TUTTI gli observers registrati che il load
+    // è avvenuto con successo (onGameLoaded())
+    @Test
+    void loadNotifiesOnGameLoadedToAllRegisteredObservers() throws SaveLoadException {
+        ICityObserver observerMock2 = mock(ICityObserver.class);
+        ICityObserver observerMock3 = mock(ICityObserver.class);
+
+        engine.registerObserver(observerMock);
+        engine.registerObserver(observerMock2);
+        engine.registerObserver(observerMock3);
+
+        when(saveLoadManagerMock.loadFromFile(anyString())).thenReturn(city);
+        engine.load("some/path.json");
+
+        verify(observerMock).onGameLoaded();
+        verify(observerMock2).onGameLoaded();
+        verify(observerMock3).onGameLoaded();
+    }
 
 }
