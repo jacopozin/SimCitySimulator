@@ -1,73 +1,66 @@
 
 package org.example;
 
-import javafx.animation.AnimationTimer;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-import javafx.application.Platform;
+import org.example.city.City;
+import org.example.city.CityState;
+import org.example.controller.Controller;
+import org.example.controller.IController;
+import org.example.grid.Grid;
+import org.example.grid.element.ElementFactory;
+import org.example.saving.SaveLoadManager;
+import org.example.view.*;
 
 public class Bootstrap extends Application
 {
-    GameState gameState;
-    JavaFXView javaFxView;
-    InputController inputController;
-    AnimationTimer gameLoop;
-
     @Override
     public void start(Stage stage)
     {
-        // model
-        gameState = new GameState();
-        // view
-        javaFxView = new JavaFXView(stage);
-        //controller
-        inputController = new InputController();
+        // MODEL
+        CityState cityState = new CityState(1000, 20, 0, 0, 0);
+        Grid grid = new Grid();
+        City city = new City(cityState, grid);
 
+        ElementFactory elementFactory = new ElementFactory();
+        ObjectMapper mapper = new ObjectMapper();
+        SaveLoadManager saveLoadManager = new SaveLoadManager(elementFactory, mapper);
 
+        SimulationEngine engine = new SimulationEngine(city, saveLoadManager, elementFactory);
 
-        // Start of the game and initialization of standard correlations
-        // TO NEW GAME
-        javaFxView.getNewGameButton().setOnAction(e -> inputController.onNewGameClicked(gameState::newGame, javaFxView::setViewState));
-        // TO LOAD
-        javaFxView.getLoadGameButton().setOnAction(e -> inputController.onLoadGameClicked(() -> {}, javaFxView::setViewState));
-        javaFxView.getLoadButton().setOnAction(e -> inputController.onLoadClicked(gameState::loadGame, javaFxView::getLoadPath, gameState::getCitySize, javaFxView::createGameContest, javaFxView::setViewState, gameState::getAllCells));
-        // TO SAVE
-        javaFxView.getSaveMenuButton().setOnAction(e -> inputController.onSaveMenuClicked(gameState::saveGame, javaFxView::setViewState, javaFxView::getPathString, javaFxView::getNameString));
-        javaFxView.getDontSaveButton().setOnAction(e -> inputController.onDontSaveClicked(gameState::destroyCurrentGame, javaFxView::setViewState));
-        // TO QUIT
-        javaFxView.getQuitGameButton().setOnAction(e -> inputController.onQuitClicked(this::closeApplication, javaFxView::onQuitEvent));
-        // TO ACTUALLY START
-        javaFxView.getStartGameButton().setOnAction(e -> inputController.onStartGameClicked(gameState::StartTheGame, javaFxView::onStartGameButton, gameState::getCitySize, javaFxView::createGameContest, javaFxView::setViewState, gameState::getAllCells));
-        // BACK BUTTON THINGS
-        javaFxView.getLoadBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> { return true; }, javaFxView::onBackButton));
-        javaFxView.getPlayingMenuBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> { return true; }, javaFxView::onBackButton));
-        javaFxView.getPlayingBackButton().setOnAction(e -> inputController.onBackGameClicked(() -> {return true; }, javaFxView::onBackButton));
-        javaFxView.getSaveBackButton().setOnAction(e ->  inputController.onBackGameClicked(() -> {return true; }, javaFxView::onBackButton));
+        // CONTROLLER
+        IController controller = new Controller(engine);
 
-        // for when it will have to close
-        javaFxView.onCloseRequest().setOnCloseRequest(e -> {
-            closeApplication();
-        });
+        // VIEW
+        SceneNavigator navigator = new SceneNavigator(stage);
 
-        // main loop
-        gameLoop = new AnimationTimer()
-        {
-            @Override
-            public void handle(long now)
-            {
-                //inputController.update(gameState::getModelState, javaFxView::setViewState);
-                javaFxView.update();
-                gameState.update();
-            }
-        };
+        BudgetGraphPanel budgetGraph = new BudgetGraphPanel();
+        PopulationGraphPanel populationGraph = new PopulationGraphPanel();
+        PollutionGraphPanel pollutionGraph = new PollutionGraphPanel();
+        HappinessGraphPanel happinessGraph = new HappinessGraphPanel();
 
-        gameLoop.start();
-    }
+        SimulationView simulationView = new SimulationView(navigator, controller, 20, 20, budgetGraph, populationGraph, pollutionGraph, happinessGraph); // DA CAMBIARE I VALORI DIRETTI!!!
+        MenuView menuView = new MenuView(navigator, controller, simulationView);
 
-    private void closeApplication()
-    {
-        gameLoop.stop();
-        Platform.exit();
+        navigator.setScenes(menuView.getRoot(), simulationView.getRoot());
+
+        // REGISTRAZIONE COME OBSERVER
+        controller.registerObserver(budgetGraph);
+        controller.registerObserver(populationGraph);
+        controller.registerObserver(pollutionGraph);
+        controller.registerObserver(happinessGraph);
+
+        controller.registerObserver(simulationView);
+
+        // INIZIALIZZO IL MODEL
+        controller.initialize();
+
+        // MOSTRO IL MENU
+        navigator.showMenu();
+
+        stage.setTitle("Sim City Simulator");
+        stage.show();
     }
 }
