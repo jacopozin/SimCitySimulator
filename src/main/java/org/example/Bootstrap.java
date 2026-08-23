@@ -5,13 +5,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-import org.example.city.City;
-import org.example.city.CityState;
+import org.example.model.city.City;
+import org.example.model.city.CityState;
 import org.example.controller.Controller;
 import org.example.controller.IController;
-import org.example.grid.Grid;
-import org.example.grid.element.ElementFactory;
-import org.example.saving.SaveLoadManager;
+import org.example.model.grid.Grid;
+import org.example.model.grid.element.ElementFactory;
+import org.example.model.saving.SaveLoadManager;
+import org.example.model.simulationEngine.SimulationEngine;
 import org.example.view.*;
 
 public class Bootstrap extends Application

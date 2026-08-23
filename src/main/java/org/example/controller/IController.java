@@ -1,6 +1,6 @@
 package org.example.controller;
 
-import org.example.ICityObserver;
+import org.example.view.ICityObserver;
 import org.example.enums.ElementType;
 import org.example.enums.PolicyType;
 import org.example.exceptions.GameActionException;
