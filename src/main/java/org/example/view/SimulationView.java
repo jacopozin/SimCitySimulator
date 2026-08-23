@@ -373,20 +373,20 @@ public class SimulationView implements ICityObserver
             path = selectedFile.getAbsolutePath();
 
             System.out.println(path);
-        }
 
-        List<CellData> returnedElements = null;
+            List<CellData> returnedElements = null;
 
-        try
-        {
-            returnedElements = controller.loadGame(path);
-        }
-        catch (GameActionException e)
-        {
-            System.out.println(e.getMessage());
-        }
+            try
+            {
+                returnedElements = controller.loadGame(path);
+            }
+            catch (GameActionException e)
+            {
+                System.out.println(e.getMessage());
+            }
 
-        updateGridViewOnLoad(returnedElements);
+            updateGridViewOnLoad(returnedElements);
+        }
     }
 
     public void updateGridViewOnLoad(List<CellData> cells)

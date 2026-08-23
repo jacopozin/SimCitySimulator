@@ -11,13 +11,18 @@ public class PollutionGraphPanel implements IGraphPanel, ICityObserver
     private final LineChart<Number, Number> chart;
     private XYChart.Series<Number, Number> series;
 
+    NumberAxis xAxis;
+    NumberAxis yAxis;
+
     public PollutionGraphPanel() {
 
-        NumberAxis xAxis = new NumberAxis();
-        NumberAxis yAxis = new NumberAxis();
+        xAxis = new NumberAxis();
+        yAxis = new NumberAxis();
 
         xAxis.setLabel("Tick");
         yAxis.setLabel("Pollution");
+
+        xAxis.setAutoRanging(false);
 
         chart = new LineChart<>(xAxis, yAxis);
 
@@ -38,6 +43,13 @@ public class PollutionGraphPanel implements IGraphPanel, ICityObserver
     public void update(Snapshot snapshot)
     {
         series.getData().add(new XYChart.Data<>(snapshot.currentTick(), snapshot.pollution()));
+
+        if(!series.getData().isEmpty())
+        {
+            xAxis.setLowerBound((int)series.getData().getFirst().getXValue());
+
+            xAxis.setUpperBound(snapshot.currentTick());
+        }
     }
 
     @Override
