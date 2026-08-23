@@ -84,6 +84,11 @@ public final class SaveLoadManager implements ISaveLoadManager {
                 "path must not be null"
         );
 
+        if(!path.toLowerCase().endsWith(".json"))
+        {
+            throw new SaveLoadException("File is not .json", new InvalidPathException(path, "File is not .json"));
+        }
+
         /*
          * Prima serializziamo interamente la City.
          *
@@ -134,6 +139,11 @@ public final class SaveLoadManager implements ISaveLoadManager {
                 path,
                 "path must not be null"
         );
+
+        if(!path.toLowerCase().endsWith(".json"))
+        {
+            throw new SaveLoadException("File is not .json", new InvalidPathException(path, "File is not .json"));
+        }
 
         final String json;
 

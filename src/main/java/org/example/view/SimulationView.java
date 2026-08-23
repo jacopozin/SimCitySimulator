@@ -362,7 +362,7 @@ public class SimulationView implements ICityObserver
 
 
     // SAVE AND LOAD
-    public void onLoadGameButtonClicked()
+    public boolean onLoadGameButtonClicked()
     {
         File selectedFile = loadFileChooser.showOpenDialog(null);
         String path = "";
@@ -378,14 +378,17 @@ public class SimulationView implements ICityObserver
             try
             {
                 returnedElements = controller.loadGame(path);
+                updateGridViewOnLoad(returnedElements);
+                return true;
             }
             catch (GameActionException e)
             {
                 System.out.println(e.getMessage());
+                return false;
             }
-
-            updateGridViewOnLoad(returnedElements);
         }
+
+        return false;
     }
 
     public void updateGridViewOnLoad(List<CellData> cells)
@@ -394,9 +397,6 @@ public class SimulationView implements ICityObserver
 
         for(CellData cell : cells)
         {
-            System.out.println(cell.type().getName());
-            System.out.println(cell.type());
-
             Button cellButton = new Button();
 
             cellButton.setUserData(new int[]{cell.x(), cell.y()});
@@ -409,9 +409,6 @@ public class SimulationView implements ICityObserver
                     true,
                     TextAlignment.CENTER
                     );
-
-            System.out.println(cellButton);
-            System.out.println(chooseButtonColor(cell.type()));
 
             sliderGridBox.add(cellButton, cell.x(), cell.y());
         }

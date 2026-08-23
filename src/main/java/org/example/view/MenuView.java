@@ -1,6 +1,7 @@
 package org.example.view;
 
 import javafx.scene.Parent;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 
 
@@ -32,17 +33,17 @@ public class MenuView
 
         root = new BorderPane();
 
+        Label title = new Label("Sim City Simulator");
         Button newGameButton = new Button("New Game");
         Button loadGameButton = new Button("Load Game");
-        Button quitGameButton = new Button("Quit");
 
         VBox layout = new VBox(10);
         layout.setAlignment(Pos.CENTER);
 
         layout.getChildren().addAll(
+                title,
                 newGameButton,
-                loadGameButton,
-                quitGameButton
+                loadGameButton
         );
 
         root.setCenter(layout);
@@ -52,7 +53,6 @@ public class MenuView
 
         newGameButton.setOnAction(e -> onNewGameButtonClicked());
         loadGameButton.setOnAction(e -> onLoadGameButtonClicked());
-        quitGameButton.setOnAction(e -> onQuitGameButtonClicked());
     }
 
     public Parent getRoot()
@@ -69,12 +69,9 @@ public class MenuView
 
     private void onLoadGameButtonClicked()
     {
-        simulationView.onLoadGameButtonClicked();
-        navigator.showSimulation();
-    }
-
-    private void onQuitGameButtonClicked()
-    {
-        System.out.println("QUITTING");
+        if(simulationView.onLoadGameButtonClicked())
+        {
+            navigator.showSimulation();
+        }
     }
 }
