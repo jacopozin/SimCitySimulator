@@ -1,4 +1,3 @@
-
 package org.example;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,11 +14,9 @@ import org.example.model.saving.SaveLoadManager;
 import org.example.model.simulationEngine.SimulationEngine;
 import org.example.view.*;
 
-public class Bootstrap extends Application
-{
+public class Bootstrap extends Application {
     @Override
-    public void start(Stage stage)
-    {
+    public void start(Stage stage) {
         // MODEL
         CityState cityState = new CityState(1000, 20, 0, 0, 0);
         Grid grid = new Grid();

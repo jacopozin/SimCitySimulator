@@ -2,10 +2,14 @@ package org.example.model.grid.element.building;
 
 import org.example.model.grid.element.CityElement;
 
+// NOTA: questa è una classe vuota che serve solo per mantenere una suddivisione tra Buildings e Infrastructures
 public abstract class Building extends CityElement {
 
-    // Costruttore accessibile solo alle classi concrete
-    // Commercial, Industrial e Residential
+    // Costruttore accessibile solo alle classi concrete Commercial, Industrial e Residential
+
+    /**
+     * Costruttore accessibile solo alle classi concrete Commercial, Industrial e Residential
+     */
     protected Building(
             int baseCost,
             int basePopulation,
@@ -28,6 +32,3 @@ public abstract class Building extends CityElement {
         );
     }
 }
-
-// NOTA: questa è una classe vuota che serve solo per mantenere
-// una suddivisione tra Buildings e Infrastructures.

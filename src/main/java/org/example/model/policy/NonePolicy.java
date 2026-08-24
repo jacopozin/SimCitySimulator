@@ -2,7 +2,9 @@ package org.example.model.policy;
 
 import org.example.enums.PolicyType;
 
-// Policy neutrale che non modifica gli effetti del tick
+/**
+ * Policy neutrale che non modifica gli effetti del tick
+ */
 public final class NonePolicy implements Policy {
 
     @Override

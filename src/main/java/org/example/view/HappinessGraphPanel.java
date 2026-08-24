@@ -5,8 +5,7 @@ import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import org.example.helpers.Snapshot;
 
-public class HappinessGraphPanel implements IGraphPanel, ICityObserver
-{
+public class HappinessGraphPanel implements IGraphPanel, ICityObserver {
     private final LineChart<Number, Number> chart;
     private XYChart.Series<Number, Number> series;
 
@@ -14,7 +13,6 @@ public class HappinessGraphPanel implements IGraphPanel, ICityObserver
     NumberAxis yAxis;
 
     public HappinessGraphPanel() {
-
         xAxis = new NumberAxis();
         yAxis = new NumberAxis();
 
@@ -39,12 +37,10 @@ public class HappinessGraphPanel implements IGraphPanel, ICityObserver
     }
 
     @Override
-    public void update(Snapshot snapshot)
-    {
+    public void update(Snapshot snapshot) {
         series.getData().add(new XYChart.Data<>(snapshot.currentTick(), snapshot.happiness()));
 
-        if(!series.getData().isEmpty())
-        {
+        if(!series.getData().isEmpty()) {
             xAxis.setLowerBound((int)series.getData().getFirst().getXValue());
 
             xAxis.setUpperBound(snapshot.currentTick());

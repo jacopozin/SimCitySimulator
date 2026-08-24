@@ -26,9 +26,7 @@ import org.example.helpers.Snapshot;
 import java.io.File;
 import java.util.List;
 
-
-public class SimulationView implements ICityObserver
-{
+public class SimulationView implements ICityObserver {
     private final SceneNavigator navigator;
     private final IController controller;
 
@@ -62,14 +60,15 @@ public class SimulationView implements ICityObserver
     private final FileChooser loadFileChooser;
     private final FileChooser saveFileChooser;
 
-
-
     private final BorderPane root;
 
-
-
-    public SimulationView(SceneNavigator navigator, IController controller, int gridWidth, int gridHeight, BudgetGraphPanel budgetionGraphPanel, PopulationGraphPanel populationGraphPanel, PollutionGraphPanel pollutionGraphPanel, HappinessGraphPanel happinessGraphPanel)
-    {
+    public SimulationView(SceneNavigator navigator, IController controller,
+                          int gridWidth, int gridHeight,
+                          BudgetGraphPanel budgetionGraphPanel,
+                          PopulationGraphPanel populationGraphPanel,
+                          PollutionGraphPanel pollutionGraphPanel,
+                          HappinessGraphPanel happinessGraphPanel
+    ) {
         this.navigator = navigator;
         this.controller = controller;
         this.gridWidth = gridWidth;
@@ -80,7 +79,7 @@ public class SimulationView implements ICityObserver
         this.pollutionGraphPanel = pollutionGraphPanel;
         this.happinessGraphPanel = happinessGraphPanel;
 
-        // LEFT PANEL
+        // Pannello sinistro
         Label leftLabel = new Label("PLACEMENT");
 
         Label xLabel = new Label("X coords: ");
@@ -102,7 +101,6 @@ public class SimulationView implements ICityObserver
         leftTopVBox.setAlignment(Pos.CENTER);
 
 
-
         Label policyLabel = new Label("POLICY");
         elementTypePolicySelector = new ComboBox<>();
         elementTypePolicySelector.getItems().addAll(PolicyType.values());
@@ -111,7 +109,6 @@ public class SimulationView implements ICityObserver
 
         VBox leftCenterVBox = new VBox(3, policyLabel, elementTypePolicySelector, applyPolicyButton);
         leftCenterVBox.setAlignment(Pos.CENTER);
-
 
 
         Button showHideGraphButton = new Button("SHOW / HIDE GRAPH");
@@ -128,11 +125,9 @@ public class SimulationView implements ICityObserver
         graphWindow = new Stage();
         graphWindow.setScene(graphScene);
         graphWindow.setTitle("City Metrics");
-        // END LEFT PANEL
+        // Fine pannello sinistro
 
-
-
-        //CENTRAL PANEL
+        // Pannello centrale
         sliderGridBox = new GridPane();
         sliderGridBox.setHgap(1);
         sliderGridBox.setVgap(1);
@@ -147,11 +142,9 @@ public class SimulationView implements ICityObserver
         }
 
         ScrollPane slider = new ScrollPane(sliderGridBox);
-        // END CENTRAL PANEL
+        // Fine pannello centrale
 
-
-
-        // RIGHT PANEL
+        // Pannello destro
         Label budgetLabelDescription = new Label("Budget:");
         Label populationLabelDescription = new Label("Population:");
         Label pollutionLabelDescription = new Label("Pollution:");
@@ -181,7 +174,6 @@ public class SimulationView implements ICityObserver
         rightCenterVBox.setAlignment(Pos.CENTER);
 
 
-
         Label rightBottomLabel = new Label("SAVE AND LOAD");
 
         Button saveGameButton = new Button("Save");
@@ -195,8 +187,7 @@ public class SimulationView implements ICityObserver
 
         VBox rightBottomVBox = new VBox(5, rightBottomLabel, saveGameButton, loadGameButton);
         rightBottomVBox.setAlignment(Pos.BOTTOM_CENTER);
-        // END RIGHT PANEL
-
+        // Fine pannello destro
 
 
         BorderPane leftPane = new BorderPane();
@@ -216,31 +207,28 @@ public class SimulationView implements ICityObserver
         rightPane.setBottom(rightBottomVBox);
 
 
-
-        // SET EVERYTHING
+        // Setter
         root = new BorderPane();
         root.setLeft(leftPane);
         root.setCenter(centerPane);
         root.setRight(rightPane);
 
 
-
-        // LEFT BUTTONS
+        // Bottoni a sinistra
         applyCellButton.setOnAction(e -> onApplyCellGameButtonClicked());
         applyPolicyButton.setOnAction(e -> onApplyPolicyGameButtonClicked());
         showHideGraphButton.setOnAction(e -> onShowHideButtonClicked());
 
-        // CENTRAL BUTTONS
+        // Bottoni al centro
         // in the loop
 
-        // RIGHT BUTTONS
+        // Bottoni a destra
         advanceTickGameButton.setOnAction(e -> onAdvanceTickGameButtonClicked());
         loadGameButton.setOnAction(e -> onLoadGameButtonClicked());
         saveGameButton.setOnAction(e  -> onSaveGameButtonClicked());
 
 
-
-        // ADDITIONAL WINDOW
+        // Finestra aggiuntiva
         budgetGraphButton.setOnAction(e -> onShowBudgetButtonClicked());
         populationGraphButton.setOnAction(e -> onShowPopulationButtonClicked());
         pollutionGraphButton.setOnAction(e -> onShowPollutionButtonClicked());
@@ -252,12 +240,8 @@ public class SimulationView implements ICityObserver
         return root;
     }
 
-
-
-    // UPDATE
     @Override
-    public void update(Snapshot snapshot)
-    {
+    public void update(Snapshot snapshot) {
         budgetLabel.setText(String.valueOf(snapshot.budget()));
         populationLabel.setText(String.valueOf(snapshot.population()));
         pollutionLabel.setText(String.valueOf(snapshot.pollution()));
@@ -267,11 +251,8 @@ public class SimulationView implements ICityObserver
         elementTypePolicySelector.setValue(snapshot.activePolicyType());
     }
 
-
-
-    // GRID CELL VIEW BEHAVIOUR
-    public void onGenericGridElementClicked(ActionEvent event)
-    {
+    // Grid e cell
+    public void onGenericGridElementClicked(ActionEvent event) {
         Button button = (Button)event.getSource();
         int[] coordinates = (int[]) button.getUserData();
 
@@ -287,10 +268,8 @@ public class SimulationView implements ICityObserver
         controller.switchPolicyTo(elementTypePolicySelector.getValue());
     }
 
-    public  void onApplyCellGameButtonClicked()
-    {
-        try
-        {
+    public  void onApplyCellGameButtonClicked() {
+        try {
             controller.placeElement(Integer.parseInt(xTextField.getText()), Integer.parseInt(yTextField.getText()), elementTypeCellSelector.getValue());
 
             sliderGridBox.getChildren();
@@ -317,72 +296,58 @@ public class SimulationView implements ICityObserver
         }
     }
 
-    // GRAPH PART
-    public void onShowHideButtonClicked()
-    {
-        if (graphWindow.isShowing())
-        {
+    // Grafici
+    public void onShowHideButtonClicked() {
+        if (graphWindow.isShowing()) {
             graphWindow.hide();
-        } else
-        {
+        } else {
             graphWindow.show();
         }
     }
 
-    public void onShowBudgetButtonClicked()
-    {
+    public void onShowBudgetButtonClicked() {
         graphHBox.getChildren().clear();
         graphHBox.getChildren().addAll(graphButtonsVBox, budgetionGraphPanel.getChart());
     }
 
-    public void onShowPopulationButtonClicked()
-    {
+    public void onShowPopulationButtonClicked() {
         graphHBox.getChildren().clear();
         graphHBox.getChildren().addAll(graphButtonsVBox, populationGraphPanel.getChart());
     }
-    public void onShowPollutionButtonClicked()
-    {
+
+    public void onShowPollutionButtonClicked() {
         graphHBox.getChildren().clear();
         graphHBox.getChildren().addAll(graphButtonsVBox, pollutionGraphPanel.getChart());
     }
+
     public void onShowHappinessButtonClicked()
     {
         graphHBox.getChildren().clear();
         graphHBox.getChildren().addAll(graphButtonsVBox, happinessGraphPanel.getChart());
     }
 
-
-
-    // SIMULATION ENGINE
-    public void onAdvanceTickGameButtonClicked()
-    {
+    // Simulation engine
+    public void onAdvanceTickGameButtonClicked() {
         controller.advanceTick();
     }
 
-
-
-    // SAVE AND LOAD
-    public boolean onLoadGameButtonClicked()
-    {
+    // Save e load
+    public boolean onLoadGameButtonClicked() {
         File selectedFile = loadFileChooser.showOpenDialog(null);
-        String path = "";
+        String path;
 
-        if (selectedFile != null)
-        {
+        if (selectedFile != null) {
             path = selectedFile.getAbsolutePath();
 
             System.out.println(path);
 
             List<CellData> returnedElements = null;
 
-            try
-            {
+            try {
                 returnedElements = controller.loadGame(path);
                 updateGridViewOnLoad(returnedElements);
                 return true;
-            }
-            catch (GameActionException e)
-            {
+            } catch (GameActionException e) {
                 System.out.println(e.getMessage());
                 return false;
             }
@@ -391,12 +356,10 @@ public class SimulationView implements ICityObserver
         return false;
     }
 
-    public void updateGridViewOnLoad(List<CellData> cells)
-    {
+    public void updateGridViewOnLoad(List<CellData> cells) {
         sliderGridBox.getChildren().clear();
 
-        for(CellData cell : cells)
-        {
+        for(CellData cell : cells) {
             Button cellButton = new Button();
 
             cellButton.setUserData(new int[]{cell.x(), cell.y()});
@@ -413,14 +376,11 @@ public class SimulationView implements ICityObserver
             sliderGridBox.add(cellButton, cell.x(), cell.y());
         }
 
-        for(int x = 0; x < gridWidth; x ++)
-        {
-            for(int y = 0; y < gridHeight; y ++)
-            {
+        for(int x = 0; x < gridWidth; x ++) {
+            for(int y = 0; y < gridHeight; y ++) {
                 Button cellButton = (Button)getNodeAt(sliderGridBox, x, y);
 
-                if(cellButton == null)
-                {
+                if(cellButton == null) {
                     cellButton =  new Button();
                     setDefaultButtons(cellButton, sliderGridBox, x, y);
                 }
@@ -430,7 +390,6 @@ public class SimulationView implements ICityObserver
 
     private Node getNodeAt(GridPane gridPane, int x, int y) {
         for (Node node : gridPane.getChildren()) {
-
             Integer column = GridPane.getColumnIndex(node);
             Integer row = GridPane.getRowIndex(node);
 
@@ -443,8 +402,7 @@ public class SimulationView implements ICityObserver
         return null;
     }
 
-    private void setDefaultButtons(Button button, GridPane gridPane, int x, int y)
-    {
+    private void setDefaultButtons(Button button, GridPane gridPane, int x, int y) {
         setGridButtonStyle(button,
                 "EMPTY",
                 Pos.CENTER,
@@ -464,54 +422,33 @@ public class SimulationView implements ICityObserver
         gridPane.add(button, x, y);
     }
 
-    private String chooseButtonColor(ElementType elementType)
-    {
-        if(elementType == ElementType.RESIDENTIAL)
-        {
-            return """
+    private String chooseButtonColor(ElementType elementType) {
+        return switch (elementType) {
+            case RESIDENTIAL -> """
                     -fx-background-color: #E57373;
                     """;
-        }
-        else if(elementType == ElementType.INDUSTRIAL)
-        {
-            return """
+            case INDUSTRIAL -> """
                     -fx-background-color: #64B5F6;
                     """;
-        }
-        else if(elementType == ElementType.COMMERCIAL)
-        {
-            return """
+            case COMMERCIAL -> """
                     -fx-background-color: #FFB74D;
                     """;
-        }
-        else if(elementType == ElementType.PARK)
-        {
-            return """
+            case PARK -> """
                     -fx-background-color: #81C784;
                     """;
-        }
-        else if(elementType == ElementType.ROAD)
-        {
-            return """
+            case ROAD -> """
                     -fx-background-color: #9E9E9E;
                     """;
-        }
-        else if(elementType == ElementType.POWER_PLANT)
-        {
-            return """
+            case POWER_PLANT -> """
                     -fx-background-color: #FFD54F;
                     """;
-        }
-        else
-        {
-            return """
+            case null, default -> """
                     -fx-background-color: #F5F5F5;
                     """;
-        }
+        };
     }
 
-    private void setGridButtonStyle(Button button, String name, Pos pos, String style, int xPrefSize, int yPrefSize, boolean wrapped, TextAlignment textAligment)
-    {
+    private void setGridButtonStyle(Button button, String name, Pos pos, String style, int xPrefSize, int yPrefSize, boolean wrapped, TextAlignment textAligment) {
         button.setText(name);
         button.setAlignment(pos);
         button.setStyle(style);
@@ -520,25 +457,20 @@ public class SimulationView implements ICityObserver
         button.setTextAlignment(textAligment);
     }
 
-    public void onSaveGameButtonClicked()
-    {
+    public void onSaveGameButtonClicked() {
         saveFileChooser.setInitialFileName("save.json");
         File file = saveFileChooser.showSaveDialog(null);
 
-        if(file == null)
-        {
+        if(file == null) {
             return;
         }
 
         String path = file.getAbsolutePath();
         System.out.println(path);
 
-        try
-        {
+        try {
             controller.saveGame(path);
-        }
-        catch (GameActionException e)
-        {
+        } catch (GameActionException e) {
             System.out.println(e.getMessage());
         }
     }

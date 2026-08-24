@@ -12,10 +12,13 @@ import java.util.Objects;
 
 public class ElementFactory {
 
-    //COSTRUTTORE dell'oggetto factory su cui poi verrà chiamato il "factory method"
+    // COSTRUTTORE dell'oggetto factory su cui poi verrà chiamato il "factory method"
     public ElementFactory() {}
 
-    //FACTORY METHOD: restituisce un CityElement di tipo ICityElement in funzione del TIPO passatogli in input
+    /**
+     * FACTORY METHOD
+     * @return CityElement di tipo ICityElement in funzione dell'ElementType fornito in input
+     */
     public ICityElement create(ElementType type) {
         // Lancia NullPointerException con messaggio custom qualora gli si passi un oggetto "null"
         Objects.requireNonNull(type, "ElementType must not be null");

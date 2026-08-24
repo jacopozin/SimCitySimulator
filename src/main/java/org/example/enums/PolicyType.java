@@ -1,7 +1,6 @@
 package org.example.enums;
 
 public enum PolicyType {
-
     NONE("No Active Policy"),
     ENVIRONMENTAL("Environmental Policy"),
     INDUSTRIAL("Industrial Policy");

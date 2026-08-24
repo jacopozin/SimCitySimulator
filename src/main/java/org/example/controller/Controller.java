@@ -12,11 +12,13 @@ import java.util.Objects;
 
 public class Controller implements IController {
 
-    // Viene iniettato al Controller il SimulationEngine nel bootstrap
-    // (il controller dipende dall'INTERFACCIA di SimulationEngine, non da una classe concreta,
-    // e questo diminuisce il coupling tra Controller e Model)
     private final ISimulationEngine engine;
 
+    /**
+     * Nel Bootstrap il SimulationEngine viene passato al costruttore del Controller (il controller dipende
+     * dall'INTERFACCIA di SimulationEngine, non da una classe concreta, e questo diminuisce il coupling tra
+     * Controller e Model)
+     */
     public Controller(ISimulationEngine engine) {
         Objects.requireNonNull(engine, "engine must not be null");
         this.engine = engine;

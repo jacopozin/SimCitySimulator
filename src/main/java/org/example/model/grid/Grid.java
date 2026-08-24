@@ -10,10 +10,8 @@ import java.util.List;
 public class Grid {
 
     /*
-     * La dimensione della Grid è fissa per tutta la simulazione.
-     *
-     * Non essendo prevista dalla consegna una Grid configurabile,
-     * manteniamo una sola dimensione standard.
+     * La dimensione della Grid è fissa per tutta la simulazione. Non essendo prevista dalla consegna una Grid
+     * configurabile, manteniamo una sola dimensione standard
      */
     public static final int SIZE = 20;
 

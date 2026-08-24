@@ -2,7 +2,9 @@ package org.example.model.policy;
 
 import org.example.enums.PolicyType;
 
-// Policy che favorisce crescita economica e industriale
+/**
+ * Policy che favorisce crescita economica e industriale
+ */
 public final class IndustrialPolicy implements Policy {
 
     // Aumenta il budget di 20 unità

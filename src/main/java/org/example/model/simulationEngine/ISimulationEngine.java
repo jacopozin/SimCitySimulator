@@ -16,11 +16,7 @@ public interface ISimulationEngine {
 
     void advanceTick();
 
-    void placeElement(
-            int x,
-            int y,
-            ElementType type
-    ) throws InvalidPositionException,
+    void placeElement(int x, int y, ElementType type) throws InvalidPositionException,
             CellAlreadyOccupiedException,
             InsufficientBudgetException;
 

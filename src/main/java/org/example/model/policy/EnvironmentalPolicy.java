@@ -2,7 +2,9 @@ package org.example.model.policy;
 
 import org.example.enums.PolicyType;
 
-// Policy che favorisce ambiente e qualità della vita
+/**
+ * Policy che favorisce ambiente e qualità della vita
+ */
 public final class EnvironmentalPolicy implements Policy {
 
     // Riduce il budget di 10 unità

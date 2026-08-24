@@ -15,8 +15,8 @@ public class CityState {
             int happiness,
             int currentTick
     ) {
-        // Il costruttore lancia IllegalArgumentException qualora si cerchi di costruire un CityState
-        // di parametri negativi (invalidi)
+        // Il costruttore lancia IllegalArgumentException qualora si cerchi di costruire un CityState di parametri
+        // negativi (invalidi)
         if (budget < 0 || population < 0 || pollution < 0 || happiness < 0 || currentTick < 0) {
             throw new IllegalArgumentException("CityState parameters must not be negative");
         }
@@ -27,8 +27,7 @@ public class CityState {
         this.currentTick = currentTick;
     }
 
-    // I metodi apply...Delta contengono un "check" che impedisce ai parametri
-    // di essere negativi
+    // I metodi apply...Delta contengono un "check" che impedisce ai parametri di essere negativi
     public void applyBudgetDelta(int delta) {
         this.budget = Math.max(0, this.budget + delta);
     }
@@ -45,9 +44,8 @@ public class CityState {
         this.happiness = Math.max(0, this.happiness + delta);
     }
 
-    // NOTA: il metodo incrementTick è più che sufficiente in quanto per il load
-    // viene usato direttamente il costruttore. incrementTick quindi viene usato solo
-    // durante advanceTick()
+    // NOTA: il metodo incrementTick è più che sufficiente in quanto per il load viene usato direttamente il costruttore.
+    // incrementTick quindi viene usato solo durante advanceTick()
     public void incrementTick() {
         currentTick += 1;
     }

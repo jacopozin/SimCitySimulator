@@ -3,20 +3,13 @@ package org.example.view;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-
-
 import javafx.stage.FileChooser;
 import org.example.controller.IController;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Pos;
-import org.example.exceptions.GameActionException;
 
-import java.io.File;
-
-
-public class MenuView
-{
+public class MenuView {
     private final SceneNavigator navigator;
     private final IController controller;
     private final SimulationView simulationView;
@@ -25,8 +18,7 @@ public class MenuView
 
     private final FileChooser loadFileChooser;
 
-    public MenuView(SceneNavigator navigator, IController controller, SimulationView simulationView)
-    {
+    public MenuView(SceneNavigator navigator, IController controller, SimulationView simulationView) {
         this.navigator = navigator;
         this.controller = controller;
         this.simulationView = simulationView;
@@ -60,17 +52,14 @@ public class MenuView
         return root;
     }
 
-    private void onNewGameButtonClicked()
-    {
+    private void onNewGameButtonClicked() {
         //navigator.showSimulation();
         System.out.println("NEW GAME");
         navigator.showSimulation();
     }
 
-    private void onLoadGameButtonClicked()
-    {
-        if(simulationView.onLoadGameButtonClicked())
-        {
+    private void onLoadGameButtonClicked() {
+        if(simulationView.onLoadGameButtonClicked()) {
             navigator.showSimulation();
         }
     }
