@@ -71,10 +71,13 @@ java -cp "target/classes:$(cat cp.txt)" org.example.SimCitySimulator
 
 ### 3.1 Usare l'applicazione
 
-- **New Game** > inserisci la dimensione per la griglia quadrata, che puo' essere tra 5 e 20 > **Start Game**
+- **New Game** > la schermata di gioco appare
+- **Load Game** > scegliere un file di salvataggio JSON per caricare una partita precedente
 - Nella schermata di gioco, selezionare una cella nella griglia per costruire uno degli elementi possibili (Residential,
-  Industrial, Commercial, Park, Road, Power Plant). Il costo di costruzione viene sotratto al budget automaticamente
-- Avanza il tempo del simulation engine (simulation tick) per vedere Budget, Population, Pollution e Happiness mutare
+Industrial, Commercial, Park, Road, Power Plant). Il costo di costruzione viene sotratto al budget automaticamente
+- Cambia Policy nell'interfaccia ed applica
+- Avanza il tempo del simulation engine (simulation tick) con il bottone dedicato per vedere Budget, Population, 
+Pollution e Happiness mutare
 - **Save Game** scrive l'attuale griglia e parametri della citta' su un file JSON locato e nominato da te. **Load Game**
   legge un file JSON precedentemente salvato
 
@@ -108,26 +111,31 @@ completezza), il progetto si affida a due principali librerie:
 
 Usata in modo estensivo per costruire la dekstop GUI (`JavaFXView`, `Bootstrap`, `CellViewDraw`):
 
+- `javafx.animation.AnimationTimer`: guida il principale game loop (`Bootstrap.gameLoop`), chiamando un view/model
+update
+
 - `javafx.application.Application` / `Platform`: application lifecycle: `Application.launch(...)` inizializza l'UI, 
 `Platform.exit()` la chiude nel close handler
 
-- `javafx.stage.Stage` e `javafx.scene.Scene`: gestione della finestra e delle scene: l'app ne presenta cinque 
-(start menu, load menu, playing menu, playing, save menu) attraverso il `ViewState` enum
+- `javafx.scene.chart.LineChart`, `NumberAxis`, `XYChart`: usate per disegnare i grafici in real-time per le metriche
+della citta'
+
+- `javafx.scene.control` (`Button`, `Label`, `TextArea`, `ScrollPane`): widget interattivi: ad esempio, un singolo
+`Button` per cella nella griglia (usato sia per piazzare elementi che per rifletterne lo stato corrente) e campi
+`TextArea` per dimensione della griglia, locazione del salvataggio e nome del salvataggio
+
+- `javafx.scene.control.ComboBox`: dropdown per selezionare il tipo di elemento da piazzare e per selezionare la
+policy
 
 - `javafx.scene.layout` (`BorderPane`, `GridPane`, `VBox`): container per le layout. `GridPane` viene usato per 
 disegnare la griglia della citta' come una griglia di bottoni
 
-- `javafx.scene.control` (`Button`, `Label`, `TextArea`, `ScrollPane`): widget interattivi: ad esempio, un singolo 
-`Button` per cella nella griglia (usato sia per piazzare elementi che per rifletterne lo stato corrente) e campi 
-`TextArea` per dimensione della griglia, locazione del salvataggio e nome del salvataggio
-
-- `javafx.animation.AnimationTimer`: guida il principale game loop (`Bootstrap.gameLoop`), chiamando un view/model 
-update
+- `javafx.stage.Stage` e `javafx.scene.Scene`: gestione della finestra e delle scene: l'app ne presenta cinque
+(start menu, load menu, playing menu, playing, save menu) attraverso il `ViewState` enum
 
 ### 4.2. Jackson Databind (`com.fasterxml.jackson.core:jackson-databind`)
 
-Usato esclusivamente nella layer di persistenza (`SavingSystem`) per implementare il sistema di salvataggio e 
-caricamento:
+Usato esclusivamente nella layer di persistenza per implementare il sistema di salvataggio e caricamento:
 
 - `ObjectMapper`: legge e scrive JSON file (`mapper.readTree(...)` per caricare, `mapper.writeValue(...)` per salvare)
 
