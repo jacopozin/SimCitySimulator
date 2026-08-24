@@ -95,7 +95,7 @@ public class SimulationView implements ICityObserver {
         elementTypeCellSelector = new ComboBox<>();
         elementTypeCellSelector.getItems().addAll(ElementType.values());
 
-        Button applyCellButton = new Button("Apply Changes");
+        Button applyCellButton = new Button("Place");
 
         VBox leftTopVBox = new VBox(3, leftLabel, xCoordsHBox, yCoordsHBox, elementTypeCellSelector, applyCellButton);
         leftTopVBox.setAlignment(Pos.CENTER);
@@ -105,7 +105,7 @@ public class SimulationView implements ICityObserver {
         elementTypePolicySelector = new ComboBox<>();
         elementTypePolicySelector.getItems().addAll(PolicyType.values());
 
-        Button applyPolicyButton = new Button("Apply Changes");
+        Button applyPolicyButton = new Button("Apply Policy");
 
         VBox leftCenterVBox = new VBox(3, policyLabel, elementTypePolicySelector, applyPolicyButton);
         leftCenterVBox.setAlignment(Pos.CENTER);
