@@ -290,7 +290,7 @@ public class SimulationView implements ICityObserver {
                 }
             }
         }
-        catch (GameActionException e)
+        catch (GameActionException | NullPointerException e)
         {
             System.out.println(e.getMessage());
         }
