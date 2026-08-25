@@ -423,29 +423,49 @@ public class SimulationView implements ICityObserver {
     }
 
     private String chooseButtonColor(ElementType elementType) {
-        return switch (elementType) {
-            case RESIDENTIAL -> """
+
+        if(elementType == ElementType.RESIDENTIAL)
+        {
+            return """
                     -fx-background-color: #E57373;
                     """;
-            case INDUSTRIAL -> """
+        }
+        else if(elementType == ElementType.INDUSTRIAL)
+        {
+            return """
                     -fx-background-color: #64B5F6;
                     """;
-            case COMMERCIAL -> """
+        }
+        else if(elementType == ElementType.COMMERCIAL)
+        {
+            return """
                     -fx-background-color: #FFB74D;
                     """;
-            case PARK -> """
+        }
+        else if(elementType == ElementType.PARK)
+        {
+            return """
                     -fx-background-color: #81C784;
                     """;
-            case ROAD -> """
+        }
+        else if(elementType == ElementType.ROAD)
+        {
+            return """
                     -fx-background-color: #9E9E9E;
                     """;
-            case POWER_PLANT -> """
+        }
+        else if(elementType == ElementType.POWER_PLANT)
+        {
+            return """
                     -fx-background-color: #FFD54F;
                     """;
-            case null, default -> """
+        }
+        else
+        {
+            return """
                     -fx-background-color: #F5F5F5;
                     """;
-        };
+        }
     }
 
     private void setGridButtonStyle(Button button, String name, Pos pos, String style, int xPrefSize, int yPrefSize, boolean wrapped, TextAlignment textAligment) {

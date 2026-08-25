@@ -41,7 +41,7 @@ public class HappinessGraphPanel implements IGraphPanel, ICityObserver {
         series.getData().add(new XYChart.Data<>(snapshot.currentTick(), snapshot.happiness()));
 
         if(!series.getData().isEmpty()) {
-            xAxis.setLowerBound((int)series.getData().getFirst().getXValue());
+            xAxis.setLowerBound((int)series.getData().get(0).getXValue());
 
             xAxis.setUpperBound(snapshot.currentTick());
         }
