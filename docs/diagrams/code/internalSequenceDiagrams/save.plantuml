@@ -1,0 +1,58 @@
+@startuml
+
+title ISD - Save Simulation
+
+actor User
+
+participant "view : SimulationView" as View
+participant "controller : Controller" as Controller
+participant "engine : SimulationEngine" as Engine
+participant "manager : SaveLoadManager" as Manager
+participant "mapper : ObjectMapper" as Mapper
+
+
+User -> View : save game
+
+View -> Controller : saveGame(path)
+activate Controller
+
+Controller -> Engine : save(path)
+activate Engine
+
+Engine -> Manager : saveToFile(city, path)
+activate Manager
+
+
+Manager -> Manager : collect simulation data
+
+note right of Manager
+Creates the DTO representation
+of CityState, active Policy
+and occupied cells.
+end note
+
+
+Manager -> Mapper : serialize GameSaveDTO
+Mapper --> Manager : JSON
+
+
+alt save succeeds
+
+    Manager --> Engine : void
+    Engine --> Controller : void
+    Controller --> View : void
+
+else save fails
+
+    Manager --> Engine : SaveLoadException
+    Engine --> Controller : SaveLoadException
+    Controller --> View : GameActionException
+
+end
+
+
+deactivate Manager
+deactivate Engine
+deactivate Controller
+
+@enduml

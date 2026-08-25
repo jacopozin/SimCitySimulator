@@ -1,0 +1,63 @@
+@startuml
+
+title ISD - Load Simulation
+
+actor User
+
+participant "view : SimulationView" as View
+participant "controller : Controller" as Controller
+participant "engine : SimulationEngine" as Engine
+participant "manager : SaveLoadManager" as Manager
+participant "mapper : ObjectMapper" as Mapper
+participant "factory : ElementFactory" as Factory
+participant "observers : ICityObserver[*]" as Observers
+
+
+User -> View : load game
+
+View -> Controller : loadGame(path)
+activate Controller
+
+Controller -> Engine : load(path)
+activate Engine
+
+Engine -> Manager : loadFromFile(path)
+activate Manager
+
+
+Manager -> Mapper : deserialize JSON
+Mapper --> Manager : GameSaveDTO
+
+
+Manager -> Manager : rebuild CityState, Grid and City
+
+loop for each saved cell
+    Manager -> Factory : create(type)
+    Factory --> Manager : element
+end
+
+Manager --> Engine : loadedCity
+
+
+Engine -> Engine : replace current city
+
+Engine -> Observers : onGameLoaded()
+Engine -> Observers : update(snapshot)
+
+
+Engine --> Controller : void
+
+Controller -> Engine : getOccupiedCellsData()
+Engine --> Controller : List<CellData>
+
+Controller --> View : List<CellData>
+
+
+View -> View : updateGridViewOnLoad(cells)
+
+
+deactivate Manager
+deactivate Engine
+deactivate Controller
+
+@enduml

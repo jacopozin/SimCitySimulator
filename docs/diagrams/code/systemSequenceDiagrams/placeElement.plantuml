@@ -1,0 +1,26 @@
+@startuml
+
+title SSD - Place Element
+
+actor User
+participant "SimCity System" as System
+
+User -> System : placeElement(x, y, elementType)
+
+activate System
+
+alt Placement successful
+    System --> User : simulation updated
+else Placement rejected
+    System --> User : placement error
+    note right
+        Possible causes:
+        - invalid position
+        - occupied cell
+        - insufficient budget
+    end note
+end
+
+deactivate System
+
+@enduml

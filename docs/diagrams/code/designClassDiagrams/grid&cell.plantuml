@@ -1,0 +1,94 @@
+@startuml
+skinparam backgroundColor #1e1e1e
+skinparam classBackgroundColor #2b2b2b
+skinparam classBorderColor #aaaaaa
+skinparam classFontColor #ffffff
+skinparam classAttributeFontColor #ffffff
+skinparam classMethodFontColor #ffffff
+skinparam arrowColor #ffffff
+skinparam classArrowFontColor #ffffff
+skinparam titleFontColor #ffffff
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ClassStereotypeFontColor LightGray
+hide empty members
+
+title Grid & Cell
+
+class Grid {
+  {static} + SIZE : int = 20
+  - cells : Cell[][]
+  --
+  + Grid()
+  + getWidth() : int
+  + getHeight() : int
+  + getCellAt(x:int, y:int) : Cell
+  + getAllCells() : List<Cell>
+  + getOccupiedCells() : List<Cell>
+  + getAllElements() : List<ICityElement>
+  + getNearbyCells(x:int, y:int) : List<Cell>
+  + getNearbyElements(x:int, y:int) : List<ICityElement>
+  + isValidPosition(x:int, y:int) : boolean
+  + isCellAvailable(x:int, y:int) : boolean
+  + placeElement(x:int, y:int, element:ICityElement) : void
+  + reset() : void
+  - populateGrid() : void
+}
+
+class Cell {
+  - x : int
+  - y : int
+  - element : ICityElement
+  --
+  + Cell(x:int, y:int)
+  + getX() : int
+  + getY() : int
+  + getElement() : ICityElement
+  + isEmpty() : boolean
+  + setElement(element:ICityElement) : void
+  - emptyElement() : void
+}
+
+
+interface ICityElement <<interface>>
+exception Exception <<exception>>
+exception CellAlreadyOccupiedException <<exception>> {
+    + CellAlreadyOccupiedException()
+}
+exception InvalidPositionException <<exception>> {
+    + InvalidPositionException()
+}
+exception NullPointerException <<exception>>
+note bottom of NullPointerException
+L'eccezione (unchecked) viene chiamata
+qualora venga passato a "setElement"
+un oggetto null
+end note
+
+exception IllegalArgumentException <<exception>>
+
+
+Exception <|-- CellAlreadyOccupiedException
+Exception <|-- InvalidPositionException
+
+Grid "1" *-- "400" Cell : contains
+
+Grid ..> ICityElement
+Grid ..> InvalidPositionException : «throws»
+Grid ..> CellAlreadyOccupiedException : «throws»
+Grid ..> IllegalArgumentException : «throws»
+Cell ..> ICityElement
+Cell ..> CellAlreadyOccupiedException : «throws»
+Cell ..> NullPointerException : «throws»
+
+
+note right of Grid
+SIZE e' static final e la Grid e' sempre 20x20.
+Non esistono width/height come campi ne'
+Grid(width,height).
+end note
+
+note right of Cell
+x e y sono final.
+end note
+@enduml

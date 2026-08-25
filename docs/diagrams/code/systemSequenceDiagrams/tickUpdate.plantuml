@@ -1,0 +1,16 @@
+@startuml
+
+title SSD - Advance Simulation Tick
+
+actor User
+participant "SimCity System" as System
+
+User -> System : advanceTick()
+
+activate System
+
+System --> User : simulation state updated
+
+deactivate System
+
+@enduml

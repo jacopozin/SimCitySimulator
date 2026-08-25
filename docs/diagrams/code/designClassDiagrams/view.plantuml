@@ -1,0 +1,255 @@
+@startuml
+
+' ==================================================
+' STYLE
+' ==================================================
+
+skinparam backgroundColor #1e1e1e
+skinparam classBackgroundColor #2b2b2b
+skinparam classBorderColor #aaaaaa
+skinparam classFontColor #ffffff
+skinparam classAttributeFontColor #ffffff
+skinparam classMethodFontColor #ffffff
+skinparam arrowColor #ffffff
+skinparam classArrowFontColor #ffffff
+skinparam packageBorderColor #aaaaaa
+skinparam packageFontColor #ffffff
+skinparam titleFontColor #ffffff
+
+skinparam shadowing false
+skinparam roundcorner 12
+
+skinparam nodesep 35
+skinparam ranksep 45
+
+skinparam class {
+    StereotypeFontColor #aaaaaa
+    StereotypeFontSize 11
+}
+
+skinparam interface {
+    StereotypeFontColor #aaaaaa
+    StereotypeFontSize 11
+}
+
+hide empty members
+
+top to bottom direction
+
+title View Architecture
+
+' ==================================================
+' NAVIGATION
+' ==================================================
+
+class SceneNavigator {
+    - stage : Stage
+    - menuView : Parent
+    - simulationView : Parent
+    --
+    + SceneNavigator(stage : Stage)
+    + setScenes(menuView : Parent, simulationView : Parent) : void
+    + showMenu() : void
+    + showSimulation() : void
+    + getStage() : Stage
+}
+
+
+' ==================================================
+' MAIN VIEWS
+' ==================================================
+
+class MenuView {
+    - navigator : SceneNavigator
+    - controller : IController
+    - simulationView : SimulationView
+    - root : BorderPane
+    - loadFileChooser : FileChooser
+    --
+    + MenuView(navigator : SceneNavigator,
+               controller : IController,
+               simulationView : SimulationView)
+    + getRoot() : Parent
+    - onNewGameButtonClicked() : void
+    - onLoadGameButtonClicked() : void
+}
+
+
+class SimulationView {
+    - navigator : SceneNavigator
+    - controller : IController
+    --
+    + getRoot() : Parent
+    + update(snapshot : Snapshot) : void
+    + onLoadGameButtonClicked() : boolean
+    + updateGridViewOnLoad(cells : List<CellData>) : void
+    + onSaveGameButtonClicked() : void
+}
+
+
+
+' ==================================================
+' GRAPH ABSTRACTION
+' ==================================================
+
+interface IGraphPanel <<interface>> {
+    + getChart() : LineChart<Number, Number>
+}
+
+
+interface ICityObserver <<interface>>{
+    + update(snapshot : Snapshot) : void
+    + onElementPlaced(cell : CellData) : void
+    + onGameLoaded() : void
+}
+
+
+interface IController <<interface>>
+
+
+' ==================================================
+' CONCRETE GRAPH PANELS
+' ==================================================
+
+class BudgetGraphPanel {
+    - chart : LineChart<Number, Number>
+    - series : XYChart.Series<Number, Number>
+    - xAxis : NumberAxis
+    - yAxis : NumberAxis
+    --
+    + BudgetGraphPanel()
+    + getChart() : LineChart<Number, Number>
+    + update(snapshot : Snapshot) : void
+    + onGameLoaded() : void
+}
+
+
+class PollutionGraphPanel {
+    - chart : LineChart<Number, Number>
+    - series : XYChart.Series<Number, Number>
+    - xAxis : NumberAxis
+    - yAxis : NumberAxis
+    --
+    + PollutionGraphPanel()
+    + getChart() : LineChart<Number, Number>
+    + update(snapshot : Snapshot) : void
+    + onGameLoaded() : void
+}
+
+
+class PopulationGraphPanel {
+    - chart : LineChart<Number, Number>
+    - series : XYChart.Series<Number, Number>
+    - xAxis : NumberAxis
+    - yAxis : NumberAxis
+    --
+    + PopulationGraphPanel()
+    + getChart() : LineChart<Number, Number>
+    + update(snapshot : Snapshot) : void
+    + onGameLoaded() : void
+}
+
+
+class HappinessGraphPanel {
+    - chart : LineChart<Number, Number>
+    - series : XYChart.Series<Number, Number>
+    - xAxis : NumberAxis
+    - yAxis : NumberAxis
+    --
+    + HappinessGraphPanel()
+    + getChart() : LineChart<Number, Number>
+    + update(snapshot : Snapshot) : void
+    + onGameLoaded() : void
+}
+
+
+' ==================================================
+' DTO
+' ==================================================
+
+record Snapshot <<record>>
+record CellData <<record>>
+
+
+' ==================================================
+' IMPLEMENTATION
+' ==================================================
+
+IGraphPanel <|.. BudgetGraphPanel
+IGraphPanel <|.. PollutionGraphPanel
+IGraphPanel <|.. PopulationGraphPanel
+IGraphPanel <|.. HappinessGraphPanel
+
+ICityObserver <|.. BudgetGraphPanel
+ICityObserver <|.. SimulationView
+ICityObserver <|.. PollutionGraphPanel
+ICityObserver <|.. PopulationGraphPanel
+ICityObserver <|.. HappinessGraphPanel
+
+
+' ==================================================
+' REAL RELATIONSHIPS
+' ==================================================
+
+SceneNavigator "1" --> "1" Stage : controls
+SceneNavigator "1" --> "1" Parent : menuView
+SceneNavigator "1" --> "1" Parent : simulationView
+
+MenuView --> SceneNavigator : uses
+MenuView --> IController : uses
+MenuView --> SimulationView : uses
+MenuView --> FileChooser : uses
+MenuView *-- BorderPane : contains
+
+
+SimulationView --> BudgetGraphPanel
+SimulationView --> PollutionGraphPanel
+SimulationView --> PopulationGraphPanel
+SimulationView --> HappinessGraphPanel
+
+BudgetGraphPanel ..> Snapshot : observes
+PollutionGraphPanel ..> Snapshot : observes
+PopulationGraphPanel ..> Snapshot : observes
+HappinessGraphPanel ..> Snapshot : observes
+
+
+' ==================================================
+' LAYOUT CONSTRAINTS
+' ==================================================
+'
+' Queste relazioni sono invisibili e servono
+' esclusivamente a rendere il diagramma compatto.
+'
+
+' ---------- TOP ----------
+SceneNavigator -[hidden]right-> MenuView
+MenuView -[hidden]right-> IController
+
+Stage -[hidden]down-> SceneNavigator
+Parent -[hidden]down-> SceneNavigator
+
+MenuView -[hidden]right-> BorderPane
+BorderPane -[hidden]right-> FileChooser
+
+
+' ---------- CENTRAL ABSTRACTIONS ----------
+MenuView -[hidden]down-> SimulationView
+
+IGraphPanel -[hidden]right-> SimulationView
+SimulationView -[hidden]right-> ICityObserver
+
+
+' ---------- GRAPH PANELS ON ONE ROW ----------
+BudgetGraphPanel -[hidden]right-> PollutionGraphPanel
+PollutionGraphPanel -[hidden]right-> PopulationGraphPanel
+PopulationGraphPanel -[hidden]right-> HappinessGraphPanel
+
+IGraphPanel -[hidden]down-> PollutionGraphPanel
+SimulationView -[hidden]down-> PollutionGraphPanel
+SimulationView -[hidden]down-> PopulationGraphPanel
+SimulationView --right-> SceneNavigator
+ICityObserver -[hidden]down-> PopulationGraphPanel
+
+SimulationView ..right->CellData
+
+@enduml

@@ -1,0 +1,220 @@
+@startuml
+skinparam backgroundColor #1e1e1e
+skinparam classBackgroundColor #2b2b2b
+skinparam classBorderColor #aaaaaa
+skinparam classFontColor #ffffff
+skinparam classAttributeFontColor #ffffff
+skinparam classMethodFontColor #ffffff
+skinparam arrowColor #ffffff
+skinparam classArrowFontColor #ffffff
+skinparam titleFontColor #ffffff
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D6C56E
+skinparam noteFontColor #1e1e1e
+skinparam ClassStereotypeFontColor LightGray
+skinparam shadowing false
+skinparam roundcorner 12
+hide empty members
+
+title Save & Load System
+
+' =========================================
+' INTERFACE
+' =========================================
+
+interface ISaveLoadManager <<interface>> {
+  + saveToFile(city:ICity, path:String) : void
+  + loadFromFile(path:String) : ICity
+}
+
+' =========================================
+' IMPLEMENTATION
+' =========================================
+
+class SaveLoadManager <<final>> {
+  - mapper : ObjectMapper
+  - elementFactory : ElementFactory
+  --
+  + SaveLoadManager(elementFactory:ElementFactory, mapper:ObjectMapper)
+
+  + saveToFile(city:ICity, path:String) : void
+  + loadFromFile(path:String) : ICity
+
+  - serializeCity(city:ICity) : String
+  - deserializeCity(json:String) : ICity
+}
+
+note top of ISaveLoadManager
+L'interfaccia permette di nascondere
+al SimulationEngine l'implementazione del
+persistence system, favorendo il principio
+"Protected Variations" di GRASP.
+end note
+
+
+note top of SaveLoadManager
+Non viene serializzato direttamente
+l'intero grafo di oggetti.
+
+Vengono salvati soltanto:
+
+- dati primitivi del CityState
+- PolicyType
+- coordinate delle celle occupate
+- ElementType
+
+Durante il load:
+- gli elementi concreti vengono ricostruiti con ElementFactory;
+- la Policy viene ripristinata tramite City.switchPolicyTo(...).
+
+end note
+
+
+' =========================================
+' DTO
+' =========================================
+
+record CellDTO <<record>> {
+
+    - x : int
+    - y : int
+    - type : ElementType
+}
+
+note bottom of CellDTO
+Rappresenta una singola cella occupata.
+
+Le celle vuote non vengono salvate.
+end note
+
+
+record CityStateDTO <<record>> {
+
+    - budget : int
+    - population : int
+    - pollution : int
+    - happiness : int
+    - currentTick : int
+}
+
+
+note bottom of CityStateDTO
+Rappresentazione serializzabile
+del CityState.
+
+Contiene dati ma nessuna
+logica di dominio.
+end note
+
+
+record GameSaveDTO <<record>> {
+    - cityState : CityStateDTO
+    - activePolicyType : PolicyType
+    - occupiedCells : List<CellDTO>
+}
+
+
+
+note top of GameSaveDTO
+Root object del file di salvataggio.
+
+Contiene tutti i dati necessari
+per ricostruire una City completa.
+
+L'utilizzo dei "record" ci permette
+di serializzare/deserializzare attraverso
+"data binding diretto"
+end note
+
+
+' =========================================
+' EXCEPTION
+' =========================================
+
+exception Exception <<exception>>
+
+exception SaveLoadException <<exception>> {
+
+    + SaveLoadException(message : String, cause : Throwable)
+}
+
+
+note bottom of SaveLoadException
+Wrappa IOException, errori di parsing
+e inconsistenze del file.
+
+SimulationEngine e Controller non devono
+dipendere dai dettagli tecnici di Jackson.
+end note
+
+
+note bottom of SaveLoadException
+Durante deserializeCity(...) eventuali:
+
+InvalidPositionException
+CellAlreadyOccupiedException
+IllegalArgumentException
+
+indicano un salvataggio non valido o corrotto
+e vengono convertite in SaveLoadException.
+end note
+
+
+' =========================================
+' EXTERNAL MODEL CLASSES
+' =========================================
+
+interface ICity <<interface>>
+
+class City
+class CityState
+class Grid
+class Cell
+
+interface ICityElement <<interface>>
+
+class ElementFactory
+enum ElementType <<enum>>
+
+interface Policy <<Strategy>>
+class PolicyFactory
+enum PolicyType <<enum>>
+
+class ObjectMapper
+
+
+' =========================================
+' RELATIONSHIPS
+' =========================================
+
+ISaveLoadManager <|.. SaveLoadManager
+
+SaveLoadManager o-- ObjectMapper
+SaveLoadManager o-- ElementFactory
+
+SaveLoadManager ..> ICity : «uses»
+SaveLoadManager ..> City : «creates»
+SaveLoadManager ..> CityState : «creates»
+SaveLoadManager ..> Grid : «creates»
+SaveLoadManager ..> Cell : «uses»
+
+SaveLoadManager ..> ICityElement : «uses»
+SaveLoadManager ..> ElementType : «uses»
+
+SaveLoadManager ..> Policy : «uses»
+SaveLoadManager ..> PolicyType : «uses»
+
+SaveLoadManager ..> SaveLoadException : «throws»
+
+SaveLoadManager ..> CellDTO : «creates»
+SaveLoadManager ..> CityStateDTO : «creates»
+SaveLoadManager ..> GameSaveDTO : «creates»
+
+GameSaveDTO "1" *-- "0..*" CellDTO : contains
+GameSaveDTO "1" *-- "1" CityStateDTO : contains
+
+CellDTO ..> ElementType : «uses»
+GameSaveDTO ..> PolicyType : «uses»
+
+Exception <|-- SaveLoadException
+@enduml

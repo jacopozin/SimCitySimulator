@@ -1,0 +1,102 @@
+@startuml
+' =========================================
+' SimCity - Domain Model
+' =========================================
+
+skinparam backgroundColor #1e1e1e
+skinparam classBackgroundColor #2b2b2b
+skinparam classBorderColor #aaaaaa
+skinparam classFontColor #ffffff
+skinparam classAttributeFontColor #ffffff
+skinparam classMethodFontColor #ffffff
+skinparam arrowColor #ffffff
+skinparam classArrowFontColor #ffffff
+skinparam titleFontColor #ffffff
+skinparam noteBackgroundColor #2b2b2b
+skinparam noteBorderColor #aaaaaa
+skinparam noteFontColor #ffffff
+skinparam shadowing false
+skinparam roundcorner 12
+hide empty members
+
+title SimCity - Domain Model
+
+' =========================================
+' CORE DOMAIN
+' =========================================
+
+class City
+class CityState {
+  - budget : int
+  - population : int
+  - pollution : int
+  - happiness : int
+  - currentTick : int
+}
+class Grid {
+  {static} + SIZE : int = 20
+}
+class Cell {
+  - x : int
+  - y : int
+}
+
+' =========================================
+' CITY ELEMENTS
+' =========================================
+
+interface ICityElement
+abstract class CityElement
+abstract class Building
+abstract class Infrastructure
+class Residential
+class Industrial
+class Commercial
+class Park
+class Road
+class PowerPlant
+
+' =========================================
+' POLICIES
+' =========================================
+
+interface Policy <<Strategy>>
+class NonePolicy
+class EnvironmentalPolicy
+class IndustrialPolicy
+
+' =========================================
+' RELATIONSHIPS
+' =========================================
+
+City "1" --> "1" CityState : has
+City "1" --> "1" Grid : contains
+City "1" --> "1" Policy :uses
+Grid "1" *-- "400" Cell : contains
+Cell "1" --> "0..1" ICityElement : contains
+
+ICityElement <|.. CityElement
+CityElement <|-- Building
+CityElement <|-- Infrastructure
+Building <|-- Residential
+Building <|-- Industrial
+Building <|-- Commercial
+Infrastructure <|-- Park
+Infrastructure <|-- Road
+Infrastructure <|-- PowerPlant
+
+Policy <|.. NonePolicy
+Policy <|.. EnvironmentalPolicy
+Policy <|.. IndustrialPolicy
+
+note right of Grid
+La Grid del Model e' fissa 20x20.
+Non esistono campi width/height ne' un
+costruttore con dimensioni configurabili.
+end note
+
+note right of CityState
+Tutte le metriche sono int e vengono
+mantenute non negative da CityState.
+end note
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+
+title SSD - Save Simulation
+
+actor User
+participant "SimCity System" as System
+
+User -> System : saveGame(path)
+
+activate System
+
+alt Save successful
+    System --> User : save completed
+else Save failed
+    System --> User : save error
+end
+
+deactivate System
+
+@enduml

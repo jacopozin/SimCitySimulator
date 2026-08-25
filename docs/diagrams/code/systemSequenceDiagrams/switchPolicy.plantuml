@@ -1,0 +1,16 @@
+@startuml
+
+title SSD - Switch Policy
+
+actor User
+participant "SimCity System" as System
+
+User -> System : switchPolicyTo(policyType)
+
+activate System
+
+System --> User : active policy updated
+
+deactivate System
+
+@enduml

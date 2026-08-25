@@ -1,0 +1,278 @@
+@startuml
+skinparam backgroundColor #1e1e1e
+skinparam classBackgroundColor #2b2b2b
+skinparam classBorderColor #aaaaaa
+skinparam classFontColor #ffffff
+skinparam classAttributeFontColor #ffffff
+skinparam classMethodFontColor #ffffff
+skinparam arrowColor #ffffff
+skinparam classArrowFontColor #ffffff
+skinparam titleFontColor #ffffff
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D6C56E
+skinparam noteFontColor #1e1e1e
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ClassStereotypeFontColor LightGray
+hide empty members
+
+title Simulation Engine
+
+interface ISimulationEngine <<interface>> {}
+
+class SimulationEngine <<GRASP Controller>> {
+  - city : ICity
+  - saveLoadManager : ISaveLoadManager
+  - elementFactory : ElementFactory
+  - observers : Set<ICityObserver>
+  --
+  + SimulationEngine(city:ICity, saveLoadManager:ISaveLoadManager, elementFactory:ElementFactory)
+
+  + advanceTick() : void
+  + placeElement(x:int, y:int, type:ElementType) : void
+  + switchPolicyTo(type:PolicyType) : void
+  + getSnapshot() : Snapshot
+  + getOccupiedCellsData() : List<CellData>
+
+  + notifyObservers() : void
+  + registerObserver(observer:ICityObserver) : void
+  + removeObserver(observer:ICityObserver) : void
+
+  + save(path:String) : void
+  + load(path:String) : void
+
+  - computeElementContribution(element:ICityElement) : TickContribution
+  - hasPowerPlantNearby(x:int, y:int) : boolean
+}
+
+note top of SimulationEngine
+SimulationEngine implementa ISimulationEngine
+ed è il System Controller GRASP.
+
+Il Controller MVC dipende da ISimulationEngine
+e non dalle classi concrete del Model.
+end note
+
+
+interface ICityObserver <<Observer>> {
+  + update(snapshot:Snapshot) : void
+  + onElementPlaced(cell:CellData) : void
+  + onGameLoaded() : void
+}
+note top of ICityObserver
+onElementPlaced(...) e onGameLoaded()
+è dichiarato "default", cosicchè
+non tutti gli observers debbano implementarlo
+end note
+note top of ICityObserver
+"onGameLoaded()" notifica un load avvenuto con successo
+"onElementPlaced(...)" notifica il piazzamento di un oggetto
+"update(...)" notifica il cambiamento delle metriche
+end note
+
+
+note top of SimulationEngine
+"notifyObservers()" è chiamato dai metodi
+"advanceTick()", "placeElement()" e
+"switchPolicyTo()" al termine della loro esecuzione.
+È anche invocabile esplicitamente dall'esterno
+(es. per il caricamento di una partita salvata).
+end note
+note top of SimulationEngine
+Per leggere lo stato aggiornato usare "getSnapshot()",
+mentre per forzare una notifica usare "notifyObservers()".
+end note
+note top of SimulationEngine
+Il Controller MVC comunica esclusivamente con questa
+classe (attraverso la sua interfaccia):
+nessun'altra classe del Model è mai esposta direttamente al Controller.
+end note
+note top of SimulationEngine : System Controller GRASP
+
+note top of SimulationEngine
+observers è un Set (non List) per prevenire che
+la stessa istanza di observer venga notificata
+più volte se registrata erroneamente più di una volta.
+end note
+
+'Il design è MVC MISTO, ossia è Smalltalk-80 per ogni 'notifica durante la partita, mentre per implementare
+'il "load" è stato usata un'architettura più controller-'centrica tipica dei nuovi modelli MVC (il sistema di load
+'si basa su "pull")
+
+
+record Snapshot <<record>> {
+    - budget : int
+    - population : int
+    - pollution : int
+    - happiness : int
+    - currentTick : int
+    - activePolicyType : PolicyType
+}
+note left of Snapshot
+Contiene le metriche (parametri) rilevanti che
+possono/devono cambiare all avanzare dei tick
+end note
+
+record CellData <<record>> {
+    - x : int
+    - y : int
+    - type : ElementType
+}
+
+record TickContribution <<record>> {
+    - budgetContribution : int
+    - populationContribution : int
+    - pollutionContribution : int
+    - happinessContribution : int
+}
+
+
+interface ICity <<interface>> {
+   + getCityState() : CityState
+   + getGrid() : Grid
+   + getActivePolicy() : Policy
+
+   + switchPolicyTo(type : PolicyType) : void
+}
+
+interface ISaveLoadManager <<interface>>
+
+class City {
+   - cityState : CityState
+   - grid : Grid
+   - activePolicy : Policy
+   --
+   + City(cityState : CityState, grid : Grid)
+}
+
+class CityState {
+
+    - budget : int
+    - population : int
+    - pollution : int
+    - happiness : int
+    - currentTick : int
+
+
+    + CityState(budget : int, population : int,
+pollution : int, happiness : int, currentTick : int)
+
+    + applyBudgetDelta(delta : int) : void
+    + applyPopulationDelta(delta : int) : void
+    + applyPollutionDelta(delta : int) : void
+    + applyHappinessDelta(delta : int) : void
+    + incrementTick() : void
+
+    + getBudget() : int
+    + getPopulation() : int
+    + getPollution() : int
+    + getHappiness() : int
+    + getCurrentTick() : int
+}
+
+
+class Grid
+class Cell
+interface ICityElement <<interface>>
+class ElementFactory
+enum ElementType <<enum>>
+
+interface Policy <<Strategy>> {
+
+    + getType() : PolicyType
+
+    + modifyBudgetDelta(baseBudgetDelta : int) : int
+    + modifyPopulationDelta(basePopulationDelta : int) : int
+    + modifyPollutionDelta(basePollutionDelta : int) : int
+    + modifyHappinessDelta(baseHappinessDelta : int) : int
+
+    --
+
+    {static} + applyPolicyDelta(baseDelta : int, policyDelta : int) : int
+}
+
+
+class PolicyFactory {
+    {static} + create(type : PolicyType) : Policy
+}
+
+
+enum PolicyType <<enum>>
+
+exception Exception <<exception>>
+
+exception InsufficientBudgetException <<exception>> {
+    + InsufficientBudgetException()
+}
+
+exception CellAlreadyOccupiedException <<exception>>
+
+exception InvalidPositionException <<exception>>
+
+' =========================================
+' RELATIONSHIPS
+' =========================================
+
+SimulationEngine "1" o-- "1" ICity
+SimulationEngine "1" ..> "*" Snapshot : «creates»
+SimulationEngine "1" ..> "*" CellData : «creates»
+SimulationEngine "1" o-- "*" ICityObserver
+SimulationEngine "1" o-- "1" ISaveLoadManager
+
+ICityObserver ..> Snapshot : «uses»
+ICityObserver ..> CellData : «uses»
+ICity <|.. City
+
+City "1" *-- "1" Grid : contains
+City "1" *-- "1" CityState : has
+City "1" o-- "1" Policy : activePolicy
+
+SimulationEngine "1" o-- "1" ElementFactory
+SimulationEngine ..> ElementType : «uses»
+SimulationEngine ..> PolicyType : «uses»
+SimulationEngine ..> ICityElement : «uses»
+SimulationEngine ..> Cell : «uses»
+SimulationEngine ..> Policy : «uses»
+SimulationEngine ..> InsufficientBudgetException : «throws»
+SimulationEngine ..> CellAlreadyOccupiedException : «throws»
+SimulationEngine ..> InvalidPositionException : «throws»
+SimulationEngine ..> CityState : «uses»
+SimulationEngine ..> Grid : «uses»
+SimulationEngine .> TickContribution : «creates»
+ISimulationEngine <|. SimulationEngine
+
+
+Grid "1" *-- "1..*" Cell : contains
+Cell "1" --> "0..1" ICityElement : contains
+
+ElementFactory ..> ICityElement : «creates»
+
+City ..> PolicyFactory : «uses»
+PolicyFactory ..> PolicyType : «uses»
+PolicyFactory ..> Policy : «creates»
+
+Exception <|-- InsufficientBudgetException
+Exception <|-- CellAlreadyOccupiedException
+Exception <|-- InvalidPositionException
+
+
+note right of SimulationEngine
+observers e' dichiarato Set e inizializzato come LinkedHashSet.
+load(path) sostituisce la City, invoca onGameLoaded() su ogni
+observer e poi notifyObservers().
+end note
+
+note bottom of ISimulationEngine
+placeElement propaga InvalidPositionException,
+CellAlreadyOccupiedException e InsufficientBudgetException.
+save/load propagano SaveLoadException.
+end note
+
+note top of ICityObserver
+update(...) deve essere implementato.
+
+onElementPlaced(...) e onGameLoaded()
+hanno una implementazione default no-op.
+end note
+
+@enduml

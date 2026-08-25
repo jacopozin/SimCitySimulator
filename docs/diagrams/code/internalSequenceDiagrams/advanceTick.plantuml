@@ -1,0 +1,57 @@
+@startuml
+
+title ISD - Advance Simulation Tick
+
+actor User
+
+participant "view : SimulationView" as View
+participant "controller : Controller" as Controller
+participant "engine : SimulationEngine" as Engine
+participant "grid : Grid" as Grid
+participant "policy : Policy" as Policy
+participant "state : CityState" as State
+participant "observers : ICityObserver[*]" as Observers
+
+
+User -> View : advance tick
+
+View -> Controller : advanceTick()
+activate Controller
+
+Controller -> Engine : advanceTick()
+activate Engine
+
+
+Engine -> Grid : getOccupiedCells()
+Grid --> Engine : occupiedCells
+
+
+loop for each occupied cell
+    Engine -> Engine : computeElementContribution(element)
+end
+
+note right of Engine
+Residential population growth
+is suppressed when no nearby
+PowerPlant is present.
+end note
+
+
+Engine -> Policy : modify tick deltas
+Policy --> Engine : modified deltas
+
+
+Engine -> State : apply tick deltas
+Engine -> State : incrementTick()
+
+
+Engine -> Observers : update(snapshot)
+
+
+Engine --> Controller : void
+deactivate Engine
+
+Controller --> View : void
+deactivate Controller
+
+@enduml

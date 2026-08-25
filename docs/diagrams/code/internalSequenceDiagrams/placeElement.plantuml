@@ -1,0 +1,61 @@
+@startuml
+
+title ISD - Place Element
+
+actor User
+
+participant "view : SimulationView" as View
+participant "controller : Controller" as Controller
+participant "engine : SimulationEngine" as Engine
+participant "factory : ElementFactory" as Factory
+participant "grid : Grid" as Grid
+participant "state : CityState" as State
+participant "observers : ICityObserver[*]" as Observers
+
+
+User -> View : place element
+
+View -> Controller : placeElement(x, y, type)
+activate Controller
+
+Controller -> Engine : placeElement(x, y, type)
+activate Engine
+
+
+Engine -> Factory : create(type)
+Factory --> Engine : element
+
+
+alt placement succeeds
+
+    Engine -> Grid : placeElement(x, y, element)
+    Grid --> Engine : void
+
+    Engine -> State : apply initial deltas
+
+    note right of State
+        Represents:
+        applyBudgetDelta(...)
+        applyPopulationDelta(...)
+        applyPollutionDelta(...)
+        applyHappinessDelta(...)
+    end note
+
+    Engine -> Observers : update(snapshot)
+    Engine -> Observers : onElementPlaced(cellData)
+
+    Engine --> Controller : void
+    Controller --> View : void
+
+else placement rejected
+
+    Engine --> Controller : placement exception
+    Controller --> View : GameActionException
+
+end
+
+
+deactivate Engine
+deactivate Controller
+
+@enduml

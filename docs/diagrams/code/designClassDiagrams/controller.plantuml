@@ -1,0 +1,128 @@
+@startuml
+skinparam backgroundColor #1e1e1e
+skinparam classBackgroundColor #2b2b2b
+skinparam classBorderColor #aaaaaa
+skinparam classFontColor #ffffff
+skinparam classAttributeFontColor #ffffff
+skinparam classMethodFontColor #ffffff
+skinparam arrowColor #ffffff
+skinparam classArrowFontColor #ffffff
+skinparam titleFontColor #ffffff
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D6C56E
+skinparam noteFontColor #1e1e1e
+skinparam ClassStereotypeFontColor LightGray
+skinparam shadowing false
+skinparam roundcorner 12
+hide empty members
+
+title Controller
+
+interface IController <<interface>> {
+  + initialize() : void
+
+  + advanceTick() : void
+  + placeElement(x:int, y:int, type:ElementType) : void
+  + switchPolicyTo(type:PolicyType) : void
+
+  + saveGame(path:String) : void
+  + loadGame(path:String) : List<CellData>
+
+  + registerObserver(observer:ICityObserver) : void
+  + removeObserver(observer:ICityObserver) : void
+}
+
+note top of IController
+La View dipende esclusivamente da questa interfaccia
+(oltre a "ICityObserver", per registrarsi).
+Nessuna classe della View conosce "SimulationEngine",
+"ICity"/"City" o altre classi concrete del Model.
+end note
+
+note left of IController
+Il metodo "loadGame(path)" restituisce List<CellData>
+DOPO aver notificato agli observers
+il successo del load e il cambio di metriche.
+end note
+
+class Controller {
+  - engine : ISimulationEngine
+  --
+  + Controller(engine:ISimulationEngine)
+
+  + initialize() : void
+
+  + advanceTick() : void
+  + placeElement(x:int, y:int, type:ElementType) : void
+  + switchPolicyTo(type:PolicyType) : void
+
+  + saveGame(path:String) : void
+  + loadGame(path:String) : List<CellData>
+
+  + registerObserver(observer:ICityObserver) : void
+  + removeObserver(observer:ICityObserver) : void
+}
+
+note right of Controller
+initialize() è invocato dal Bootstrap
+dopo che tutti gli observer sono stati
+registrati tramite registerObserver(...).
+
+Internamente richiama engine.notifyObservers()
+per fornire lo stato iniziale alla View.
+end note
+
+
+note left of Controller
+Le eccezioni del Model (InsufficientBudgetException,
+CellAlreadyOccupiedException, ecc.) vengono catturate e
+"wrappate" in GameActionException prima di raggiungere la View.
+La View non conosce né dipende da alcuna eccezione del Model.
+end note
+
+note bottom of Controller
+"loadGame()" ritorna List<CellData> invece di void.
+Evita di forzare un evento "bulk-restore" nel canale di
+ICityObserver, pensato per eventi incrementali. Si
+eviterebbe così lower cohesion sull'observer.
+Le metriche (Snapshot) restano invece sul canale push, invariato (MVC "misto")
+end note
+
+
+interface ISimulationEngine <<interface>>
+interface ICityObserver <<interface>>
+enum ElementType <<enum>>
+enum PolicyType <<enum>>
+record CellData <<record>>
+
+exception Exception <<exception>>
+exception GameActionException <<exception>> {
+     + GameActionException(message : String,
+cause : Throwable)
+}
+note left of GameActionException
+La View si limita catturare l'eccezione e
+a mostrare il messaggio.
+end note
+
+
+
+' =========================================
+' RELATIONSHIPS
+' =========================================
+
+IController <|.. Controller
+
+Controller "1" o-- "1" ISimulationEngine
+
+Controller ..> ElementType : «uses»
+Controller ..> PolicyType : «uses»
+Controller ..> ICityObserver : «uses»
+Controller ..> CellData : «uses»
+Controller ..> GameActionException : «throws»
+
+
+Exception <|-- GameActionException
+
+
+@enduml

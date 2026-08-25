@@ -1,0 +1,249 @@
+@startuml
+skinparam backgroundColor #1e1e1e
+skinparam classBackgroundColor #2b2b2b
+skinparam classBorderColor #aaaaaa
+skinparam classFontColor #ffffff
+skinparam classAttributeFontColor #ffffff
+skinparam classMethodFontColor #ffffff
+skinparam arrowColor #ffffff
+skinparam classArrowFontColor #ffffff
+skinparam titleFontColor #ffffff
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D6C56E
+skinparam noteFontColor #1e1e1e
+skinparam ClassStereotypeFontColor LightGray
+skinparam shadowing false
+skinparam roundcorner 12
+hide empty members
+
+title Policy - Strategy Pattern
+hide empty members
+
+
+' =========================================
+' POLICY TYPE
+' =========================================
+
+enum PolicyType <<enum>> {
+  NONE
+  ENVIRONMENTAL
+  INDUSTRIAL
+  --
+  - name : String
+  + getName() : String
+}
+
+' =========================================
+' STRATEGY
+' =========================================
+
+interface Policy <<Strategy>> {
+  + getType() : PolicyType
+
+  + modifyBudgetDelta(baseBudgetDelta:int) : int
+  + modifyPopulationDelta(basePopulationDelta:int) : int
+  + modifyPollutionDelta(basePollutionDelta:int) : int
+  + modifyHappinessDelta(baseHappinessDelta:int) : int
+
+  {static} + applyPolicyDelta(baseDelta:int, policyDelta:int) : int
+}
+
+' =========================================
+' CONCRETE STRATEGIES
+' =========================================
+
+class NonePolicy <<Concrete Strategy>> {
+    + getType() : PolicyType
+
+    + modifyBudgetDelta(baseBudgetDelta : int) : int
+    + modifyPopulationDelta(basePopulationDelta : int) : int
+    + modifyPollutionDelta(basePollutionDelta : int) : int
+    + modifyHappinessDelta(baseHappinessDelta : int) : int
+}
+
+
+class EnvironmentalPolicy <<Concrete Strategy>> {
+    {static} - BUDGET_DELTA : int = -10
+    {static} - POPULATION_DELTA : int = 2
+    {static} - POLLUTION_DELTA : int = -5
+    {static} - HAPPINESS_DELTA : int = 5
+
+    --
+
+    + getType() : PolicyType
+
+    + modifyBudgetDelta(baseBudgetDelta : int) : int
+    + modifyPopulationDelta(basePopulationDelta : int) : int
+    + modifyPollutionDelta(basePollutionDelta : int) : int
+    + modifyHappinessDelta(baseHappinessDelta : int) : int
+}
+
+
+class IndustrialPolicy <<Concrete Strategy>> {
+    {static} - BUDGET_DELTA : int = 20
+    {static} - POPULATION_DELTA : int = 5
+    {static} - POLLUTION_DELTA : int = 8
+    {static} - HAPPINESS_DELTA : int = -5
+
+    --
+
+    + getType() : PolicyType
+
+    + modifyBudgetDelta(baseBudgetDelta : int) : int
+    + modifyPopulationDelta(basePopulationDelta : int) : int
+    + modifyPollutionDelta(basePollutionDelta : int) : int
+    + modifyHappinessDelta(baseHappinessDelta : int) : int
+}
+
+
+' =========================================
+' FACTORY
+' =========================================
+
+
+class PolicyFactory <<Factory>> {
+  + PolicyFactory()
+  {static} + create(type:PolicyType) : Policy
+}
+
+interface ICity <<interface>> {
+  + getCityState() : CityState
+  + getGrid() : Grid
+  + getActivePolicy() : Policy
+  + switchPolicyTo(type:PolicyType) : void
+}
+
+' =========================================
+' CONTEXT
+' =========================================
+
+class City <<Context>> {
+  - cityState : CityState
+  - grid : Grid
+  - activePolicy : Policy
+  --
+  + City(cityState:CityState, grid:Grid)
+
+  + getCityState() : CityState
+  + getGrid() : Grid
+  + getActivePolicy() : Policy
+
+  + switchPolicyTo(type:PolicyType) : void
+}
+
+' =========================================
+' EXTERNAL CLASSES
+' =========================================
+
+class CityState
+class Grid
+' =========================================
+' NOTES
+' =========================================
+
+note right of Policy
+Strategy comune a tutte le policy.
+
+Ogni policy modifica i quattro effetti
+complessivi calcolati durante un tick:
+budget, population, pollution e happiness.
+
+applyPolicyDelta() somma il delta della Policy al delta di base.
+Il risultato può essere positivo, nullo o negativo.
+end note
+
+
+note right of PolicyFactory
+Centralizza la creazione delle
+Concrete Strategy.
+
+City dipende dall'astrazione Policy
+e delega alla factory la scelta
+dell'implementazione concreta.
+end note
+
+
+note left of City
+City è il Context dello Strategy Pattern.
+
+activePolicy contiene sempre una Strategy valida.
+
+L'assenza di una policy attiva è rappresentata
+da NonePolicy invece che da null.
+
+switchPolicyTo(...) sostituisce dinamicamente
+la Strategy usando PolicyFactory.
+end note
+
+
+note bottom of NonePolicy
+Rappresenta l'assenza di una policy attiva.
+
+Restituisce tutti i valori ricevuti
+senza modificarli.
+end note
+
+
+note bottom of EnvironmentalPolicy
+Effetti aggiuntivi per tick:
+
+Budget: -10
+Population: +2
+Pollution: -5
+Happiness: +5
+end note
+
+
+note bottom of IndustrialPolicy
+Effetti aggiuntivi per tick:
+
+Budget: +20
+Population: +5
+Pollution: +8
+Happiness: -5
+end note
+
+
+note right of CityState
+CityState è responsabile dei valori finali
+delle metriche della città.
+
+Gli invarianti dello stato finale
+vengono garantiti qui.
+end note
+
+' =========================================
+' RELATIONSHIPS
+' =========================================
+
+Policy <|.. NonePolicy
+Policy <|.. EnvironmentalPolicy
+Policy <|.. IndustrialPolicy
+ICity <|.. City
+
+City "1" *-- "1" CityState : has
+City "1" *-- "1" Grid : contains
+City "1" o-- "1" Policy : activePolicy
+City "1" ..> "1" PolicyFactory : uses
+
+City ..> PolicyType : «uses»
+
+PolicyFactory ..> PolicyType : «uses»
+PolicyFactory ..> Policy : «creates»
+PolicyFactory ..> NonePolicy : «creates»
+PolicyFactory ..> EnvironmentalPolicy : «creates»
+PolicyFactory ..> IndustrialPolicy : «creates»
+
+NonePolicy ..> PolicyType : «uses»
+EnvironmentalPolicy ..> PolicyType : «uses»
+IndustrialPolicy ..> PolicyType : «uses»
+
+EnvironmentalPolicy ..> Policy : «uses helper»
+IndustrialPolicy ..> Policy : «uses helper»
+
+
+note right of City
+Il costruttore imposta NonePolicy tramite PolicyFactory.
+switchPolicyTo(...) sostituisce la Strategy attiva.
+end note
+@enduml

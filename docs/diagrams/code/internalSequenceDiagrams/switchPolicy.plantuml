@@ -1,0 +1,42 @@
+@startuml
+
+title ISD - Switch Policy
+
+actor User
+
+participant "view : SimulationView" as View
+participant "controller : Controller" as Controller
+participant "engine : SimulationEngine" as Engine
+participant "city : City" as City
+participant "PolicyFactory" as Factory
+participant "observers : ICityObserver[*]" as Observers
+
+
+User -> View : switch policy
+
+View -> Controller : switchPolicyTo(type)
+activate Controller
+
+Controller -> Engine : switchPolicyTo(type)
+activate Engine
+
+Engine -> City : switchPolicyTo(type)
+activate City
+
+City -> Factory : create(type)
+Factory --> City : policy
+
+City --> Engine : void
+deactivate City
+
+
+Engine -> Observers : update(snapshot)
+
+
+Engine --> Controller : void
+deactivate Engine
+
+Controller --> View : void
+deactivate Controller
+
+@enduml
