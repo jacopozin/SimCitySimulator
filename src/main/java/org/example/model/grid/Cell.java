@@ -53,16 +53,6 @@ public class Cell {
         else this.element = element;
     }
 
-    // NON AVENDO IMPLEMENTATO IL SISTEMA DI RIMOZIONE, NON HA SENSO TENERLO
-
-    // RIMUOVE IL CityElement ASSOCIATO ALLA CELLA (SE LA CELLA È VUOTA, LANCIA UN'ECCEZIONE)
-    /*public ICityElement removeElement() throws CellIsEmptyException {
-        if(this.isEmpty()) throw new CellIsEmptyException();
-        ICityElement old = this.element;
-        emptyElement();
-        return old;
-    }*/
-
     private void emptyElement(){
         this.element = null;
     }
