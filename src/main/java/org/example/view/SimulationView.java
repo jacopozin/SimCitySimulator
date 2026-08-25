@@ -333,7 +333,7 @@ public class SimulationView implements ICityObserver {
 
     // Save e load
     public boolean onLoadGameButtonClicked() {
-        File selectedFile = loadFileChooser.showOpenDialog(null);
+        File selectedFile = loadFileChooser.showOpenDialog(navigator.getStage());
         String path;
 
         if (selectedFile != null) {
@@ -459,7 +459,7 @@ public class SimulationView implements ICityObserver {
 
     public void onSaveGameButtonClicked() {
         saveFileChooser.setInitialFileName("save.json");
-        File file = saveFileChooser.showSaveDialog(null);
+        File file = saveFileChooser.showSaveDialog(navigator.getStage());
 
         if(file == null) {
             return;

@@ -14,6 +14,11 @@ public class SceneNavigator {
         this.stage = stage;
     }
 
+    public Stage getStage()
+    {
+        return stage;
+    }
+
     public void setScenes(Parent menuView, Parent simulationView) {
         this.menuView = menuView;
         this.simulationView = simulationView;
