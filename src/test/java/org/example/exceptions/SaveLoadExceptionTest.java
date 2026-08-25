@@ -9,24 +9,10 @@ class SaveLoadExceptionTest {
 
     @Test
     void constructorShouldPreserveMessageAndCause() {
+        RuntimeException cause = new RuntimeException("original cause");
+        SaveLoadException exception = new SaveLoadException("save/load failed", cause);
 
-        RuntimeException cause =
-                new RuntimeException("original cause");
-
-        SaveLoadException exception =
-                new SaveLoadException(
-                        "save/load failed",
-                        cause
-                );
-
-        assertEquals(
-                "save/load failed",
-                exception.getMessage()
-        );
-
-        assertSame(
-                cause,
-                exception.getCause()
-        );
+        assertEquals("save/load failed", exception.getMessage());
+        assertSame(cause, exception.getCause());
     }
 }

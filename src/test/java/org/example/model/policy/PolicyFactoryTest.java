@@ -34,9 +34,6 @@ class PolicyFactoryTest {
 
     @Test
     void nullTypeShouldThrowNullPointerException() {
-        assertThrows(
-                NullPointerException.class,
-                () -> PolicyFactory.create(null)
-        );
+        assertThrows(NullPointerException.class, () -> PolicyFactory.create(null));
     }
 }

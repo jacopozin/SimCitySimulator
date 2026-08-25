@@ -18,14 +18,9 @@ class PolicyStrategyTest {
         Policy environmentalPolicy = new EnvironmentalPolicy();
         Policy industrialPolicy = new IndustrialPolicy();
 
-        int noneResult =
-                nonePolicy.modifyBudgetDelta(baseBudgetDelta);
-
-        int environmentalResult =
-                environmentalPolicy.modifyBudgetDelta(baseBudgetDelta);
-
-        int industrialResult =
-                industrialPolicy.modifyBudgetDelta(baseBudgetDelta);
+        int noneResult = nonePolicy.modifyBudgetDelta(baseBudgetDelta);
+        int environmentalResult = environmentalPolicy.modifyBudgetDelta(baseBudgetDelta);
+        int industrialResult = industrialPolicy.modifyBudgetDelta(baseBudgetDelta);
 
         assertEquals(20, noneResult);
         assertEquals(10, environmentalResult);

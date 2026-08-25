@@ -8,25 +8,16 @@ class PolicyTypeTest {
 
     @Test
     void noneShouldReturnCorrectName() {
-        assertEquals(
-                "No Active Policy",
-                PolicyType.NONE.getName()
-        );
+        assertEquals("No Active Policy", PolicyType.NONE.getName());
     }
 
     @Test
     void environmentalShouldReturnCorrectName() {
-        assertEquals(
-                "Environmental Policy",
-                PolicyType.ENVIRONMENTAL.getName()
-        );
+        assertEquals("Environmental Policy", PolicyType.ENVIRONMENTAL.getName());
     }
 
     @Test
     void industrialShouldReturnCorrectName() {
-        assertEquals(
-                "Industrial Policy",
-                PolicyType.INDUSTRIAL.getName()
-        );
+        assertEquals("Industrial Policy", PolicyType.INDUSTRIAL.getName());
     }
 }

@@ -2,7 +2,7 @@
 <html xmlns:str="http://exslt.org/strings" xmlns="http://www.w3.org/1999/xhtml">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Test Results &mdash; java in SimCitySimulator</title>
+        <title>Unit Test Results &mdash; java in SimCitySimulator</title>
         <style type="text/css">
           html {
             height: 100%
@@ -572,9 +572,9 @@ jQuery.cookie = function(name, value, options) {
     <body>
         <div id="container">
             <div id="header">
-                <div class="time" xmlns="">1.36 s</div>
+                <div class="time" xmlns="">1.56 s</div>
                 <h1>
-                    java in SimCitySimulator: <strong><span class="total" xmlns="http://www.w3.org/1999/xhtml">251 total, </span><span class="passed">251 passed</span></strong>
+                    java in SimCitySimulator: <strong><span class="total" xmlns="http://www.w3.org/1999/xhtml">255 total, </span><span class="passed">255 passed</span></strong>
                 </h1>
                 <div id="treecontrol">
                     <ul>
@@ -593,7 +593,7 @@ jQuery.cookie = function(name, value, options) {
                 <ul id="tree">
                     <li xmlns="" class="level top open">
                         <span><em class="time">
-                                <div class="time">28 ms</div>
+                                <div class="time">26 ms</div>
                             </em>CellTest</span>
                         <ul>
                             <li class="level test">
@@ -603,7 +603,7 @@ jQuery.cookie = function(name, value, options) {
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">2 ms</div>
+                                        <div class="time">4 ms</div>
                                     </em><em class="status">passed</em>settingValidElementOnOccupiedCellDoesNotOverwriteExistingElement()</span>
                             </li>
                             <li class="level test">
@@ -611,13 +611,11 @@ jQuery.cookie = function(name, value, options) {
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">2 ms</div>
+                                        <div class="time">1 ms</div>
                                     </em><em class="status">passed</em>settingNullElementOnOccupiedCellThrowsNullPointerException()</span>
                             </li>
                             <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>constructorStoresGivenCoordinates()</span>
+                                <span><em class="time"></em><em class="status">passed</em>constructorStoresGivenCoordinates()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time"></em><em class="status">passed</em>settingValidElementOnOccupiedCellThrowsException()</span>
@@ -626,17 +624,13 @@ jQuery.cookie = function(name, value, options) {
                                 <span><em class="time"></em><em class="status">passed</em>settingNullElementThrowsNullPointerException()</span>
                             </li>
                             <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>settingValidElementOnEmptyCellStoresIt()</span>
+                                <span><em class="time"></em><em class="status">passed</em>settingValidElementOnEmptyCellStoresIt()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time"></em><em class="status">passed</em>newCellIsEmpty()</span>
                             </li>
                             <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>newCellHasNoElement()</span>
+                                <span><em class="time"></em><em class="status">passed</em>newCellHasNoElement()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time"></em><em class="status">passed</em>settingValidElementOnEmptyCellMakesItNonEmpty()</span>
@@ -645,7 +639,7 @@ jQuery.cookie = function(name, value, options) {
                     </li>
                     <li class="level top open">
                         <span><em class="time">
-                                <div class="time">1 ms</div>
+                                <div class="time">2 ms</div>
                             </em>CommercialTest</span>
                         <ul>
                             <li class="level test">
@@ -660,82 +654,20 @@ jQuery.cookie = function(name, value, options) {
                                 <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
                             </li>
                             <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>isABuilding()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
-                        <span><em class="time">
-                                <div class="time">27 ms</div>
-                            </em>ElementTypeTest</span>
-                        <ul>
-                            <li class="level suite open">
-                                <span><em class="time">
-                                        <div class="time">26 ms</div>
-                                    </em>elementTypeHasExpectedDisplayName(ElementType, String)</span>
-                                <ul>
-                                    <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">26 ms</div>
-                                            </em><em class="status">passed</em>RESIDENTIAL -&gt; "Residential House"</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>INDUSTRIAL -&gt; "Industrial Factory"</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>COMMERCIAL -&gt; "Commercial Shop"</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>PARK -&gt; "Park"</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>ROAD -&gt; "Road"</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>POWER_PLANT -&gt; "Power Plant"</span>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="level suite open">
                                 <span><em class="time">
                                         <div class="time">1 ms</div>
-                                    </em>everyElementTypeHasNonEmptyDisplayName(ElementType)</span>
-                                <ul>
-                                    <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">1 ms</div>
-                                            </em><em class="status">passed</em>RESIDENTIAL has a non-empty display name</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>INDUSTRIAL has a non-empty display name</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>COMMERCIAL has a non-empty display name</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>PARK has a non-empty display name</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>ROAD has a non-empty display name</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>POWER_PLANT has a non-empty display name</span>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>enumContainsExactlySixTypes()</span>
+                                    </em><em class="status">passed</em>isABuilding()</span>
                             </li>
                         </ul>
                     </li>
                     <li class="level top open">
                         <span><em class="time">
-                                <div class="time">2 ms</div>
+                                <div class="time">4 ms</div>
                             </em>CityTest</span>
                         <ul>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">2 ms</div>
+                                        <div class="time">3 ms</div>
                                     </em><em class="status">passed</em>switchPolicyToNoneShouldRestoreNoActivePolicy()</span>
                             </li>
                             <li class="level test">
@@ -751,13 +683,15 @@ jQuery.cookie = function(name, value, options) {
                                 <span><em class="time"></em><em class="status">passed</em>constructorShouldStoreCityState()</span>
                             </li>
                             <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>switchPolicyToIndustrialShouldChangeActivePolicy()</span>
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>switchPolicyToIndustrialShouldChangeActivePolicy()</span>
                             </li>
                         </ul>
                     </li>
                     <li class="level top open">
                         <span><em class="time">
-                                <div class="time">14 ms</div>
+                                <div class="time">43 ms</div>
                             </em>GridTest</span>
                         <ul>
                             <li class="level test">
@@ -767,19 +701,21 @@ jQuery.cookie = function(name, value, options) {
                                 <span><em class="time"></em><em class="status">passed</em>nearbyCellsOfCenterCellReturnsEightCells()</span>
                             </li>
                             <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>getAllElementsContainsPlacedElements()</span>
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>getAllElementsContainsPlacedElements()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time"></em><em class="status">passed</em>getAllElementsIsEmptyOnEmptyGrid()</span>
                             </li>
                             <li class="level suite open">
                                 <span><em class="time">
-                                        <div class="time">7 ms</div>
+                                        <div class="time">30 ms</div>
                                     </em>getCellAtInvalidPositionThrowsException(int, int)</span>
                                 <ul>
                                     <li class="level test">
                                         <span><em class="time">
-                                                <div class="time">7 ms</div>
+                                                <div class="time">30 ms</div>
                                             </em><em class="status">passed</em>getCellAt(-1, 2) throws InvalidPositionException</span>
                                     </li>
                                     <li class="level test">
@@ -853,10 +789,14 @@ jQuery.cookie = function(name, value, options) {
                                 <span><em class="time"></em><em class="status">passed</em>nearbyCellsOfEdgeCellReturnsFiveCells()</span>
                             </li>
                             <li class="level suite open">
-                                <span><em class="time"></em>getCellAtValidPositionReturnsCorrectCell(int, int)</span>
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em>getCellAtValidPositionReturnsCorrectCell(int, int)</span>
                                 <ul>
                                     <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>getCellAt(4, 3) returns cell with matching coordinates</span>
+                                        <span><em class="time">
+                                                <div class="time">1 ms</div>
+                                            </em><em class="status">passed</em>getCellAt(4, 3) returns cell with matching coordinates</span>
                                     </li>
                                     <li class="level test">
                                         <span><em class="time"></em><em class="status">passed</em>getCellAt(0, 0) returns cell with matching coordinates</span>
@@ -873,7 +813,9 @@ jQuery.cookie = function(name, value, options) {
                                 </ul>
                             </li>
                             <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>constructorCreatesAllCellsEmpty()</span>
+                                <span><em class="time">
+                                        <div class="time">4 ms</div>
+                                    </em><em class="status">passed</em>constructorCreatesAllCellsEmpty()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time"></em><em class="status">passed</em>getOccupiedCellsIsEmptyOnEmptyGrid()</span>
@@ -911,16 +853,652 @@ jQuery.cookie = function(name, value, options) {
                         </ul>
                     </li>
                     <li class="level top open">
-                        <span><em class="time"></em>PolicyTypeTest</span>
+                        <span><em class="time">
+                                <div class="time">2 ms</div>
+                            </em>PolicyTypeTest</span>
                         <ul>
                             <li class="level test">
                                 <span><em class="time"></em><em class="status">passed</em>industrialShouldReturnCorrectName()</span>
                             </li>
                             <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>environmentalShouldReturnCorrectName()</span>
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>environmentalShouldReturnCorrectName()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time"></em><em class="status">passed</em>noneShouldReturnCorrectName()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time"></em>CellAlreadyOccupiedExceptionTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>constructorShouldSetFixedMessage()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time">
+                                <div class="time">9 ms</div>
+                            </em>CityStateTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>happinessCanExceedOneHundred()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>happinessCannotBecomeNegative()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>applyBudgetDeltaShouldUpdateBudget()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>applyPollutionDeltaShouldUpdatePollution()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>constructorShouldInitializeStateCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">3 ms</div>
+                                    </em><em class="status">passed</em>populationCannotBecomeNegative()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>budgetCannotBecomeNegative()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>pollutionCanExceedOneHundred()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>applyHappinessDeltaShouldUpdateHappiness()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>pollutionCannotBecomeNegative()</span>
+                            </li>
+                            <li class="level suite open">
+                                <span><em class="time">
+                                        <div class="time">6 ms</div>
+                                    </em>constructorWithNegativeParameterThrowsException(String, int, int, int, int, int)</span>
+                                <ul>
+                                    <li class="level test">
+                                        <span><em class="time">
+                                                <div class="time">6 ms</div>
+                                            </em><em class="status">passed</em>constructor with negative budget throws IllegalArgumentException</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative population throws IllegalArgumentException</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative pollution throws IllegalArgumentException</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative happiness throws IllegalArgumentException</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative tick throws IllegalArgumentException</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>applyPopulationDeltaShouldUpdatePopulation()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>incrementTickShouldIncrementCurrentTick()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time">
+                                <div class="time">1 ms</div>
+                            </em>IndustrialPolicyTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>populationShouldIncreaseByFive()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>happinessBelowReductionShouldBecomeNegative()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>zeroHappinessDeltaShouldBecomeNegative()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>negativeHappinessDeltaShouldBeMadeMoreNegative()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>happinessAboveReductionShouldBeReducedNormally()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>happinessEqualToReductionShouldBecomeZero()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>pollutionShouldIncreaseByEightPoints()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>getTypeShouldReturnIndustrial()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>budgetShouldIncreaseByTwenty()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time"></em>PowerPlantTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>isAnInfrastructure()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasPowerPlantType()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time">
+                                <div class="time">2 ms</div>
+                            </em>PolicyFactoryTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>environmentalTypeShouldCreateEnvironmentalPolicy()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>noneTypeShouldCreateNonePolicy()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>industrialTypeShouldCreateIndustrialPolicy()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>nullTypeShouldThrowNullPointerException()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time"></em>ResidentialTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasResidentialType()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>isABuilding()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time">
+                                <div class="time">953 ms</div>
+                            </em>SimulationEngineTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">764 ms</div>
+                                    </em><em class="status">passed</em>loadPropagatesSaveLoadException()</span>
+                                <ul>
+                                    <li class="text">
+                                        <span class="stderr">Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3<br/>WARNING: A Java agent has been loaded dynamically (C:\Users\User\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar)<br/>WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning<br/>WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information<br/>WARNING: Dynamic loading of agents will be disallowed by default in a future release<br/>OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended<br/></span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">9 ms</div>
+                                    </em><em class="status">passed</em>placeElementNotifiesObserverOnElementPlaced()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>switchPolicyToNotifiesObserversWithUpdatedPolicy()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>saveDelegatesToSaveLoadManager()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>loadDoesNotNotifyObserversWhenExceptionIsThrown()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">3 ms</div>
+                                    </em><em class="status">passed</em>loadReplacesActivePolicy()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">24 ms</div>
+                                    </em><em class="status">passed</em>advanceTickAppliesElementContributionsToCityState()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>placeElementOnValidPositionUpdatesGrid()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>advanceTickAllowsPopulationDeclineForResidentialWithoutNearbyPowerPlant()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">5 ms</div>
+                                    </em><em class="status">passed</em>loadCallsOnGameLoadedBeforeNotifyObservers()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>notifyObserversDoesNotThrowWhenNoObserversRegistered()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>removedObserverIsNotNotified()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>loadReplacesCurrentCityWithAllValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>advanceTickBlocksPopulationGrowthForResidentialWithoutNearbyPowerPlant()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeDoesNotChangePolicy()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>placeElementWithBudgetExactlyEqualToCostSucceeds()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>registeringObserverTwiceNotifiesOnGameLoadedOnce()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeDoesNotNotifyObservers()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>constructorThrowsWhenCityIsNull()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadDoesNotChangeActivePolicyWhenExceptionIsThrown()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>advanceTickNotifiesObservers()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeThrowsException()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>placeElementNotifiesObserversUpdate()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>placeElementAppliesBaseEffectsToCityState()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>getSnapshotReturnsCurrentCityStateValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">3 ms</div>
+                                    </em><em class="status">passed</em>advanceTickSumsContributionsFromMultipleElements()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>constructorThrowsWhenElementFactoryIsNull()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">3 ms</div>
+                                    </em><em class="status">passed</em>advanceTickAllowsPopulationGrowthForResidentialWithNearbyPowerPlant()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>loadNotifiesOnGameLoadedToAllRegisteredObservers()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>notifyObserversCallsUpdateOnEachRegisteredObserver()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">50 ms</div>
+                                    </em><em class="status">passed</em>advanceTickAppliesActivePolicyToAccumulatedDeltas()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>switchPolicyToChangesActivePolicy()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>constructorThrowsWhenSaveLoadManagerIsNull()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>registeringSameObserverTwiceNotifiesElementPlacementOnce()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>placeElementWithNullTypeThrowsException()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadReplacesCurrentGrid()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>placeElementOnOccupiedCellThrowsExceptionAndDoesNotNotify()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadNotifiesObserversWithNewState()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>advanceTickDoesNotAllowResidentialGrowthWithDistantPowerPlant()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadDoesNotChangeGridWhenExceptionIsThrown()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>registeringSameObserverTwiceNotifiesItOnce()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadDoesNotReplaceCityValuesWhenExceptionIsThrown()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>registeringNullObserverThrowsException()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>savePropagatesSaveLoadException()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>advanceTickIncrementsCurrentTick()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>advanceTickAppliesPolicyEvenWithNoOccupiedCells()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">52 ms</div>
+                                    </em><em class="status">passed</em>placeElementWithInsufficientBudgetThrowsException()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>getOccupiedCellsDataReturnsCorrectCellData()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>placeElementOnInvalidPositionThrowsException()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time"></em>IndustrialTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasIndustrialType()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>isABuilding()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time"></em>ParkTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>isAnInfrastructure()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasParkType()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time"></em>NonePolicyTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>negativeValuesShouldRemainUnchanged()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>positiveValuesShouldRemainUnchanged()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>zeroValuesShouldRemainUnchanged()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>getTypeShouldReturnNone()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time">
+                                <div class="time">52 ms</div>
+                            </em>ControllerTest</span>
+                        <ul>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">32 ms</div>
+                                    </em><em class="status">passed</em>loadGameDoNotCreateListWhenThrows()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadGameReturnsTheCorrectList()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>placeElementWrapsInsufficientBudgetExceptionCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeThrows()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadGameWrapsSaveLoadExceptionCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>placeElementWrapsCellAlreadyOccupiedExceptionCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>switchPolicyToDelegatesEvenWithNull()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>initializeNotifyTheObservers()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>removeObserverDelegatesCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>placeElementDelegatesCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>saveGameWrapsSaveLoadExceptionCorrectly()</span>
+                            </li>
+                            <li class="level suite open">
+                                <span><em class="time">
+                                        <div class="time">5 ms</div>
+                                    </em>switchPolicyToDelegatesCorrectly(PolicyType)</span>
+                                <ul>
+                                    <li class="level test">
+                                        <span><em class="time">
+                                                <div class="time">3 ms</div>
+                                            </em><em class="status">passed</em>NONE policy delegated correctly</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time">
+                                                <div class="time">1 ms</div>
+                                            </em><em class="status">passed</em>ENVIRONMENTAL policy delegated correctly</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time">
+                                                <div class="time">1 ms</div>
+                                            </em><em class="status">passed</em>INDUSTRIAL policy delegated correctly</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>registerObserverDelegatesCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>constructorThrowsWhenEngineIsNull()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>saveGameDelegatesCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>advanceTickDelegatesCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em><em class="status">passed</em>placeElementWrapsInvalidPositionExceptionCorrectly()</span>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time">
+                                        <div class="time">1 ms</div>
+                                    </em><em class="status">passed</em>loadGameDelegatesCorrectly()</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="level top open">
+                        <span><em class="time">
+                                <div class="time">4 ms</div>
+                            </em>ElementTypeTest</span>
+                        <ul>
+                            <li class="level suite open">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em>elementTypeHasExpectedDisplayName(ElementType, String)</span>
+                                <ul>
+                                    <li class="level test">
+                                        <span><em class="time">
+                                                <div class="time">2 ms</div>
+                                            </em><em class="status">passed</em>RESIDENTIAL -&gt; "Residential House"</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>INDUSTRIAL -&gt; "Industrial Factory"</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>COMMERCIAL -&gt; "Commercial Shop"</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>PARK -&gt; "Park"</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>ROAD -&gt; "Road"</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>POWER_PLANT -&gt; "Power Plant"</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="level suite open">
+                                <span><em class="time">
+                                        <div class="time">2 ms</div>
+                                    </em>everyElementTypeHasNonEmptyDisplayName(ElementType)</span>
+                                <ul>
+                                    <li class="level test">
+                                        <span><em class="time">
+                                                <div class="time">2 ms</div>
+                                            </em><em class="status">passed</em>RESIDENTIAL has a non-empty display name</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>INDUSTRIAL has a non-empty display name</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>COMMERCIAL has a non-empty display name</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>PARK has a non-empty display name</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>ROAD has a non-empty display name</span>
+                                    </li>
+                                    <li class="level test">
+                                        <span><em class="time"></em><em class="status">passed</em>POWER_PLANT has a non-empty display name</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="level test">
+                                <span><em class="time"></em><em class="status">passed</em>enumContainsExactlySixTypes()</span>
                             </li>
                         </ul>
                     </li>
@@ -950,141 +1528,16 @@ jQuery.cookie = function(name, value, options) {
                         </ul>
                     </li>
                     <li class="level top open">
-                        <span><em class="time">
-                                <div class="time">5 ms</div>
-                            </em>CityStateTest</span>
+                        <span><em class="time"></em>InsufficientBudgetExceptionTest</span>
                         <ul>
                             <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>happinessCanExceedOneHundred()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>happinessCannotBecomeNegative()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>applyBudgetDeltaShouldUpdateBudget()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>applyPollutionDeltaShouldUpdatePollution()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>constructorShouldInitializeStateCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>populationCannotBecomeNegative()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>budgetCannotBecomeNegative()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>pollutionCanExceedOneHundred()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>applyHappinessDeltaShouldUpdateHappiness()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>pollutionCannotBecomeNegative()</span>
-                            </li>
-                            <li class="level suite open">
-                                <span><em class="time">
-                                        <div class="time">5 ms</div>
-                                    </em>constructorWithNegativeParameterThrowsException(String, int, int, int, int, int)</span>
-                                <ul>
-                                    <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">5 ms</div>
-                                            </em><em class="status">passed</em>constructor with negative budget throws IllegalArgumentException</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative population throws IllegalArgumentException</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative pollution throws IllegalArgumentException</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative happiness throws IllegalArgumentException</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>constructor with negative tick throws IllegalArgumentException</span>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>applyPopulationDeltaShouldUpdatePopulation()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>incrementTickShouldIncrementCurrentTick()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
-                        <span><em class="time"></em>IndustrialPolicyTest</span>
-                        <ul>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>populationShouldIncreaseByFive()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>happinessBelowReductionShouldBecomeNegative()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>zeroHappinessDeltaShouldBecomeNegative()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>negativeHappinessDeltaShouldBeMadeMoreNegative()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>happinessAboveReductionShouldBeReducedNormally()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>happinessEqualToReductionShouldBecomeZero()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>pollutionShouldIncreaseByEightPoints()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>getTypeShouldReturnIndustrial()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>budgetShouldIncreaseByTwenty()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
-                        <span><em class="time"></em>PowerPlantTest</span>
-                        <ul>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>isAnInfrastructure()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasPowerPlantType()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
-                        <span><em class="time"></em>PolicyFactoryTest</span>
-                        <ul>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>environmentalTypeShouldCreateEnvironmentalPolicy()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>noneTypeShouldCreateNonePolicy()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>industrialTypeShouldCreateIndustrialPolicy()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>nullTypeShouldThrowNullPointerException()</span>
+                                <span><em class="time"></em><em class="status">passed</em>constructorShouldSetFixedMessage()</span>
                             </li>
                         </ul>
                     </li>
                     <li class="level top open">
                         <span><em class="time">
-                                <div class="time">2 ms</div>
+                                <div class="time">1 ms</div>
                             </em>ElementFactoryTest</span>
                         <ul>
                             <li class="level suite open">
@@ -1093,9 +1546,7 @@ jQuery.cookie = function(name, value, options) {
                                     </em>createNeverReturnsNull(ElementType)</span>
                                 <ul>
                                     <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">1 ms</div>
-                                            </em><em class="status">passed</em>create(RESIDENTIAL) never returns null</span>
+                                        <span><em class="time"></em><em class="status">passed</em>create(RESIDENTIAL) never returns null</span>
                                     </li>
                                     <li class="level test">
                                         <span><em class="time"></em><em class="status">passed</em>create(INDUSTRIAL) never returns null</span>
@@ -1110,7 +1561,9 @@ jQuery.cookie = function(name, value, options) {
                                         <span><em class="time"></em><em class="status">passed</em>create(ROAD) never returns null</span>
                                     </li>
                                     <li class="level test">
-                                        <span><em class="time"></em><em class="status">passed</em>create(POWER_PLANT) never returns null</span>
+                                        <span><em class="time">
+                                                <div class="time">1 ms</div>
+                                            </em><em class="status">passed</em>create(POWER_PLANT) never returns null</span>
                                     </li>
                                 </ul>
                             </li>
@@ -1118,14 +1571,10 @@ jQuery.cookie = function(name, value, options) {
                                 <span><em class="time"></em><em class="status">passed</em>createWithNullTypeThrowsNullPointerException()</span>
                             </li>
                             <li class="level suite open">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em>createReturnsCorrectConcreteClass(ElementType, Class)</span>
+                                <span><em class="time"></em>createReturnsCorrectConcreteClass(ElementType, Class)</span>
                                 <ul>
                                     <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">1 ms</div>
-                                            </em><em class="status">passed</em>create(RESIDENTIAL) returns an instance of class org.example.model.grid.element.building.Residential</span>
+                                        <span><em class="time"></em><em class="status">passed</em>create(RESIDENTIAL) returns an instance of class org.example.model.grid.element.building.Residential</span>
                                     </li>
                                     <li class="level test">
                                         <span><em class="time"></em><em class="status">passed</em>create(INDUSTRIAL) returns an instance of class org.example.model.grid.element.building.Industrial</span>
@@ -1147,55 +1596,38 @@ jQuery.cookie = function(name, value, options) {
                         </ul>
                     </li>
                     <li class="level top open">
-                        <span><em class="time"></em>ResidentialTest</span>
-                        <ul>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasResidentialType()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>isABuilding()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
                         <span><em class="time">
-                                <div class="time">356 ms</div>
+                                <div class="time">464 ms</div>
                             </em>SaveLoadManagerTest</span>
                         <ul>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">259 ms</div>
+                                        <div class="time">283 ms</div>
                                     </em><em class="status">passed</em>saveThenLoadShouldRoundTripCityStateExactly()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">7 ms</div>
+                                        <div class="time">18 ms</div>
                                     </em><em class="status">passed</em>loadFromFileShouldThrowSaveLoadExceptionWhenActivePolicyTypeIsExplicitlyNull()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">8 ms</div>
+                                        <div class="time">15 ms</div>
                                     </em><em class="status">passed</em>saveThenLoadShouldRoundTripActivePolicy()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">5 ms</div>
+                                        <div class="time">15 ms</div>
                                     </em><em class="status">passed</em>saveToFileShouldWriteCityStatePolicyAndCellsToJson()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">4 ms</div>
+                                        <div class="time">5 ms</div>
                                     </em><em class="status">passed</em>saveToFileShouldCreateFileAtGivenPath()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">5 ms</div>
+                                        <div class="time">13 ms</div>
                                     </em><em class="status">passed</em>loadFromFileShouldThrowSaveLoadExceptionWhenBudgetIsNegative()</span>
                             </li>
                             <li class="level test">
@@ -1205,7 +1637,7 @@ jQuery.cookie = function(name, value, options) {
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">7 ms</div>
+                                        <div class="time">15 ms</div>
                                     </em><em class="status">passed</em>saveThenLoadShouldDefaultToNonePolicyWhenNeverSwitched()</span>
                             </li>
                             <li class="level test">
@@ -1235,22 +1667,22 @@ jQuery.cookie = function(name, value, options) {
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">5 ms</div>
+                                        <div class="time">11 ms</div>
                                     </em><em class="status">passed</em>loadFromFileShouldThrowSaveLoadExceptionWhenJsonIsMalformed()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">6 ms</div>
+                                        <div class="time">7 ms</div>
                                     </em><em class="status">passed</em>saveThenLoadShouldRoundTripEmptyGridWithNoElements()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">5 ms</div>
+                                        <div class="time">11 ms</div>
                                     </em><em class="status">passed</em>loadFromFileShouldThrowSaveLoadExceptionWhenCityStateFieldIsMissing()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">7 ms</div>
+                                        <div class="time">13 ms</div>
                                     </em><em class="status">passed</em>saveThenLoadShouldRoundTripPlacedElementsAndTheirPositions()</span>
                             </li>
                             <li class="level test">
@@ -1260,22 +1692,22 @@ jQuery.cookie = function(name, value, options) {
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">5 ms</div>
+                                        <div class="time">11 ms</div>
                                     </em><em class="status">passed</em>loadFromFileShouldThrowSaveLoadExceptionWhenPolicyTypeIsNumericInsteadOfName()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">5 ms</div>
+                                        <div class="time">13 ms</div>
                                     </em><em class="status">passed</em>loadFromFileShouldThrowSaveLoadExceptionWhenTwoCellsShareTheSamePosition()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">1 ms</div>
+                                        <div class="time">2 ms</div>
                                     </em><em class="status">passed</em>constructorShouldThrowWhenElementFactoryIsNull()</span>
                             </li>
                             <li class="level test">
                                 <span><em class="time">
-                                        <div class="time">5 ms</div>
+                                        <div class="time">10 ms</div>
                                     </em><em class="status">passed</em>loadFromFileShouldThrowSaveLoadExceptionWhenCellPositionIsOutOfGridBounds()</span>
                             </li>
                         </ul>
@@ -1325,264 +1757,10 @@ jQuery.cookie = function(name, value, options) {
                         </ul>
                     </li>
                     <li class="level top open">
-                        <span><em class="time">
-                                <div class="time">869 ms</div>
-                            </em>SimulationEngineTest</span>
+                        <span><em class="time"></em>GameActionExceptionTest</span>
                         <ul>
                             <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">653 ms</div>
-                                    </em><em class="status">passed</em>loadPropagatesSaveLoadException()</span>
-                                <ul>
-                                    <li class="text">
-                                        <span class="stderr">Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3<br/>WARNING: A Java agent has been loaded dynamically (C:\Users\User\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar)<br/>WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning<br/>WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information<br/>WARNING: Dynamic loading of agents will be disallowed by default in a future release<br/>OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended<br/></span>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">9 ms</div>
-                                    </em><em class="status">passed</em>placeElementNotifiesObserverOnElementPlaced()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>switchPolicyToNotifiesObserversWithUpdatedPolicy()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>saveDelegatesToSaveLoadManager()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>loadDoesNotNotifyObserversWhenExceptionIsThrown()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">4 ms</div>
-                                    </em><em class="status">passed</em>loadReplacesActivePolicy()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">29 ms</div>
-                                    </em><em class="status">passed</em>advanceTickAppliesElementContributionsToCityState()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>placeElementOnValidPositionUpdatesGrid()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>advanceTickAllowsPopulationDeclineForResidentialWithoutNearbyPowerPlant()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">5 ms</div>
-                                    </em><em class="status">passed</em>loadCallsOnGameLoadedBeforeNotifyObservers()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>notifyObserversDoesNotThrowWhenNoObserversRegistered()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>removedObserverIsNotNotified()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadReplacesCurrentCityWithAllValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>advanceTickBlocksPopulationGrowthForResidentialWithoutNearbyPowerPlant()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeDoesNotChangePolicy()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>placeElementWithBudgetExactlyEqualToCostSucceeds()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>registeringObserverTwiceNotifiesOnGameLoadedOnce()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeDoesNotNotifyObservers()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>constructorThrowsWhenCityIsNull()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadDoesNotChangeActivePolicyWhenExceptionIsThrown()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>advanceTickNotifiesObservers()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeThrowsException()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>placeElementNotifiesObserversUpdate()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>placeElementAppliesBaseEffectsToCityState()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>getSnapshotReturnsCurrentCityStateValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">3 ms</div>
-                                    </em><em class="status">passed</em>advanceTickSumsContributionsFromMultipleElements()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>constructorThrowsWhenElementFactoryIsNull()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">3 ms</div>
-                                    </em><em class="status">passed</em>advanceTickAllowsPopulationGrowthForResidentialWithNearbyPowerPlant()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>loadNotifiesOnGameLoadedToAllRegisteredObservers()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>notifyObserversCallsUpdateOnEachRegisteredObserver()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">53 ms</div>
-                                    </em><em class="status">passed</em>advanceTickAppliesActivePolicyToAccumulatedDeltas()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>switchPolicyToChangesActivePolicy()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>constructorThrowsWhenSaveLoadManagerIsNull()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>registeringSameObserverTwiceNotifiesElementPlacementOnce()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>placeElementWithNullTypeThrowsException()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadReplacesCurrentGrid()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>placeElementOnOccupiedCellThrowsExceptionAndDoesNotNotify()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadNotifiesObserversWithNewState()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>advanceTickDoesNotAllowResidentialGrowthWithDistantPowerPlant()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadDoesNotChangeGridWhenExceptionIsThrown()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>registeringSameObserverTwiceNotifiesItOnce()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadDoesNotReplaceCityValuesWhenExceptionIsThrown()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>registeringNullObserverThrowsException()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>savePropagatesSaveLoadException()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>advanceTickIncrementsCurrentTick()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>advanceTickAppliesPolicyEvenWithNoOccupiedCells()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">67 ms</div>
-                                    </em><em class="status">passed</em>placeElementWithInsufficientBudgetThrowsException()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>getOccupiedCellsDataReturnsCorrectCellData()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>placeElementOnInvalidPositionThrowsException()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
-                        <span><em class="time"></em>IndustrialTest</span>
-                        <ul>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasIndustrialType()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>isABuilding()</span>
+                                <span><em class="time"></em><em class="status">passed</em>constructorShouldPreserveMessageAndCause()</span>
                             </li>
                         </ul>
                     </li>
@@ -1595,148 +1773,10 @@ jQuery.cookie = function(name, value, options) {
                         </ul>
                     </li>
                     <li class="level top open">
-                        <span><em class="time"></em>ParkTest</span>
+                        <span><em class="time"></em>InvalidPositionExceptionTest</span>
                         <ul>
                             <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>isAnInfrastructure()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedDeltaValues()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasParkType()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>hasExpectedBaseValues()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
-                        <span><em class="time"></em>NonePolicyTest</span>
-                        <ul>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>negativeValuesShouldRemainUnchanged()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>positiveValuesShouldRemainUnchanged()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>zeroValuesShouldRemainUnchanged()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>getTypeShouldReturnNone()</span>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="level top open">
-                        <span><em class="time">
-                                <div class="time">54 ms</div>
-                            </em>ControllerTest</span>
-                        <ul>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">32 ms</div>
-                                    </em><em class="status">passed</em>loadGameDoNotCreateListWhenThrows()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadGameReturnsTheCorrectList()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>placeElementWrapsInsufficientBudgetExceptionCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>switchPolicyToWithNullTypeThrows()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>loadGameWrapsSaveLoadExceptionCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>placeElementWrapsCellAlreadyOccupiedExceptionCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>switchPolicyToDelegatesEvenWithNull()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time"></em><em class="status">passed</em>initializeNotifyTheObservers()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>removeObserverDelegatesCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>placeElementDelegatesCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>saveGameWrapsSaveLoadExceptionCorrectly()</span>
-                            </li>
-                            <li class="level suite open">
-                                <span><em class="time">
-                                        <div class="time">4 ms</div>
-                                    </em>switchPolicyToDelegatesCorrectly(PolicyType)</span>
-                                <ul>
-                                    <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">2 ms</div>
-                                            </em><em class="status">passed</em>NONE policy delegated correctly</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">1 ms</div>
-                                            </em><em class="status">passed</em>ENVIRONMENTAL policy delegated correctly</span>
-                                    </li>
-                                    <li class="level test">
-                                        <span><em class="time">
-                                                <div class="time">1 ms</div>
-                                            </em><em class="status">passed</em>INDUSTRIAL policy delegated correctly</span>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>registerObserverDelegatesCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>constructorThrowsWhenEngineIsNull()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>saveGameDelegatesCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>advanceTickDelegatesCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">2 ms</div>
-                                    </em><em class="status">passed</em>placeElementWrapsInvalidPositionExceptionCorrectly()</span>
-                            </li>
-                            <li class="level test">
-                                <span><em class="time">
-                                        <div class="time">1 ms</div>
-                                    </em><em class="status">passed</em>loadGameDelegatesCorrectly()</span>
+                                <span><em class="time"></em><em class="status">passed</em>constructorShouldSetFixedMessage()</span>
                             </li>
                         </ul>
                     </li>
@@ -1744,7 +1784,7 @@ jQuery.cookie = function(name, value, options) {
             </div>
         </div>
         <div id="footer">
-            <p>Generated by IntelliJ IDEA on 8/24/26, 5:28 PM</p>
+            <p>Generated by IntelliJ IDEA on 8/25/26, 11:05 AM</p>
         </div>
     </body>
 </html>

@@ -51,7 +51,6 @@ class CityStateTest {
 
     @Test
     void applyBudgetDeltaShouldUpdateBudget() {
-
         CityState state = new CityState(
                 250,
                 40,
@@ -78,7 +77,6 @@ class CityStateTest {
 
     @Test
     void applyPopulationDeltaShouldUpdatePopulation() {
-
         CityState state = new CityState(
                 250,
                 40,
@@ -105,7 +103,6 @@ class CityStateTest {
 
     @Test
     void applyPollutionDeltaShouldUpdatePollution() {
-
         CityState state = new CityState(
                 250,
                 40,
@@ -148,7 +145,6 @@ class CityStateTest {
 
     @Test
     void applyHappinessDeltaShouldUpdateHappiness() {
-
         CityState state = new CityState(
                 250,
                 40,
@@ -171,7 +167,6 @@ class CityStateTest {
 
     @Test
     void happinessCanExceedOneHundred() {
-
         CityState state = new CityState(
                 250,
                 40,
@@ -191,7 +186,6 @@ class CityStateTest {
 
     @Test
     void incrementTickShouldIncrementCurrentTick() {
-
         CityState state = new CityState(
                 250,
                 40,

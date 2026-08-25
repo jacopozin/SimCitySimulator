@@ -68,20 +68,17 @@ class SimulationEngineTest {
 
     @Test
     void constructorThrowsWhenCityIsNull() {
-        assertThrows(NullPointerException.class,
-                () -> new SimulationEngine(null, saveLoadManagerMock, new ElementFactory()));
+        assertThrows(NullPointerException.class, () -> new SimulationEngine(null, saveLoadManagerMock, new ElementFactory()));
     }
 
     @Test
     void constructorThrowsWhenSaveLoadManagerIsNull() {
-        assertThrows(NullPointerException.class,
-                () -> new SimulationEngine(city, null, new ElementFactory()));
+        assertThrows(NullPointerException.class, () -> new SimulationEngine(city, null, new ElementFactory()));
     }
 
     @Test
     void constructorThrowsWhenElementFactoryIsNull() {
-        assertThrows(NullPointerException.class,
-                () -> new SimulationEngine(city, saveLoadManagerMock, null));
+        assertThrows(NullPointerException.class, () -> new SimulationEngine(city, saveLoadManagerMock, null));
     }
 
     // ========================
@@ -155,22 +152,11 @@ class SimulationEngineTest {
         engine.registerObserver(observerMock);
         engine.registerObserver(observerMock);
 
-        engine.placeElement(
-                2,
-                3,
-                ElementType.ROAD
-        );
+        engine.placeElement(2, 3, ElementType.ROAD);
 
-        verify(
-                observerMock,
-                times(1)
-        ).onElementPlaced(
-                new CellData(
-                        2,
-                        3,
-                        ElementType.ROAD
-                )
-        );
+        verify(observerMock, times(1))
+                .onElementPlaced(new CellData(2, 3, ElementType.ROAD)
+                );
     }
 
     // Verifica che il metodo "notifyObservers" chiami il metodo "update(snapshot)"
@@ -253,8 +239,7 @@ class SimulationEngineTest {
         // per isolare la verifica solo sul secondo tentativo (fallito)
         clearInvocations(observerMock);
 
-        assertThrows(CellAlreadyOccupiedException.class,
-                () -> engine.placeElement(0, 0, ElementType.RESIDENTIAL));
+        assertThrows(CellAlreadyOccupiedException.class, () -> engine.placeElement(0, 0, ElementType.RESIDENTIAL));
 
         verifyNoInteractions(observerMock);
     }
@@ -265,16 +250,14 @@ class SimulationEngineTest {
     // PROPAGHI CORRETTAMENTE LE ECCEZIONI
     @Test
     void placeElementOnInvalidPositionThrowsException() {
-        assertThrows(InvalidPositionException.class,
-                () -> engine.placeElement(-1, 0, ElementType.RESIDENTIAL));
+        assertThrows(InvalidPositionException.class, () -> engine.placeElement(-1, 0, ElementType.RESIDENTIAL));
     }
 
     // Verifica che il metodo lanci un'eccezione (unchecked) NullPointerException qualora gli si passi un
     // ElementType di tipo null
     @Test
     void placeElementWithNullTypeThrowsException() {
-        assertThrows(NullPointerException.class,
-                () -> engine.placeElement(0, 0, null));
+        assertThrows(NullPointerException.class, () -> engine.placeElement(0, 0, null));
     }
 
     // Verifica che il metodo lanci l'eccezione (checked) InsufficientBudgetException qualora

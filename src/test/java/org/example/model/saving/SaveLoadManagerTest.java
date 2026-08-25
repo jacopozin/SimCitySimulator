@@ -50,15 +50,13 @@ class SaveLoadManagerTest {
     // Verifica che un ElementFactory null lancia un'eccezione
     @Test
     void constructorShouldThrowWhenElementFactoryIsNull() {
-        assertThrows(NullPointerException.class,
-                () -> new SaveLoadManager(null, new ObjectMapper()));
+        assertThrows(NullPointerException.class, () -> new SaveLoadManager(null, new ObjectMapper()));
     }
 
     // Verifica che un ObjectMapper null lancia un'eccezione
     @Test
     void constructorShouldThrowWhenMapperIsNull() {
-        assertThrows(NullPointerException.class,
-                () -> new SaveLoadManager(new ElementFactory(), null));
+        assertThrows(NullPointerException.class, () -> new SaveLoadManager(new ElementFactory(), null));
     }
 
     // Metodo saveToFile
@@ -75,8 +73,7 @@ class SaveLoadManagerTest {
     @Test
     void saveToFileShouldThrowWhenPathIsNull() {
         City city = buildEmptyCity();
-        assertThrows(NullPointerException.class,
-                () -> saveLoadManager.saveToFile(city, null));
+        assertThrows(NullPointerException.class, () -> saveLoadManager.saveToFile(city, null));
     }
 
     // Verifica che saveToFile() crea un file sul disco
