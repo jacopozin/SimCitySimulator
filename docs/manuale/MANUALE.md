@@ -169,7 +169,6 @@ librerie esterne su cui il codice si basa
 | `javafx.stage.Stage` / `Scene`                                         | Gestione della finestra e delle scene                                                         |
 | `javafx.scene.layout.*` (`BorderPane`, `GridPane`, `VBox`)             | Layout dei menù e della griglia della città                                                   |
 | `javafx.scene.control.*` (`Button`, `Label`, `TextArea`, `ScrollPane`) | Widget per input/output, incluso i bottoni interagibili della griglia                         |
-| `javafx.animation.AnimationTimer`                                      | Callback usato per il main loop dell'applicazione                                             |
 | `javafx.application.Platform.exit()`                                   | JavaFX runtime shutdown quando la finestra viene chiusa                                       |
 
 ### 5.2. Jackson Databind (JSON) API
