@@ -424,48 +424,16 @@ public class SimulationView implements ICityObserver {
 
     private String chooseButtonColor(ElementType elementType) {
 
-        if(elementType == ElementType.RESIDENTIAL)
+        return switch (elementType)
         {
-            return """
-                    -fx-background-color: #E57373;
-                    """;
-        }
-        else if(elementType == ElementType.INDUSTRIAL)
-        {
-            return """
-                    -fx-background-color: #64B5F6;
-                    """;
-        }
-        else if(elementType == ElementType.COMMERCIAL)
-        {
-            return """
-                    -fx-background-color: #FFB74D;
-                    """;
-        }
-        else if(elementType == ElementType.PARK)
-        {
-            return """
-                    -fx-background-color: #81C784;
-                    """;
-        }
-        else if(elementType == ElementType.ROAD)
-        {
-            return """
-                    -fx-background-color: #9E9E9E;
-                    """;
-        }
-        else if(elementType == ElementType.POWER_PLANT)
-        {
-            return """
-                    -fx-background-color: #FFD54F;
-                    """;
-        }
-        else
-        {
-            return """
-                    -fx-background-color: #F5F5F5;
-                    """;
-        }
+            case RESIDENTIAL -> "-fx-background-color: #E57373;";
+            case INDUSTRIAL -> "-fx-background-color: #64B5F6;";
+            case COMMERCIAL -> "-fx-background-color: #FFB74D;";
+            case PARK -> "-fx-background-color: #81C784;";
+            case ROAD -> "-fx-background-color: #9E9E9E;";
+            case POWER_PLANT -> "-fx-background-color: #FFD54F;";
+            default -> "-fx-background-color: #F5F5F5;";
+        };
     }
 
     private void setGridButtonStyle(Button button, String name, Pos pos, String style, int xPrefSize, int yPrefSize, boolean wrapped, TextAlignment textAligment) {
