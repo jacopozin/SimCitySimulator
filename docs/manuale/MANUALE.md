@@ -78,17 +78,16 @@ costruzione viene sotratto al budget automaticamente
 - Cambia Policy nell'interfaccia ed applica
 - Avanza il tempo del simulation engine (simulation tick) con il bottone dedicato per vedere Budget, Population, 
 Pollution e Happiness mutare
-- I quattro bottoni **Show/Hide** permettono di mostrare o nascondere in tempo reale i grafici di Budget,
-Population, Pollution e Happiness
+- Il bottone **Show/Hide Graph** permette di mostrare in tempo reale i grafici di Budget, Population, 
+Pollution e Happiness, selezionabili con i bottoni in alto a destra nella finestra che compare
 - **Save Game** scrive l'attuale griglia e parametri della città su un file JSON locato e nominato da te. **Load Game**
   legge un file JSON precedentemente salvato
-
 
 
 ### 3.2. Eseguire i test automatici
 
 Il progetto ha una test suite realizzata con JUnit 5 (city, grid, elements, policies, enums and the simulation engine),
-che conta circa 200 unit test
+che conta circa 250 unit test
 
 E' consigliato eseguirla da IntelliJ, aprendo sul menù a destra Maven > Lifecycle > test
 
@@ -139,12 +138,7 @@ caricare una partita (`Load Game`) e dove salvarla (`Save Game`)
 
 Usato esclusivamente nella layer di persistenza per implementare il sistema di salvataggio e caricamento:
 
-- `ObjectMapper`: legge e scrive JSON file (`mapper.readTree(...)` per caricare, `mapper.writeValue(...)` per salvare)
-
-- `ObjectNode` / `JsonNode`: construisce un albero JSON in memoria (dimensione della griglia e i parametri `CityState`: 
-budget, population, happiness, pollution, currentTick) che viene poi scritto sul disco al salvataggio, e che puo' essere 
-letto in un nuovo `CityState`/`Grid`/`City` al caricamento
-
+- `ObjectMapper`: legge e scrive JSON file (`mapper.readValue(...)` per caricare, `mapper.writeValue(...)` per salvare)
 
 ### 4.3. Librerie di testing (non parte della running application)
 
@@ -167,17 +161,15 @@ librerie esterne su cui il codice si basa
 |------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
 | `javafx.application.Application.launch(Class)`                         | Bootstrap per il JavaFX runtime ed inizializza `Bootstrap` come entry point dell'applicazione |
 | `javafx.stage.Stage` / `Scene`                                         | Gestione della finestra e delle scene                                                         |
-| `javafx.scene.layout.*` (`BorderPane`, `GridPane`, `VBox`)             | Layout dei menù e della griglia della città                                                   |
+| `javafx.scene.layout.*` (`BorderPane`, `GridPane`, `HBox`, `VBox`)     | Layout dei menù e della griglia della città                                                   |
 | `javafx.scene.control.*` (`Button`, `Label`, `TextArea`, `ScrollPane`) | Widget per input/output, incluso i bottoni interagibili della griglia                         |
 | `javafx.application.Platform.exit()`                                   | JavaFX runtime shutdown quando la finestra viene chiusa                                       |
 
 ### 5.2. Jackson Databind (JSON) API
 
-| API                                              | Usato per                                                                                                   |
-|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| `com.fasterxml.jackson.databind.ObjectMapper`    | Entry point per leggere/scrivere JSON: `createObjectNode()`, `writeValue(File, ...)`, `readTree(File)`.     |
-| `com.fasterxml.jackson.databind.node.ObjectNode` | Costruisce il documento JSON che viene scritto al salvataggio parametro per parametro attraverso `put(...)` |
-| `com.fasterxml.jackson.databind.JsonNode`        | Legge il documento JSON al caricamento, i valori vengono estratti con `get(field).asInt()`.                 |
+| API                                              | Usato per                                                                                                |
+|--------------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| `com.fasterxml.jackson.databind.ObjectMapper`    | Entry point per leggere/scrivere JSON: `createObjectNode()`, `writeValue(File, ...)`, `readValue()`. |
 
 ### 5.3. Java SE API di nota
 
