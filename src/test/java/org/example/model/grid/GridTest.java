@@ -2,8 +2,6 @@ package org.example.model.grid;
 
 import org.example.exceptions.CellAlreadyOccupiedException;
 import org.example.exceptions.InvalidPositionException;
-import org.example.model.grid.Cell;
-import org.example.model.grid.Grid;
 import org.example.model.grid.element.ICityElement;
 import org.example.model.grid.element.building.Residential;
 import org.example.model.grid.element.infrastructure.Park;
@@ -106,26 +104,8 @@ class GridTest {
         assertEquals(SIZE * SIZE, grid.getAllCells().size());
     }
 
-    /*
     // Verifica che tutte le celle vengano inserite nella lista UNA SOLA VOLTA,
     // quindi verifica che non ci siano duplicati
-    // COMMENTARE CON GRIGLIE PICCOLE
-    @Test
-    void getAllCellsContainsEveryCellExactlyOnce() throws InvalidPositionException {
-        List<Cell> allCells = grid.getAllCells();
-
-        for (int x = 0; x < WIDTH; x++) {
-            for (int y = 0; y < HEIGHT; y++) {
-                Cell expected = grid.getCellAt(x, y);
-                assertEquals(1, Collections.frequency(allCells, expected));
-            }
-        }
-    }
-    */
-
-    // Verifica che tutte le celle vengano inserite nella lista UNA SOLA VOLTA,
-    // quindi verifica che non ci siano duplicati
-    // COMMENTARE CON GRIGLIE MEDIO-GRANDI
     @Test
     void getAllCellsContainsEveryCellExactlyOnce()
             throws InvalidPositionException {
@@ -144,13 +124,6 @@ class GridTest {
             }
         }
     }
-
-    // NOTA: PER GRIGLIE PARTICOLARMENTE GRANDI (e.g 20x20) questo metodo produce 400 esiti nel log,
-    // il che diventa illeggibile. E' consigliabile quindi, nel caso in cui si volesse testare il metodo
-    // getAllCells(), usare il PRIMO metodo. Nel caso in cui si volesse (coscientemente)
-    // produrre un log specifico riguardante TUTTE le celle (per verificare magari quale cella esattamente
-    // viene duplicata) allora commentare il primo metodo e scommentare questo.
-    // IN GENERALE: per griglie grandi è sconsigliato utilizzare di default questo metodo di testing.
 
     // =================================
     // COSTRUTTORE / STATO INIZIALE

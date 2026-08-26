@@ -17,6 +17,7 @@ skinparam noteBorderColor #aaaaaa
 skinparam noteFontColor #ffffff
 skinparam shadowing false
 skinparam roundcorner 12
+skinparam ClassStereotypeFontColor LightGray
 hide empty members
 
 title SimCity - Domain Model
@@ -45,7 +46,7 @@ class Cell {
 ' CITY ELEMENTS
 ' =========================================
 
-interface ICityElement
+interface ICityElement <<interface>>
 abstract class CityElement
 abstract class Building
 abstract class Infrastructure
