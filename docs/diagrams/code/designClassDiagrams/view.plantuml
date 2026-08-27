@@ -207,6 +207,9 @@ SimulationView --> PollutionGraphPanel
 SimulationView --> PopulationGraphPanel
 SimulationView --> HappinessGraphPanel
 
+SimulationView --> SceneNavigator
+SimulationView --> IController : uses
+
 BudgetGraphPanel ..> Snapshot : observes
 PollutionGraphPanel ..> Snapshot : observes
 PopulationGraphPanel ..> Snapshot : observes
@@ -247,7 +250,6 @@ PopulationGraphPanel -[hidden]right-> HappinessGraphPanel
 IGraphPanel -[hidden]down-> PollutionGraphPanel
 SimulationView -[hidden]down-> PollutionGraphPanel
 SimulationView -[hidden]down-> PopulationGraphPanel
-SimulationView --right-> SceneNavigator
 ICityObserver -[hidden]down-> PopulationGraphPanel
 
 SimulationView ..right->CellData
